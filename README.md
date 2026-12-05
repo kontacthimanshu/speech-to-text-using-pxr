@@ -12,7 +12,8 @@ phoneme and continuous recognition (Phases 2–6) are specified but not yet buil
 - Constitution: [`.specify/memory/constitution.md`](.specify/memory/constitution.md)
 - Run guide with expected outputs: [`quickstart.md`](specs/001-pare-acoustic-recognition/quickstart.md) and its [recorded results](specs/001-pare-acoustic-recognition/quickstart-results.md)
 
-> **Status.** Phase 1 results are in [`evidence/phase1/`](evidence/phase1/). Owner decisions are
+> **Status.** **Phase 1: PASS, approved** on 2026-12-05. One-page result:
+> [`evidence/phase1/add16a5/README.md`](evidence/phase1/add16a5/README.md). Owner decisions are
 > taken by the agent under the owner's written delegation
 > ([ADR 0002](docs/decisions/0002-owner-delegation.md)) and are recorded as such. See
 > [Phase 1 status](#phase-1-status) for what was decided and the known limitations.

@@ -1,0 +1,582 @@
+{
+  "awaiting_owner": [
+    "SC-076"
+  ],
+  "baselines": {
+    "float32_bytes": 445440,
+    "float32_npy_bytes": 447488,
+    "literal_only_bytes": 779742,
+    "pxr_bytes": 50002
+  },
+  "coverage": {
+    "core_branch": 0.9347,
+    "core_line": 0.9821,
+    "project_line": 0.9379
+  },
+  "criteria": [
+    {
+      "checks": [],
+      "denominator": 2020,
+      "evidence": [
+        "artifacts/codec/roundtrip.jsonl",
+        "fixtures/pxr-golden",
+        "artifacts/codec/differential.jsonl"
+      ],
+      "id": "SC-101",
+      "metric": "exact_roundtrip_rate",
+      "numerator": 2020,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-005",
+        "FR-006"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.998175,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 34,
+      "evidence": [
+        "fixtures/signals",
+        "fixtures/wav-malformed"
+      ],
+      "id": "SC-102",
+      "metric": "fixture_outcome_rate",
+      "numerator": 34,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-001",
+        "FR-002"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.897182,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 6,
+      "evidence": [
+        "fixtures/signals/expected.json"
+      ],
+      "id": "SC-103",
+      "metric": "tone_localized_rate",
+      "numerator": 6,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-003"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.540742,
+        "method": "clopper_pearson_95",
+        "small_sample": true
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 16,
+      "evidence": [
+        "fixtures/signals/expected.json"
+      ],
+      "id": "SC-104",
+      "metric": "timing_correct_rate",
+      "numerator": 16,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-004",
+        "FR-007",
+        "FR-008"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.794093,
+        "method": "clopper_pearson_95",
+        "small_sample": true
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 16,
+      "evidence": [
+        "fixtures/signals"
+      ],
+      "id": "SC-105",
+      "metric": "deterministic_rate",
+      "numerator": 16,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-003",
+        "FR-049"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.794093,
+        "method": "clopper_pearson_95",
+        "small_sample": true
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 111360,
+      "evidence": [
+        "fixtures/signals"
+      ],
+      "id": "SC-106",
+      "metric": "max_abs_error_normalized_in_range",
+      "numerator": null,
+      "observed": 0.0019605027299779143,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-009"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "<=",
+        "value": 0.00196078431372549
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [],
+      "denominator": null,
+      "evidence": [
+        "fixtures/speech-smoke",
+        "configs/corpus/smoke-words.manifest.toml"
+      ],
+      "id": "SC-107",
+      "metric": "smoke_and_integration_passed",
+      "numerator": null,
+      "observed": true,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-009",
+        "FR-011",
+        "FR-018",
+        "FR-053"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": true
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [
+        {
+          "denominator": 610,
+          "metric": "tests_failed",
+          "numerator": null,
+          "observed": 0,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "denominator": 2564,
+          "metric": "core_line",
+          "numerator": null,
+          "observed": 0.9821,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": ">=",
+            "value": 0.9
+          }
+        },
+        {
+          "denominator": 582,
+          "metric": "core_branch",
+          "numerator": null,
+          "observed": 0.9347,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": ">=",
+            "value": 0.85
+          }
+        },
+        {
+          "denominator": 6035,
+          "metric": "project_line",
+          "numerator": null,
+          "observed": 0.9379,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": ">=",
+            "value": 0.85
+          }
+        }
+      ],
+      "denominator": 610,
+      "evidence": [
+        "artifacts/gate-phase1/junit.xml",
+        "artifacts/gate-phase1/coverage.json"
+      ],
+      "id": "SC-070",
+      "metric": "tests_failed",
+      "numerator": null,
+      "observed": 0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-050",
+        "FR-051",
+        "FR-052",
+        "FR-056"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 0
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [],
+      "denominator": 4,
+      "evidence": [
+        "src/pare/guards"
+      ],
+      "id": "SC-071",
+      "metric": "offline_checks_rate",
+      "numerator": 4,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-008",
+        "FR-033",
+        "FR-048"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.397635,
+        "method": "clopper_pearson_95",
+        "small_sample": true
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 4,
+      "evidence": [
+        "configs/rights",
+        "configs/voices",
+        "fixtures/pxr-golden/provenance.json"
+      ],
+      "id": "SC-072",
+      "metric": "integrity_checks_rate",
+      "numerator": 4,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-017",
+        "FR-018",
+        "FR-020",
+        "FR-021",
+        "FR-022",
+        "FR-023"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.397635,
+        "method": "clopper_pearson_95",
+        "small_sample": true
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 16,
+      "evidence": [
+        "fixtures/signals"
+      ],
+      "id": "SC-073",
+      "metric": "baselines_reported",
+      "numerator": null,
+      "observed": true,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-009",
+        "FR-025",
+        "FR-027"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": true
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [
+        {
+          "denominator": null,
+          "metric": "resources_reported",
+          "numerator": null,
+          "observed": true,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": true
+          }
+        },
+        {
+          "denominator": null,
+          "metric": "max_regression_ratio",
+          "numerator": null,
+          "observed": 0.987797,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "<=",
+            "value": 1.1
+          }
+        }
+      ],
+      "denominator": null,
+      "evidence": [
+        "benchmarks/reference-machine.toml"
+      ],
+      "id": "SC-074",
+      "metric": "resources_reported",
+      "numerator": null,
+      "observed": true,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-057"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": true
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [],
+      "denominator": null,
+      "evidence": [
+        "src/pare/evaluation/schemas/gate-report.schema.json"
+      ],
+      "id": "SC-075",
+      "metric": "report_contract_ok",
+      "numerator": null,
+      "observed": true,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-055",
+        "FR-058"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": true
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [],
+      "denominator": null,
+      "evidence": [
+        "docs/decisions/0001-increment-001-scope.md"
+      ],
+      "id": "GOV-001",
+      "metric": "owner_decision_accepted",
+      "numerator": null,
+      "observed": true,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-059",
+        "FR-060"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": true
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [],
+      "denominator": null,
+      "evidence": [],
+      "id": "SC-076",
+      "metric": null,
+      "numerator": null,
+      "observed": null,
+      "owner_approval": true,
+      "reason": "awaiting explicit project-owner approval (FR-060)",
+      "requirements": [
+        "FR-060"
+      ],
+      "status": "PENDING_OWNER",
+      "threshold": null,
+      "uncertainty": null
+    }
+  ],
+  "environment": {
+    "blas": {
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.237.2"
+      },
+      "lapack": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.237.2"
+      }
+    },
+    "cpu_model": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+    "cssimg_commit": "876c7ce6361732a84136ca0c8383f298a4b4682e",
+    "dotnet_version": "11.0.100",
+    "env_fingerprint_id": "sha256:87a6b3bd1351cdd8eb77797f2695d45df7c0be3edcc5b0adcb92a55bb55d05ff",
+    "env_id": "sha256:87a6b3bd1351cdd8eb77797f2695d45df7c0be3edcc5b0adcb92a55bb55d05ff",
+    "espeak_ng_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+    "lock_sha256": "sha256:addabc0bc8a872ee56ea84211bb02a66f90217fb05db6ac40afb8bf187200e7e",
+    "logical_cores": 8,
+    "machine": "AMD64",
+    "numpy_version": "2.5.5",
+    "os": "Windows",
+    "os_release": "11",
+    "piper_version": "piper 1.9.0",
+    "python_implementation": "CPython",
+    "python_version": "3.14.6",
+    "ram_bytes": 33847832576,
+    "scipy_version": "1.18.1",
+    "threads_used": 1
+  },
+  "failures": [],
+  "feature_config": {
+    "id": "pare-logmel-ref-v1",
+    "sha256": "sha256:7099c9cb3da8c005b22109279587ddc79c8974257ce7d7f5c52512650e0d2af2"
+  },
+  "gate_id": "phase1",
+  "gate_sha256": "sha256:0a5319be4d593fbefa1d69ce30afd94c0d07c3401038e7d498a6402d45065127",
+  "gate_version": "1.0.0",
+  "generated_at": "2026-12-05T16:23:46Z",
+  "known_weaknesses": [
+    "clip-399-samples.wav: PXR (461 B) is not smaller than float32 (320 B)",
+    "clip-399-samples.wav: PXR encode+verify is slower than feature extraction",
+    "clip-400-samples.wav: PXR (461 B) is not smaller than float32 (320 B)",
+    "clip-400-samples.wav: PXR encode+verify is slower than feature extraction",
+    "clip-561-samples.wav: PXR (1373 B) is not smaller than float32 (960 B)",
+    "clip-561-samples.wav: PXR encode+verify is slower than feature extraction",
+    "sweep-100-7000hz-2s.wav: PXR encode+verify is slower than feature extraction",
+    "tone-1000hz-8k.wav: PXR encode+verify is slower than feature extraction",
+    "tone-1000hz-float32.wav: PXR encode+verify is slower than feature extraction",
+    "tone-2000hz-1s.wav: PXR encode+verify is slower than feature extraction",
+    "tone-250hz-1s.wav: PXR encode+verify is slower than feature extraction",
+    "tone-4000hz-1s.wav: PXR encode+verify is slower than feature extraction",
+    "quantization to 8 bits is lossy: mean in-range error is reported per fixture; PXR does not preserve the waveform"
+  ],
+  "manifests": [
+    {
+      "id": "fixtures/signals/expected.json",
+      "sha256": "sha256:c3e9fd9bae5711303ac68e78a2674b876cb586bd46ebda24851962db1d2ebd4f"
+    },
+    {
+      "id": "fixtures/wav-malformed/manifest.json",
+      "sha256": "sha256:006a91ac8fcf219435c3812b86433f9ea5ae50067e73b3e34559c6b057d4b074"
+    },
+    {
+      "id": "fixtures/pxr-golden/provenance.json",
+      "sha256": "sha256:186ea834f657e58f2a94de60d8e9ab6175b7eef3a01a62856de2f080559cfde9"
+    },
+    {
+      "id": "configs/corpus/smoke-words.manifest.toml",
+      "sha256": "sha256:f4c907e18dc50b75d7935d231f7a12847f37b4b02df7768fc382b177a44433cf"
+    }
+  ],
+  "owner_approval": {
+    "approved_by": null,
+    "date": null,
+    "decision": null
+  },
+  "phase": 1,
+  "resources": {
+    "conversions": 16,
+    "latency_ms_p50": 12.955,
+    "latency_ms_p95": 126.141,
+    "peak_rss_bytes": 134504448,
+    "rtf_p50": 0.014,
+    "rtf_p95": 4.568
+  },
+  "revision": {
+    "cssimg_commit": "876c7ce6361732a84136ca0c8383f298a4b4682e",
+    "dirty": false,
+    "git": "add16a5d068995a4b860a01c13810dd970b6bdf4c11ea4af5006d539ac211208"
+  },
+  "schema_version": 1,
+  "status": "PASS",
+  "tests": {
+    "blocked": 0,
+    "collected": 610,
+    "failed": 0,
+    "passed": 610,
+    "skipped": 0,
+    "xfail": 0
+  }
+}

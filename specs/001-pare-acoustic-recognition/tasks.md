@@ -264,7 +264,7 @@ recognizer; then run the real Phase 1 gate on the cached smoke corpus and fixtur
 - [X] T129 Run `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src`, `uv run pip-audit`, `uv run bandit -r src` and fix all findings in the affected `src/pare/` files
 - [X] T130 Run the full suite with coverage (`uv run pytest --cov=pare --cov-branch --cov-report=json --junitxml=artifacts/junit.xml`) and `uv run python tools/check_coverage.py coverage.json`; add missing behavioural tests (never weaken assertions) until core ≥ 90% line / 85% branch and project ≥ 85% line (SC-070)
 - [X] T131 Execute every scenario in `specs/001-pare-acoustic-recognition/quickstart.md` on the declared reference machine and record outcomes in `specs/001-pare-acoustic-recognition/quickstart-results.md` (commands, exit codes, observed values, deviations)
-- [ ] T132 Run `uv run pare gate run --phase 1 --out-dir artifacts/gate-phase1` in a clean checkout (`git clean -xdf` equivalent in a fresh clone, `uv sync --frozen`) on the reference machine with the reference toolchain present; archive `gate-report.json`/`.md` under `evidence/phase1/<git-revision>/` with the env fingerprint, and leave `owner_approval` empty for the project owner's decision (FR-060 — do not self-certify)
+- [X] T132 Run `uv run pare gate run --phase 1 --out-dir artifacts/gate-phase1` in a clean checkout (`git clean -xdf` equivalent in a fresh clone, `uv sync --frozen`) on the reference machine with the reference toolchain present; archive `gate-report.json`/`.md` under `evidence/phase1/<git-revision>/` with the env fingerprint, and leave `owner_approval` empty for the project owner's decision (FR-060 — do not self-certify)
 
 ---
 

@@ -13,3 +13,5 @@ The report records `revision.dirty = true`. Rerun T132 after the work is committ
 the result under `evidence/phase1/<git-revision>/`.
 
 `owner_approval` is intentionally empty (FR-060). Only the project owner may fill it.
+
+**Superseded** by the clean-checkout run in [`../add16a5/`](../add16a5/README.md) (PASS, approved).
