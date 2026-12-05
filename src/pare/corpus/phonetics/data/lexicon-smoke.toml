@@ -1,0 +1,65 @@
+# Smoke lexicon snapshot (research R-010). Pronunciations in CMUdict ARPAbet notation for the
+# smoke vocabulary; stress digits are parsed into a separate attribute.
+#
+# Licence: CMUdict is distributed under a BSD-style licence (Carnegie Mellon University);
+# this file reproduces a small number of its entries with that notice.
+# Provenance: transcribed offline following CMUdict 0.7b conventions. The exact upstream
+# revision could not be fetched in the offline build environment, so `cmudict_revision` is
+# recorded as unverified; pin the upstream commit hash when network access is available.
+
+lexicon_id = "lexicon-smoke-v1"
+inventory = "en-US-arpabet39-v1"
+source = "CMUdict"
+cmudict_revision = "unverified"
+licence = "BSD-2-Clause-style (CMUdict)"
+override_note = "No PARE overrides in this snapshot."
+
+[entries]
+yes = ["Y EH1 S"]
+no = ["N OW1"]
+up = ["AH1 P"]
+down = ["D AW1 N"]
+left = ["L EH1 F T"]
+right = ["R AY1 T"]
+on = ["AA1 N", "AO1 N"]
+off = ["AO1 F"]
+stop = ["S T AA1 P"]
+go = ["G OW1"]
+bit = ["B IH1 T"]
+bet = ["B EH1 T"]
+pat = ["P AE1 T"]
+bat = ["B AE1 T"]
+sip = ["S IH1 P"]
+zip = ["Z IH1 P"]
+three = ["TH R IY1"]
+four = ["F AO1 R"]
+five = ["F AY1 V"]
+seven = ["S EH1 V AH0 N"]
+bee = ["B IY1"]
+bay = ["B EY1"]
+add = ["AE1 D"]
+ease = ["IY1 Z"]
+chip = ["CH IH1 P"]
+judge = ["JH AH1 JH"]
+man = ["M AE1 N"]
+thing = ["TH IH1 NG"]
+light = ["L AY1 T"]
+street = ["S T R IY1 T"]
+thought = ["TH AO1 T"]
+beige = ["B EY1 ZH"]
+how = ["HH AW1"]
+boy = ["B OY1"]
+good = ["G UH1 D"]
+food = ["F UW1 D"]
+her = ["HH ER1"]
+wing = ["W IH1 NG"]
+say = ["S EY1"]
+again = ["AH0 G EH1 N", "AH0 G EY1 N"]
+the = ["DH AH0", "DH AH1", "DH IY0"]
+young = ["Y AH1 NG"]
+ship = ["SH IH1 P"]
+sang = ["S AE1 NG"]
+a = ["AH0", "EY1"]
+very = ["V EH1 R IY0"]
+cheap = ["CH IY1 P"]
+song = ["S AO1 NG"]

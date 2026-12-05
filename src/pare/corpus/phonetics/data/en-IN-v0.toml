@@ -1,0 +1,52 @@
+# Dialect map en-IN-v0 — DRAFT (research R-010). Indian English realisations of the en-US
+# ARPAbet inventory; expanded and audited in Phase 4. Not used for formal evidence while draft.
+
+dialect_id = "en-IN-v0"
+base_inventory = "en-US-arpabet39-v1"
+status = "draft"
+note = "Initial mapping from general descriptions of Indian English phonology; requires review by a qualified phonetician before use as labels."
+
+[[mappings]]
+symbol = "T"
+realisation_ipa = "ʈ"
+note = "alveolar plosives are commonly retroflex"
+
+[[mappings]]
+symbol = "D"
+realisation_ipa = "ɖ"
+note = "alveolar plosives are commonly retroflex"
+
+[[mappings]]
+symbol = "TH"
+realisation_ipa = "t̪ʰ"
+note = "dental fricative often realised as aspirated dental plosive"
+
+[[mappings]]
+symbol = "DH"
+realisation_ipa = "d̪"
+note = "dental fricative often realised as dental plosive"
+
+[[mappings]]
+symbol = "W"
+realisation_ipa = "ʋ"
+note = "W and V frequently merge to a labiodental approximant"
+
+[[mappings]]
+symbol = "V"
+realisation_ipa = "ʋ"
+note = "W and V frequently merge to a labiodental approximant"
+
+[[mappings]]
+symbol = "EY"
+realisation_ipa = "eː"
+note = "monophthongal realisation"
+
+[[mappings]]
+symbol = "OW"
+realisation_ipa = "oː"
+note = "monophthongal realisation"
+
+[[mappings]]
+symbol = "ER"
+realisation_ipa = "ər"
+note = "often rhotic with a tap or approximant"
