@@ -1,0 +1,94 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.673438",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_c25880d2736a2b03a4e5290a85",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 10.0
+        },
+        "seed": 310604859
+      }
+    ],
+    "parent_sample_id": "smp_c25880d2736a2b03a4e5290a85"
+  },
+  "checksums": {
+    "pcm16": "sha256:357013cc5e985b3de4b65f37073646246be86951eaa1abf4d6b9bc099edd1351",
+    "wav": "sha256:0a60049bdf6dbc63440a67abe5c10bdde02c48c723625e112718c8e1c339de4d"
+  },
+  "context_type": "cluster",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "S",
+    "T",
+    "R",
+    "IY",
+    "T"
+  ],
+  "identity_group": "libritts_r-spk0012",
+  "intended_text": "street",
+  "language": "en-US",
+  "normalized_text": "street",
+  "pronunciation_variants": [
+    [
+      "S",
+      "T",
+      "R",
+      "IY",
+      "T"
+    ]
+  ],
+  "provider": "piper",
+  "provider_model": "en_US-libritts_r-medium",
+  "provider_version": "piper 1.9.0",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_0a60049bdf6dbc63440a67abe5",
+  "rights_ref": "rights_piper_libritts_r",
+  "sample_id": "smp_181a2d1d535aee4a12c2e61728",
+  "schema_version": 1,
+  "seed": 310604859,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "--model",
+      "en_US-libritts_r-medium.onnx",
+      "--output_file",
+      "{out}",
+      "--speaker",
+      "12",
+      "--length-scale",
+      "1.111",
+      "--noise-scale",
+      "0.667",
+      "--noise-w",
+      "0.8"
+    ],
+    "item_key": "sha256:c25880d2736a2b03a4e5290a85af0de2c623dba3fa1d4b164d95d82cdc27534a",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "street",
+      "voice_id": "piper:en_US-libritts_r-medium#spk0012"
+    },
+    "unsupported": [
+      "pitch"
+    ]
+  },
+  "target_id": "pc-cluster-s-t-r-iy-t",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "piper:en_US-libritts_r-medium#spk0012"
+}

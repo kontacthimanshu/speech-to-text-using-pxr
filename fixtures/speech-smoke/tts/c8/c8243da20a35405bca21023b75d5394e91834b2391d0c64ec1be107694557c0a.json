@@ -1,0 +1,32 @@
+{
+  "engine_args": [
+    "--model",
+    "en_US-libritts_r-medium.onnx",
+    "--output_file",
+    "{out}",
+    "--speaker",
+    "12",
+    "--length-scale",
+    "1.111",
+    "--noise-scale",
+    "0.667",
+    "--noise-w",
+    "0.8"
+  ],
+  "engine_version": "piper 1.9.0",
+  "provider_id": "piper",
+  "provider_model": "en_US-libritts_r-medium",
+  "request": {
+    "phonemes": null,
+    "pitch_semitones": 0.0,
+    "rate": 0.9,
+    "seed": null,
+    "text": "The young ship sang a very cheap song.",
+    "voice_id": "piper:en_US-libritts_r-medium#spk0012"
+  },
+  "request_sha256": "sha256:c8243da20a35405bca21023b75d5394e91834b2391d0c64ec1be107694557c0a",
+  "unsupported": [
+    "pitch"
+  ],
+  "wav_sha256": "sha256:449ce8e3787d4195060011db0691ea7bc5dd0cc3e6445e2f5d1933a2c63117f2"
+}

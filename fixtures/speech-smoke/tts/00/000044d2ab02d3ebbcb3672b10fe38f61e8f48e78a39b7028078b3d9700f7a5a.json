@@ -1,0 +1,27 @@
+{
+  "engine_args": [
+    "-v",
+    "en-us+m3",
+    "-s",
+    "158",
+    "-p",
+    "42",
+    "-w",
+    "{out}",
+    "--stdin"
+  ],
+  "engine_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "provider_id": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "request": {
+    "phonemes": null,
+    "pitch_semitones": -2.0,
+    "rate": 0.9,
+    "seed": null,
+    "text": "judge",
+    "voice_id": "espeak-ng:en-us+m3"
+  },
+  "request_sha256": "sha256:000044d2ab02d3ebbcb3672b10fe38f61e8f48e78a39b7028078b3d9700f7a5a",
+  "unsupported": [],
+  "wav_sha256": "sha256:f8243015e865dbd19e6224a18a939da3cdec0f77e3e4441bb75cb7632ebe75f9"
+}

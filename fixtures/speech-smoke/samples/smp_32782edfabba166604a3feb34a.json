@@ -1,0 +1,84 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.522449",
+    "sample_rate_hz": 22050
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_32782edfabba166604a3feb34a",
+    "ops": [],
+    "parent_sample_id": null
+  },
+  "checksums": {
+    "pcm16": "sha256:13945a0c8390898629f951f1611b2b2acc2306e6c97dfcc3f90f94a55699964e",
+    "wav": "sha256:b104aa0232a43915f467257e901c5e0536bf419e9eb953804c325c3472ae1cd2"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "AA",
+    "N"
+  ],
+  "identity_group": "libritts_r-spk0105",
+  "intended_text": "on",
+  "language": "en-US",
+  "normalized_text": "on",
+  "pronunciation_variants": [
+    [
+      "AA",
+      "N"
+    ],
+    [
+      "AO",
+      "N"
+    ]
+  ],
+  "provider": "piper",
+  "provider_model": "en_US-libritts_r-medium",
+  "provider_version": "piper 1.9.0",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_b104aa0232a43915f467257e90",
+  "rights_ref": "rights_piper_libritts_r",
+  "sample_id": "smp_32782edfabba166604a3feb34a",
+  "schema_version": 1,
+  "seed": null,
+  "source_type": "synthetic",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "--model",
+      "en_US-libritts_r-medium.onnx",
+      "--output_file",
+      "{out}",
+      "--speaker",
+      "105",
+      "--length-scale",
+      "1.111",
+      "--noise-scale",
+      "0.667",
+      "--noise-w",
+      "0.8"
+    ],
+    "item_key": "sha256:32782edfabba166604a3feb34ae73d09f6d224e767859a10363817d26e2ef6ba",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "on",
+      "voice_id": "piper:en_US-libritts_r-medium#spk0105"
+    },
+    "unsupported": [
+      "pitch"
+    ]
+  },
+  "target_id": "w-on",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "piper:en_US-libritts_r-medium#spk0105"
+}

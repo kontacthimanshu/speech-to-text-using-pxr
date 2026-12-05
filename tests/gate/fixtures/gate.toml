@@ -1,0 +1,30 @@
+# Synthetic gate for harness tests (T112/T116): no recognizer or real evidence needed.
+schema_version = 1
+gate_id = "fixture"
+gate_version = "0.0.1"
+phase = 1
+spec_ref = "tests/gate/fixtures"
+
+[[criteria]]
+id = "X-RATE"
+requirements = ["FR-005"]
+evidence = "codec_conformance"
+metric = "exact_roundtrip_rate"
+op = "=="
+threshold = 1.0
+min_denominator = 1000
+
+[[criteria]]
+id = "X-ERROR"
+requirements = ["FR-009"]
+evidence = "quantization"
+metric = "max_abs_error_normalized_in_range"
+op = "<="
+threshold = 0.0019607843137254902
+tolerance = 1e-12
+
+[[criteria]]
+id = "X-OWNER"
+requirements = ["FR-060"]
+evidence = "release_approval"
+owner_approval = true

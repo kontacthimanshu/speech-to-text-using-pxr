@@ -1,0 +1,9 @@
+# Gate definitions, golden codec fixtures, split policies, frozen manifests and the constitution
+# change only with the project owner's review (FR-059, Governance). Combine with the PR label
+# `gate-change`, which the ci.yml `gate-config-guard` job requires for these paths.
+configs/gates/**                  @kontacthimanshu
+fixtures/pxr-golden/**            @kontacthimanshu
+configs/splits/**                 @kontacthimanshu
+**/frozen/**                      @kontacthimanshu
+.specify/memory/constitution.md   @kontacthimanshu
+docs/decisions/**                 @kontacthimanshu

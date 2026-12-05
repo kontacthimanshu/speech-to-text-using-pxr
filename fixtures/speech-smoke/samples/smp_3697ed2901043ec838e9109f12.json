@@ -1,0 +1,89 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.830938",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_84d186409ceb95db481aa54cf1",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 20.0
+        },
+        "seed": 2660598300
+      }
+    ],
+    "parent_sample_id": "smp_84d186409ceb95db481aa54cf1"
+  },
+  "checksums": {
+    "pcm16": "sha256:bde0e36b2b8a7bb7ada510189db1ad29a8ccb294475b72dad1634c13e2d30086",
+    "wav": "sha256:1b9387dd29e5605d14c4da1b969bc9c805de5296ed900d36dd69e319107b7dba"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "S",
+    "EH",
+    "V",
+    "AH",
+    "N"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "seven",
+  "language": "en-US",
+  "normalized_text": "seven",
+  "pronunciation_variants": [
+    [
+      "S",
+      "EH",
+      "V",
+      "AH",
+      "N"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_1b9387dd29e5605d14c4da1b96",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_3697ed2901043ec838e9109f12",
+  "schema_version": 1,
+  "seed": 2660598300,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:84d186409ceb95db481aa54cf1ed54f995ab806b0ab151c920ff2c4b8ba97e63",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "seven",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-seven",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

@@ -1,0 +1,80 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.557279",
+    "sample_rate_hz": 22050
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_6ddd7aa621d7f7292bad48c64b",
+    "ops": [],
+    "parent_sample_id": null
+  },
+  "checksums": {
+    "pcm16": "sha256:46dd8e755fac5ab4a60cdf887a5480cae96b50c7a7dca0dab63eeeb0c3df3861",
+    "wav": "sha256:b62e755fd32c3682321cc2b50c6e088a7e4e38b3b19a94b0619a5747862bc560"
+  },
+  "context_type": "VC",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "IY",
+    "Z"
+  ],
+  "identity_group": "libritts_r-spk0105",
+  "intended_text": "ease",
+  "language": "en-US",
+  "normalized_text": "ease",
+  "pronunciation_variants": [
+    [
+      "IY",
+      "Z"
+    ]
+  ],
+  "provider": "piper",
+  "provider_model": "en_US-libritts_r-medium",
+  "provider_version": "piper 1.9.0",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_b62e755fd32c3682321cc2b50c",
+  "rights_ref": "rights_piper_libritts_r",
+  "sample_id": "smp_6ddd7aa621d7f7292bad48c64b",
+  "schema_version": 1,
+  "seed": null,
+  "source_type": "synthetic",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "--model",
+      "en_US-libritts_r-medium.onnx",
+      "--output_file",
+      "{out}",
+      "--speaker",
+      "105",
+      "--length-scale",
+      "1.111",
+      "--noise-scale",
+      "0.667",
+      "--noise-w",
+      "0.8"
+    ],
+    "item_key": "sha256:6ddd7aa621d7f7292bad48c64b1999fca758bb2d20b326bd3a70b4006503dccc",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "ease",
+      "voice_id": "piper:en_US-libritts_r-medium#spk0105"
+    },
+    "unsupported": [
+      "pitch"
+    ]
+  },
+  "target_id": "pc-vc-iy-z",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "piper:en_US-libritts_r-medium#spk0105"
+}

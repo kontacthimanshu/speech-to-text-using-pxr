@@ -1,0 +1,7 @@
+rights_id = "rights_espeak_ng"
+kind = "voice_licence"
+licence_id = "GPL-3.0-or-later"
+attribution = "eSpeak NG speech synthesizer and voice data."
+source_url = "https://github.com/espeak-ng/espeak-ng"
+retention_policy = "retain"
+rights_status = "approved"

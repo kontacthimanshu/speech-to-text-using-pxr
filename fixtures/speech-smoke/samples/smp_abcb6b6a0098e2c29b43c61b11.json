@@ -1,0 +1,92 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.464438",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_c73bb66daa75ac814155a44e4d",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 20.0
+        },
+        "seed": 2182159695
+      }
+    ],
+    "parent_sample_id": "smp_c73bb66daa75ac814155a44e4d"
+  },
+  "checksums": {
+    "pcm16": "sha256:bd65899fe481e8acdcfd295bb6ddff2b722fe592a74f1b5b4690d896660c4016",
+    "wav": "sha256:9c7e64482be5cc4bb740801f794a2e502eab8feafd9f3b4553134c5f046b0533"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "L",
+    "EH",
+    "F",
+    "T"
+  ],
+  "identity_group": "libritts_r-spk0012",
+  "intended_text": "left",
+  "language": "en-US",
+  "normalized_text": "left",
+  "pronunciation_variants": [
+    [
+      "L",
+      "EH",
+      "F",
+      "T"
+    ]
+  ],
+  "provider": "piper",
+  "provider_model": "en_US-libritts_r-medium",
+  "provider_version": "piper 1.9.0",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_9c7e64482be5cc4bb740801f79",
+  "rights_ref": "rights_piper_libritts_r",
+  "sample_id": "smp_abcb6b6a0098e2c29b43c61b11",
+  "schema_version": 1,
+  "seed": 2182159695,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "--model",
+      "en_US-libritts_r-medium.onnx",
+      "--output_file",
+      "{out}",
+      "--speaker",
+      "12",
+      "--length-scale",
+      "1.111",
+      "--noise-scale",
+      "0.667",
+      "--noise-w",
+      "0.8"
+    ],
+    "item_key": "sha256:c73bb66daa75ac814155a44e4d130d745110d7fc929068bbd36b2ad169d668ea",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "left",
+      "voice_id": "piper:en_US-libritts_r-medium#spk0012"
+    },
+    "unsupported": [
+      "pitch"
+    ]
+  },
+  "target_id": "w-left",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "piper:en_US-libritts_r-medium#spk0012"
+}

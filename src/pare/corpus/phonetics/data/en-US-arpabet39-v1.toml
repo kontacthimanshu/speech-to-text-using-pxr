@@ -1,0 +1,293 @@
+# Phoneme inventory en-US-arpabet39-v1 (research R-010, data-model §13).
+# 39-phone CMU/ARPAbet benchmark set; lexical stress digits are stripped from symbols and kept
+# as a separate attribute. eSpeak NG mnemonics follow the en phoneme tables ([[...]] input).
+
+inventory_id = "en-US-arpabet39-v1"
+version = "1.0.0"
+language = "en-US"
+stress_levels = [0, 1, 2]  # CMUdict: 0 unstressed, 1 primary, 2 secondary
+
+differences_from_ipa = [
+  "AH covers both stressed /ʌ/ and unstressed schwa /ə/ (CMUdict AH0 vs AH1); schwa is not a separate class",
+  "ER covers stressed /ɝ/ and unstressed /ɚ/; no separate r-coloured schwa",
+  "No flap /ɾ/: intervocalic T/D flapping is not represented",
+  "No glottal stop /ʔ/",
+  "No syllabic consonants (/l̩/, /n̩/, /m̩/); written as AH + L/N/M",
+  "No separate dark /ɫ/ allophone for L",
+  "AA and AO are distinct although merged in many North American accents (cot-caught)",
+  "HH is classed as a fricative (glottal), although phonetically an approximant in many analyses",
+  "Aspiration, vowel length and nasalisation are not marked",
+]
+
+[[phones]]
+symbol = "AA"
+ipa = "ɑ"
+espeak = "A:"
+class = "vowel"
+voicing = "voiced"
+
+[[phones]]
+symbol = "AE"
+ipa = "æ"
+espeak = "a"
+class = "vowel"
+voicing = "voiced"
+
+[[phones]]
+symbol = "AH"
+ipa = "ʌ"
+espeak = "V"
+class = "vowel"
+voicing = "voiced"
+
+[[phones]]
+symbol = "AO"
+ipa = "ɔ"
+espeak = "O:"
+class = "vowel"
+voicing = "voiced"
+
+[[phones]]
+symbol = "EH"
+ipa = "ɛ"
+espeak = "E"
+class = "vowel"
+voicing = "voiced"
+
+[[phones]]
+symbol = "ER"
+ipa = "ɝ"
+espeak = "3:"
+class = "vowel"
+voicing = "voiced"
+
+[[phones]]
+symbol = "IH"
+ipa = "ɪ"
+espeak = "I"
+class = "vowel"
+voicing = "voiced"
+
+[[phones]]
+symbol = "IY"
+ipa = "i"
+espeak = "i:"
+class = "vowel"
+voicing = "voiced"
+
+[[phones]]
+symbol = "UH"
+ipa = "ʊ"
+espeak = "U"
+class = "vowel"
+voicing = "voiced"
+
+[[phones]]
+symbol = "UW"
+ipa = "u"
+espeak = "u:"
+class = "vowel"
+voicing = "voiced"
+
+[[phones]]
+symbol = "AW"
+ipa = "aʊ"
+espeak = "aU"
+class = "diphthong"
+voicing = "voiced"
+
+[[phones]]
+symbol = "AY"
+ipa = "aɪ"
+espeak = "aI"
+class = "diphthong"
+voicing = "voiced"
+
+[[phones]]
+symbol = "EY"
+ipa = "eɪ"
+espeak = "eI"
+class = "diphthong"
+voicing = "voiced"
+
+[[phones]]
+symbol = "OW"
+ipa = "oʊ"
+espeak = "oU"
+class = "diphthong"
+voicing = "voiced"
+
+[[phones]]
+symbol = "OY"
+ipa = "ɔɪ"
+espeak = "OI"
+class = "diphthong"
+voicing = "voiced"
+
+[[phones]]
+symbol = "B"
+ipa = "b"
+espeak = "b"
+class = "plosive"
+voicing = "voiced"
+
+[[phones]]
+symbol = "D"
+ipa = "d"
+espeak = "d"
+class = "plosive"
+voicing = "voiced"
+
+[[phones]]
+symbol = "G"
+ipa = "ɡ"
+espeak = "g"
+class = "plosive"
+voicing = "voiced"
+
+[[phones]]
+symbol = "P"
+ipa = "p"
+espeak = "p"
+class = "plosive"
+voicing = "unvoiced"
+
+[[phones]]
+symbol = "T"
+ipa = "t"
+espeak = "t"
+class = "plosive"
+voicing = "unvoiced"
+
+[[phones]]
+symbol = "K"
+ipa = "k"
+espeak = "k"
+class = "plosive"
+voicing = "unvoiced"
+
+[[phones]]
+symbol = "DH"
+ipa = "ð"
+espeak = "D"
+class = "fricative"
+voicing = "voiced"
+
+[[phones]]
+symbol = "V"
+ipa = "v"
+espeak = "v"
+class = "fricative"
+voicing = "voiced"
+
+[[phones]]
+symbol = "Z"
+ipa = "z"
+espeak = "z"
+class = "fricative"
+voicing = "voiced"
+
+[[phones]]
+symbol = "ZH"
+ipa = "ʒ"
+espeak = "Z"
+class = "fricative"
+voicing = "voiced"
+
+[[phones]]
+symbol = "F"
+ipa = "f"
+espeak = "f"
+class = "fricative"
+voicing = "unvoiced"
+
+[[phones]]
+symbol = "TH"
+ipa = "θ"
+espeak = "T"
+class = "fricative"
+voicing = "unvoiced"
+
+[[phones]]
+symbol = "S"
+ipa = "s"
+espeak = "s"
+class = "fricative"
+voicing = "unvoiced"
+
+[[phones]]
+symbol = "SH"
+ipa = "ʃ"
+espeak = "S"
+class = "fricative"
+voicing = "unvoiced"
+
+[[phones]]
+symbol = "HH"
+ipa = "h"
+espeak = "h"
+class = "fricative"
+voicing = "unvoiced"
+
+[[phones]]
+symbol = "JH"
+ipa = "dʒ"
+espeak = "dZ"
+class = "affricate"
+voicing = "voiced"
+
+[[phones]]
+symbol = "CH"
+ipa = "tʃ"
+espeak = "tS"
+class = "affricate"
+voicing = "unvoiced"
+
+[[phones]]
+symbol = "M"
+ipa = "m"
+espeak = "m"
+class = "nasal"
+voicing = "voiced"
+
+[[phones]]
+symbol = "N"
+ipa = "n"
+espeak = "n"
+class = "nasal"
+voicing = "voiced"
+
+[[phones]]
+symbol = "NG"
+ipa = "ŋ"
+espeak = "N"
+class = "nasal"
+voicing = "voiced"
+
+[[phones]]
+symbol = "L"
+ipa = "l"
+espeak = "l"
+class = "approximant"
+voicing = "voiced"
+
+[[phones]]
+symbol = "R"
+ipa = "ɹ"
+espeak = "r"
+class = "approximant"
+voicing = "voiced"
+
+[[phones]]
+symbol = "W"
+ipa = "w"
+espeak = "w"
+class = "approximant"
+voicing = "voiced"
+
+[[phones]]
+symbol = "Y"
+ipa = "j"
+espeak = "j"
+class = "approximant"
+voicing = "voiced"

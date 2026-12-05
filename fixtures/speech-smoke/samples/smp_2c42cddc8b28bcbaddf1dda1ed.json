@@ -1,0 +1,77 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.796825",
+    "sample_rate_hz": 22050
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_2c42cddc8b28bcbaddf1dda1ed",
+    "ops": [],
+    "parent_sample_id": null
+  },
+  "checksums": {
+    "pcm16": "sha256:4ad491244d119a9cb526d4bbeae2f6b594a34367445b34a6115b0464c3ed7c7d",
+    "wav": "sha256:493cdb8425d7712c0cc39862fe8b9c0128f44284df7a8f3293a5b1a25c921b4c"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "R",
+    "AY",
+    "T"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "right",
+  "language": "en-US",
+  "normalized_text": "right",
+  "pronunciation_variants": [
+    [
+      "R",
+      "AY",
+      "T"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_493cdb8425d7712c0cc39862fe",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_2c42cddc8b28bcbaddf1dda1ed",
+  "schema_version": 1,
+  "seed": null,
+  "source_type": "synthetic",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "58",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:2c42cddc8b28bcbaddf1dda1ed41047f38daa8744f664c1d7199c73e63dc945b",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 2,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 2.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "right",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-right",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

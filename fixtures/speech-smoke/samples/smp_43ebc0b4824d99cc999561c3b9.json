@@ -1,0 +1,83 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.727875",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_58d3604458aa1a686079976684",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 10.0
+        },
+        "seed": 2036274961
+      }
+    ],
+    "parent_sample_id": "smp_58d3604458aa1a686079976684"
+  },
+  "checksums": {
+    "pcm16": "sha256:7b8fb0e1de12e5e6af527acbbfb4ab9ef2aff4c798b50f482450beb616605be5",
+    "wav": "sha256:8c647fbb42345214d4a3d450c752e54eceb15fb95f9744b351a5c0307fc5fc60"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "AO",
+    "F"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "off",
+  "language": "en-US",
+  "normalized_text": "off",
+  "pronunciation_variants": [
+    [
+      "AO",
+      "F"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_8c647fbb42345214d4a3d450c7",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_43ebc0b4824d99cc999561c3b9",
+  "schema_version": 1,
+  "seed": 2036274961,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "42",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:58d3604458aa1a6860799766847cb736ad03b7cba10d3f3ef116c9e1d102600d",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": -2.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "off",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-off",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

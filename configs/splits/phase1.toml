@@ -1,0 +1,14 @@
+# Phase 1 split policy (research R-012). Roles are assigned per group, never per sample:
+# group key = (source type, identity group); augmentation and duplicate families inherit the
+# split of their source. No intentional overlaps in Phase 1.
+policy_id = "phase1-v1"
+group_key = "source_identity"
+salt = "pare-phase1-2026-12-05"
+
+[proportions]
+reference = 0.6
+validation = 0.2
+test = 0.2
+
+[intentional_overlap]
+speaker = false

@@ -1,0 +1,296 @@
+{
+  "build": [
+    "dotnet",
+    "build",
+    "external/cssimg/src/Cssimg.Cli",
+    "-c",
+    "Release",
+    "-p:WarningsNotAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904"
+  ],
+  "cssimg_commit": "876c7ce6361732a84136ca0c8383f298a4b4682e",
+  "cssimg_repository": "https://github.com/kontacthimanshu/css-approximation-of-an-image.git",
+  "dotnet_sdk": "10.0.302",
+  "fixtures": [
+    {
+      "command": [
+        "cssimg",
+        "pxr",
+        "encode",
+        "C:\\Users\\konta\\AppData\\Local\\Temp\\tmpvinncvvq\\g-1x1.png",
+        "--from",
+        "image",
+        "--format",
+        "rgb",
+        "--pxr-profile",
+        "readable",
+        "--out",
+        "C:\\Users\\konta\\source\\repos\\speech-to-text-using-pxr\\fixtures\\pxr-golden\\g-1x1.pxr",
+        "--json"
+      ],
+      "matrix": "g-1x1.matrix.npy",
+      "matrix_sha256": "sha256:65fd7829999efef17a7f0897c5b2f2fe601df47120705bbeb7abb52c23f4df05",
+      "name": "g-1x1",
+      "pxr": "g-1x1.pxr",
+      "pxr_sha256": "sha256:adbe8e784148f904b75235bc8c38ffb48d59449a4facee6c4ee680bd5a61c451",
+      "reference_report_status": "LOSSLESS",
+      "shape": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "command": [
+        "cssimg",
+        "pxr",
+        "encode",
+        "C:\\Users\\konta\\AppData\\Local\\Temp\\tmpvinncvvq\\g-1x4096.png",
+        "--from",
+        "image",
+        "--format",
+        "rgb",
+        "--pxr-profile",
+        "readable",
+        "--out",
+        "C:\\Users\\konta\\source\\repos\\speech-to-text-using-pxr\\fixtures\\pxr-golden\\g-1x4096.pxr",
+        "--json"
+      ],
+      "matrix": "g-1x4096.matrix.npy",
+      "matrix_sha256": "sha256:6d6adf42d368ab20e3a9780c6f842029126ec1c2e28cecd8e577e731966f53d7",
+      "name": "g-1x4096",
+      "pxr": "g-1x4096.pxr",
+      "pxr_sha256": "sha256:89cd8d1b5483c2576740b9c94e3bd3068e804647647bd983f10a13f892aaa925",
+      "reference_report_status": "LOSSLESS",
+      "shape": [
+        1,
+        4096,
+        3
+      ]
+    },
+    {
+      "command": [
+        "cssimg",
+        "pxr",
+        "encode",
+        "C:\\Users\\konta\\AppData\\Local\\Temp\\tmpvinncvvq\\g-80x1.png",
+        "--from",
+        "image",
+        "--format",
+        "rgb",
+        "--pxr-profile",
+        "readable",
+        "--out",
+        "C:\\Users\\konta\\source\\repos\\speech-to-text-using-pxr\\fixtures\\pxr-golden\\g-80x1.pxr",
+        "--json"
+      ],
+      "matrix": "g-80x1.matrix.npy",
+      "matrix_sha256": "sha256:73afba768ac6ad6bef8dc9b7d065323055b186236c5b28b19b7df24fb3893340",
+      "name": "g-80x1",
+      "pxr": "g-80x1.pxr",
+      "pxr_sha256": "sha256:5dce7092ecb1c739b2840aacb48da82b721a435a3f1fc73651ee3f4a75f17f2a",
+      "reference_report_status": "LOSSLESS",
+      "shape": [
+        80,
+        1,
+        3
+      ]
+    },
+    {
+      "command": [
+        "cssimg",
+        "pxr",
+        "encode",
+        "C:\\Users\\konta\\AppData\\Local\\Temp\\tmpvinncvvq\\g-80x99-ramp.png",
+        "--from",
+        "image",
+        "--format",
+        "rgb",
+        "--pxr-profile",
+        "readable",
+        "--out",
+        "C:\\Users\\konta\\source\\repos\\speech-to-text-using-pxr\\fixtures\\pxr-golden\\g-80x99-ramp.pxr",
+        "--json"
+      ],
+      "matrix": "g-80x99-ramp.matrix.npy",
+      "matrix_sha256": "sha256:28a4fdb65cd9ccedfc332acec895342b78b375ae1422f5d0d807b51e36d07aef",
+      "name": "g-80x99-ramp",
+      "pxr": "g-80x99-ramp.pxr",
+      "pxr_sha256": "sha256:b891811a85e8563046bc42198444dcb45e78834efb542aa3fc8bbed6620bdad2",
+      "reference_report_status": "LOSSLESS",
+      "shape": [
+        80,
+        99,
+        3
+      ]
+    },
+    {
+      "command": [
+        "cssimg",
+        "pxr",
+        "encode",
+        "C:\\Users\\konta\\AppData\\Local\\Temp\\tmpvinncvvq\\g-80x3999-random.png",
+        "--from",
+        "image",
+        "--format",
+        "rgb",
+        "--pxr-profile",
+        "readable",
+        "--out",
+        "C:\\Users\\konta\\source\\repos\\speech-to-text-using-pxr\\fixtures\\pxr-golden\\g-80x3999-random.pxr",
+        "--json"
+      ],
+      "matrix": "g-80x3999-random.matrix.npy",
+      "matrix_sha256": "sha256:a8c15009c125334c710e3f46362478f00408a1fb06c2d57b7efc98bec211c1ec",
+      "name": "g-80x3999-random",
+      "pxr": "g-80x3999-random.pxr",
+      "pxr_sha256": "sha256:2a42a2b4321a7392f0aa32afedb49e3d1f6cfd30cd1fa47f5f21c82322ca2355",
+      "reference_report_status": "LOSSLESS",
+      "shape": [
+        80,
+        3999,
+        3
+      ]
+    },
+    {
+      "command": [
+        "cssimg",
+        "pxr",
+        "encode",
+        "C:\\Users\\konta\\AppData\\Local\\Temp\\tmpvinncvvq\\g-80x50-uniform.png",
+        "--from",
+        "image",
+        "--format",
+        "rgb",
+        "--pxr-profile",
+        "readable",
+        "--out",
+        "C:\\Users\\konta\\source\\repos\\speech-to-text-using-pxr\\fixtures\\pxr-golden\\g-80x50-uniform.pxr",
+        "--json"
+      ],
+      "matrix": "g-80x50-uniform.matrix.npy",
+      "matrix_sha256": "sha256:9883994edee80b75cef050c4bb3c20e3d72710e4aeeec81abb6439dac02b728f",
+      "name": "g-80x50-uniform",
+      "pxr": "g-80x50-uniform.pxr",
+      "pxr_sha256": "sha256:52a84d52e1a86ee2be0375296e4038d8d816017847a7997e57a561bc49da2e16",
+      "reference_report_status": "LOSSLESS",
+      "shape": [
+        80,
+        50,
+        3
+      ]
+    },
+    {
+      "command": [
+        "cssimg",
+        "pxr",
+        "encode",
+        "C:\\Users\\konta\\AppData\\Local\\Temp\\tmpvinncvvq\\g-80x64-alternating-rle.png",
+        "--from",
+        "image",
+        "--format",
+        "rgb",
+        "--pxr-profile",
+        "readable",
+        "--out",
+        "C:\\Users\\konta\\source\\repos\\speech-to-text-using-pxr\\fixtures\\pxr-golden\\g-80x64-alternating-rle.pxr",
+        "--json"
+      ],
+      "matrix": "g-80x64-alternating-rle.matrix.npy",
+      "matrix_sha256": "sha256:ee2902791e4b78870502c9cb4f8f7aeada48c50b60d6ec0fcbdbb6a361e58ee0",
+      "name": "g-80x64-alternating-rle",
+      "pxr": "g-80x64-alternating-rle.pxr",
+      "pxr_sha256": "sha256:42e5a6aa6064c819f526a0b501b08618c308db437f359f9c69b9ba5976b4c5fa",
+      "reference_report_status": "LOSSLESS",
+      "shape": [
+        80,
+        64,
+        3
+      ]
+    },
+    {
+      "command": [
+        "cssimg",
+        "pxr",
+        "encode",
+        "C:\\Users\\konta\\AppData\\Local\\Temp\\tmpvinncvvq\\g-80x120-palette.png",
+        "--from",
+        "image",
+        "--format",
+        "rgb",
+        "--pxr-profile",
+        "readable",
+        "--out",
+        "C:\\Users\\konta\\source\\repos\\speech-to-text-using-pxr\\fixtures\\pxr-golden\\g-80x120-palette.pxr",
+        "--json"
+      ],
+      "matrix": "g-80x120-palette.matrix.npy",
+      "matrix_sha256": "sha256:06139c816d90243b311ce4dc84675dace857fb9730569a3a7881a87d6a7f62e6",
+      "name": "g-80x120-palette",
+      "pxr": "g-80x120-palette.pxr",
+      "pxr_sha256": "sha256:78fd06e55519c4dddaacb0b2135c0382020e81a1e9f06d7e606511e3d8d9eddf",
+      "reference_report_status": "LOSSLESS",
+      "shape": [
+        80,
+        120,
+        3
+      ]
+    },
+    {
+      "command": [
+        "cssimg",
+        "pxr",
+        "encode",
+        "C:\\Users\\konta\\AppData\\Local\\Temp\\tmpvinncvvq\\g-10x7-runs-span-rows.png",
+        "--from",
+        "image",
+        "--format",
+        "rgb",
+        "--pxr-profile",
+        "readable",
+        "--out",
+        "C:\\Users\\konta\\source\\repos\\speech-to-text-using-pxr\\fixtures\\pxr-golden\\g-10x7-runs-span-rows.pxr",
+        "--json"
+      ],
+      "matrix": "g-10x7-runs-span-rows.matrix.npy",
+      "matrix_sha256": "sha256:a46df7b6655b3b905960ecb93030c120056659684963d15062be1b13d05b5d4b",
+      "name": "g-10x7-runs-span-rows",
+      "pxr": "g-10x7-runs-span-rows.pxr",
+      "pxr_sha256": "sha256:9c582ba2c1537de480f8a1605665f9d9d40e0b624b7f65577cca8a352f9b19af",
+      "reference_report_status": "LOSSLESS",
+      "shape": [
+        10,
+        7,
+        3
+      ]
+    },
+    {
+      "command": [
+        "cssimg",
+        "pxr",
+        "encode",
+        "C:\\Users\\konta\\AppData\\Local\\Temp\\tmpvinncvvq\\rgb-16x16-random.png",
+        "--from",
+        "image",
+        "--format",
+        "rgb",
+        "--pxr-profile",
+        "readable",
+        "--out",
+        "C:\\Users\\konta\\source\\repos\\speech-to-text-using-pxr\\fixtures\\pxr-golden\\rgb-16x16-random.pxr",
+        "--json"
+      ],
+      "matrix": "rgb-16x16-random.matrix.npy",
+      "matrix_sha256": "sha256:412e3af4a3812a78c3fe69c8a8ab4c19959785460080c55adf7af728dcdf2b95",
+      "name": "rgb-16x16-random",
+      "pxr": "rgb-16x16-random.pxr",
+      "pxr_sha256": "sha256:5971bb38c04f383818872c83b8149c6411e3a74b9f1ed22b02be499018550e3e",
+      "reference_report_status": "LOSSLESS",
+      "shape": [
+        16,
+        16,
+        3
+      ]
+    }
+  ],
+  "generator": "tools/generate_pxr_golden.py"
+}

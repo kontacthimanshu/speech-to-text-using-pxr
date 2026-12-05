@@ -1,0 +1,85 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.718125",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_56dc924ba318ffda295349dab0",
+    "ops": [
+      {
+        "op": "gain",
+        "params": {
+          "gain_db": -6.0
+        },
+        "seed": 2542219311
+      }
+    ],
+    "parent_sample_id": "smp_56dc924ba318ffda295349dab0"
+  },
+  "checksums": {
+    "pcm16": "sha256:d28a752ba2a58ea0038fb36609d83d182940c137bc0be38d0e1047d37b737b8a",
+    "wav": "sha256:cac47da0bd42389a1eebb50b5b07cdd968578e39cf5d05632389592c22d7b551"
+  },
+  "context_type": "minimal_pair",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "P",
+    "AE",
+    "T"
+  ],
+  "identity_group": "espeak-en-us-m3",
+  "intended_text": "pat",
+  "language": "en-US",
+  "normalized_text": "pat",
+  "pronunciation_variants": [
+    [
+      "P",
+      "AE",
+      "T"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_cac47da0bd42389a1eebb50b5b",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_b7e85ca900df51178e82f99a53",
+  "schema_version": 1,
+  "seed": 2542219311,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+m3",
+      "-s",
+      "158",
+      "-p",
+      "58",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:56dc924ba318ffda295349dab0b11deb98629583fed937e26061f67089eeb3ba",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 2,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 2.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "pat",
+      "voice_id": "espeak-ng:en-us+m3"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-pat",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+m3"
+}

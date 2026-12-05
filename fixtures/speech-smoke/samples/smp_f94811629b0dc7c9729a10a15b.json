@@ -1,0 +1,85 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.757000",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_2b9dc518678046a2ca1c6246bb",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 20.0
+        },
+        "seed": 2369407857
+      }
+    ],
+    "parent_sample_id": "smp_2b9dc518678046a2ca1c6246bb"
+  },
+  "checksums": {
+    "pcm16": "sha256:a37b5a027f456410abec5d22e058eee12c019c0494988bc6af9d67210d7d1183",
+    "wav": "sha256:9981ded852b7e19905b65730fe0d0f1a4e75907049e079c47be5efab5758b0dc"
+  },
+  "context_type": "CVC",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "TH",
+    "IH",
+    "NG"
+  ],
+  "identity_group": "espeak-en-us-m3",
+  "intended_text": "thing",
+  "language": "en-US",
+  "normalized_text": "thing",
+  "pronunciation_variants": [
+    [
+      "TH",
+      "IH",
+      "NG"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_9981ded852b7e19905b65730fe",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_f94811629b0dc7c9729a10a15b",
+  "schema_version": 1,
+  "seed": 2369407857,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+m3",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:2b9dc518678046a2ca1c6246bbb188f723bc5e5d118d6d2c811db1d7fe50efa6",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "thing",
+      "voice_id": "espeak-ng:en-us+m3"
+    },
+    "unsupported": []
+  },
+  "target_id": "pc-cvc-th-ih-ng",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+m3"
+}

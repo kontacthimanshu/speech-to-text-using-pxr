@@ -1,0 +1,120 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "1.962086",
+    "sample_rate_hz": 22050
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_9b1ab15818ef8f4779ae551fd3",
+    "ops": [],
+    "parent_sample_id": null
+  },
+  "checksums": {
+    "pcm16": "sha256:551315735280ceb4add39b032b4ad2875642eb49baed5ddf279ea9ab6d9e9ea7",
+    "wav": "sha256:c648a4236c3ed56ff16495fcf323ecee1bb39a07d4d5366d349323ff411090aa"
+  },
+  "context_type": "sentence",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "DH",
+    "AH",
+    "Y",
+    "AH",
+    "NG",
+    "SH",
+    "IH",
+    "P",
+    "S",
+    "AE",
+    "NG",
+    "AH",
+    "V",
+    "EH",
+    "R",
+    "IY",
+    "CH",
+    "IY",
+    "P",
+    "S",
+    "AO",
+    "NG"
+  ],
+  "identity_group": "libritts_r-spk0105",
+  "intended_text": "The young ship sang a very cheap song.",
+  "language": "en-US",
+  "normalized_text": "the young ship sang a very cheap song",
+  "pronunciation_variants": [
+    [
+      "DH",
+      "AH",
+      "Y",
+      "AH",
+      "NG",
+      "SH",
+      "IH",
+      "P",
+      "S",
+      "AE",
+      "NG",
+      "AH",
+      "V",
+      "EH",
+      "R",
+      "IY",
+      "CH",
+      "IY",
+      "P",
+      "S",
+      "AO",
+      "NG"
+    ]
+  ],
+  "provider": "piper",
+  "provider_model": "en_US-libritts_r-medium",
+  "provider_version": "piper 1.9.0",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_c648a4236c3ed56ff16495fcf3",
+  "rights_ref": "rights_piper_libritts_r",
+  "sample_id": "smp_9b1ab15818ef8f4779ae551fd3",
+  "schema_version": 1,
+  "seed": null,
+  "source_type": "synthetic",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "--model",
+      "en_US-libritts_r-medium.onnx",
+      "--output_file",
+      "{out}",
+      "--speaker",
+      "105",
+      "--length-scale",
+      "1.111",
+      "--noise-scale",
+      "0.667",
+      "--noise-w",
+      "0.8"
+    ],
+    "item_key": "sha256:9b1ab15818ef8f4779ae551fd35ea2a01d840a46e37f7c071cf1e781f63a84eb",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "The young ship sang a very cheap song.",
+      "voice_id": "piper:en_US-libritts_r-medium#spk0105"
+    },
+    "unsupported": [
+      "pitch"
+    ]
+  },
+  "target_id": "s-young-ship",
+  "target_kind": "sentence",
+  "timings": [],
+  "voice_id": "piper:en_US-libritts_r-medium#spk0105"
+}

@@ -1,0 +1,85 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.796062",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_a65f3b41b987f0f56c5ebb26de",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 20.0
+        },
+        "seed": 495881387
+      }
+    ],
+    "parent_sample_id": "smp_a65f3b41b987f0f56c5ebb26de"
+  },
+  "checksums": {
+    "pcm16": "sha256:8d1b7ad1e29a4b9d4d7e58e88734e1bf90fc0a494e0c706ccc7678de65238f74",
+    "wav": "sha256:82bc491b7103d7a0e65f16da92c672fdd054a7e71caeacde78fd48eb8b409ed6"
+  },
+  "context_type": "CVC",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "JH",
+    "AH",
+    "JH"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "judge",
+  "language": "en-US",
+  "normalized_text": "judge",
+  "pronunciation_variants": [
+    [
+      "JH",
+      "AH",
+      "JH"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_82bc491b7103d7a0e65f16da92",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_6692d7423997708f85e98cd41c",
+  "schema_version": 1,
+  "seed": 495881387,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:a65f3b41b987f0f56c5ebb26de284f289867030676a888b2c587650e923b06e4",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "judge",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "pc-cvc-jh-ah-jh",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

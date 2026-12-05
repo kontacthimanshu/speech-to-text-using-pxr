@@ -1,0 +1,85 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.737562",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_0a1797d06bf48d6cb91d756b67",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 20.0
+        },
+        "seed": 657522606
+      }
+    ],
+    "parent_sample_id": "smp_0a1797d06bf48d6cb91d756b67"
+  },
+  "checksums": {
+    "pcm16": "sha256:c2b629d6ac21a46ec6b84e8830bd0d0ffafe59f56be4a2b2d0732f481e34a69d",
+    "wav": "sha256:e083881ff26019a3e8cb17e4d90cd06320b32de20af187705fdd16408f63ad93"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "R",
+    "AY",
+    "T"
+  ],
+  "identity_group": "espeak-en-us-m3",
+  "intended_text": "right",
+  "language": "en-US",
+  "normalized_text": "right",
+  "pronunciation_variants": [
+    [
+      "R",
+      "AY",
+      "T"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_e083881ff26019a3e8cb17e4d9",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_7afb00f44abf551dec3ee0ec29",
+  "schema_version": 1,
+  "seed": 657522606,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+m3",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:0a1797d06bf48d6cb91d756b6716d6d604790d77e2ed554d76975c653c4b62bf",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "right",
+      "voice_id": "espeak-ng:en-us+m3"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-right",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+m3"
+}

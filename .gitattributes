@@ -1,0 +1,21 @@
+# PXR1 documents and canonical JSON/TOML must keep LF bytes on every platform (hashes are contracts)
+fixtures/**/*.pxr  text eol=lf
+fixtures/**/*.json text eol=lf
+fixtures/**/*.toml text eol=lf
+fixtures/**/*.md   text eol=lf
+configs/**/*.pxr   text eol=lf
+configs/**/*.json  text eol=lf
+configs/**/*.toml  text eol=lf
+configs/**/*.md    text eol=lf
+src/pare/**/data/*.toml text eol=lf
+*.py   text eol=lf
+# Binary artifacts
+*.wav   binary
+*.npy   binary
+*.png   binary
+*.pcm16 binary
+# Malformed fixtures are byte-exact on purpose (e.g. CRLF for R-17): never normalise them
+fixtures/pxr-malformed/**  binary
+fixtures/wav-malformed/**  binary
+# Archived gate evidence: byte-exact (hashes are recorded in APPROVAL.md files)
+evidence/** text eol=lf

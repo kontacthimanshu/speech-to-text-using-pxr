@@ -1,0 +1,85 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.678875",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_f2ba05cce5c781851d1ceecd7c",
+    "ops": [
+      {
+        "op": "gain",
+        "params": {
+          "gain_db": -6.0
+        },
+        "seed": 2198921672
+      }
+    ],
+    "parent_sample_id": "smp_f2ba05cce5c781851d1ceecd7c"
+  },
+  "checksums": {
+    "pcm16": "sha256:4ed903a3169de559a6bfe7cecfac70c643f7981671b425e3f652726139f0a5ca",
+    "wav": "sha256:62f06f7d5ccec484c7952d647b38c1d5365be0055c2a8a2c810da4a477d7f02d"
+  },
+  "context_type": "minimal_pair",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "S",
+    "IH",
+    "P"
+  ],
+  "identity_group": "espeak-en-us-m3",
+  "intended_text": "sip",
+  "language": "en-US",
+  "normalized_text": "sip",
+  "pronunciation_variants": [
+    [
+      "S",
+      "IH",
+      "P"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_62f06f7d5ccec484c7952d647b",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_0c8dac04eae2679f8f2793d946",
+  "schema_version": 1,
+  "seed": 2198921672,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+m3",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:f2ba05cce5c781851d1ceecd7cbf1d399abf01bc2716dd94bac40be924e906b9",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "sip",
+      "voice_id": "espeak-ng:en-us+m3"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-sip",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+m3"
+}

@@ -1,0 +1,85 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "1.307625",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_5ae419e843258edb47287d97ba",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 10.0
+        },
+        "seed": 2950410853
+      }
+    ],
+    "parent_sample_id": "smp_5ae419e843258edb47287d97ba"
+  },
+  "checksums": {
+    "pcm16": "sha256:2dccd16f902f6b57d600f00950e8f7cfd60ad06f1a5d4f71ee19b1c38b0929fc",
+    "wav": "sha256:d07528bf48f0a42c5abdbf6bd4eee8497943eea9b91ed8249c802c90c084fa7e"
+  },
+  "context_type": "carrier",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "TH",
+    "AO",
+    "T"
+  ],
+  "identity_group": "espeak-en-us-m3",
+  "intended_text": "say thought again",
+  "language": "en-US",
+  "normalized_text": "say thought again",
+  "pronunciation_variants": [
+    [
+      "TH",
+      "AO",
+      "T"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_d07528bf48f0a42c5abdbf6bd4",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_625bdb89177408c04080262def",
+  "schema_version": 1,
+  "seed": 2950410853,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "say {w} again",
+    "engine_args": [
+      "-v",
+      "en-us+m3",
+      "-s",
+      "158",
+      "-p",
+      "58",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:5ae419e843258edb47287d97ba45c9aa94f02a6e3e693abd0cd80870ed9c60df",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 2,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 2.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "say thought again",
+      "voice_id": "espeak-ng:en-us+m3"
+    },
+    "unsupported": []
+  },
+  "target_id": "pc-carrier-th-ao-t",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+m3"
+}

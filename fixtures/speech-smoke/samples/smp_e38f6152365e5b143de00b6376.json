@@ -1,0 +1,90 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.499250",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_9aa3ed68d7350ebf0ca15c7fb2",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 10.0
+        },
+        "seed": 4201928850
+      }
+    ],
+    "parent_sample_id": "smp_9aa3ed68d7350ebf0ca15c7fb2"
+  },
+  "checksums": {
+    "pcm16": "sha256:bf4663822978720edb8505db3bd029db59aca617234e75fadf9e0e5b24d185d1",
+    "wav": "sha256:f11e92572e789a92df8aab03ff5ac0ff3a1564a9fd479e32092123788ea0e98a"
+  },
+  "context_type": "CVC",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "CH",
+    "IH",
+    "P"
+  ],
+  "identity_group": "libritts_r-spk0105",
+  "intended_text": "chip",
+  "language": "en-US",
+  "normalized_text": "chip",
+  "pronunciation_variants": [
+    [
+      "CH",
+      "IH",
+      "P"
+    ]
+  ],
+  "provider": "piper",
+  "provider_model": "en_US-libritts_r-medium",
+  "provider_version": "piper 1.9.0",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_f11e92572e789a92df8aab03ff",
+  "rights_ref": "rights_piper_libritts_r",
+  "sample_id": "smp_e38f6152365e5b143de00b6376",
+  "schema_version": 1,
+  "seed": 4201928850,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "--model",
+      "en_US-libritts_r-medium.onnx",
+      "--output_file",
+      "{out}",
+      "--speaker",
+      "105",
+      "--length-scale",
+      "1.111",
+      "--noise-scale",
+      "0.667",
+      "--noise-w",
+      "0.8"
+    ],
+    "item_key": "sha256:9aa3ed68d7350ebf0ca15c7fb2381bd091e85b95394d4c0091c863c58c442392",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "chip",
+      "voice_id": "piper:en_US-libritts_r-medium#spk0105"
+    },
+    "unsupported": [
+      "pitch"
+    ]
+  },
+  "target_id": "pc-cvc-ch-ih-p",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "piper:en_US-libritts_r-medium#spk0105"
+}

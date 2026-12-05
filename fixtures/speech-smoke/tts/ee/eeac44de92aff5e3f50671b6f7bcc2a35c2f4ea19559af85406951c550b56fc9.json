@@ -1,0 +1,27 @@
+{
+  "engine_args": [
+    "-v",
+    "en-us+f2",
+    "-s",
+    "158",
+    "-p",
+    "42",
+    "-w",
+    "{out}",
+    "--stdin"
+  ],
+  "engine_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "provider_id": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "request": {
+    "phonemes": null,
+    "pitch_semitones": -2.0,
+    "rate": 0.9,
+    "seed": null,
+    "text": "boy",
+    "voice_id": "espeak-ng:en-us+f2"
+  },
+  "request_sha256": "sha256:eeac44de92aff5e3f50671b6f7bcc2a35c2f4ea19559af85406951c550b56fc9",
+  "unsupported": [],
+  "wav_sha256": "sha256:8b5bda2fb253071d3ae3570a77dcd4fc7ed408c69fd700b6cf6cccb5031d265a"
+}

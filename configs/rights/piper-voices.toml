@@ -1,0 +1,15 @@
+rights_id = "rights_piper_libritts_r"
+kind = "voice_licence"
+licence_id = "CC-BY-4.0"
+attribution = "Piper voice en_US-libritts_r-medium; LibriTTS-R corpus by Koizumi et al. (2023), derived from LibriTTS (Zen et al., 2019)."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium"
+retention_policy = "retain"
+# Review 2026-12-05 (Claude, under owner delegation; see docs/decisions/0002-owner-delegation.md):
+# - MODEL_CARD of en_US-libritts_r-medium: dataset LibriTTS-R (openslr.org/141), CC BY 4.0.
+# - The model is fine-tuned from en_US-lessac-medium, whose data is under the Blizzard 2013
+#   Lessac "Research Licence Agreement": research purposes only; commercial use, including
+#   speech-recognition products, is excluded. It is silent on derived models.
+# Decision: approved for PARE research use only (consent_scope). Generated audio must not ship
+# in, or train, a commercial product; replace these fixtures before any commercial use.
+consent_scope = "research-only (non-commercial); parent model lessac is Blizzard 2013 research licence"
+rights_status = "approved"

@@ -1,0 +1,30 @@
+# eSpeak NG voices (research R-008). Formant synthesis; variants of the en-us voice are distinct
+# settings of one engine voice and share `base_model_id`. eSpeak NG and its voice data are GPL-3.0,
+# distributed with the engine.
+provider = "espeak-ng"
+
+[[voices]]
+voice_id = "espeak-ng:en-us+m3"
+base_model_id = "espeak-ng:en-us"
+identity_group = "espeak-en-us-m3"
+language = "en-US"
+accent = "en-US"
+licence = "GPL-3.0-or-later"
+attribution = "eSpeak NG speech synthesizer (https://github.com/espeak-ng/espeak-ng)."
+rights_ref = "rights_espeak_ng"
+rights_status = "approved"
+engine = { voice = "en-us+m3" }
+capabilities = { phoneme_input = true, ssml = false, rate = true, pitch = true, seed = false, alignment_output = false }
+
+[[voices]]
+voice_id = "espeak-ng:en-us+f2"
+base_model_id = "espeak-ng:en-us"
+identity_group = "espeak-en-us-f2"
+language = "en-US"
+accent = "en-US"
+licence = "GPL-3.0-or-later"
+attribution = "eSpeak NG speech synthesizer (https://github.com/espeak-ng/espeak-ng)."
+rights_ref = "rights_espeak_ng"
+rights_status = "approved"
+engine = { voice = "en-us+f2" }
+capabilities = { phoneme_input = true, ssml = false, rate = true, pitch = true, seed = false, alignment_output = false }

@@ -1,0 +1,20 @@
+{
+  "adpcm.wav": "E-AUDIO-UNSUPPORTED-FORMAT",
+  "alaw.wav": "E-AUDIO-UNSUPPORTED-FORMAT",
+  "channels-9.wav": "E-AUDIO-CHANNELS",
+  "chunk-size-beyond-eof.wav": "E-AUDIO-TRUNCATED",
+  "data-before-fmt.wav": "E-AUDIO-CHUNK-ORDER",
+  "data-not-block-aligned.wav": "E-AUDIO-BLOCK-ALIGN",
+  "declares-4gib.wav": "E-AUDIO-TOO-LARGE",
+  "duration-41s.wav": "E-AUDIO-TOO-LONG",
+  "empty.wav": "E-AUDIO-EMPTY",
+  "float32-inf.wav": "E-AUDIO-NONFINITE",
+  "float32-nan.wav": "E-AUDIO-NONFINITE",
+  "mulaw.wav": "E-AUDIO-UNSUPPORTED-FORMAT",
+  "pcm-12bit.wav": "E-AUDIO-UNSUPPORTED-FORMAT",
+  "rate-384000.wav": "E-AUDIO-RATE",
+  "rate-4000.wav": "E-AUDIO-RATE",
+  "truncated-header.wav": "E-AUDIO-TRUNCATED",
+  "wrong-riff-magic.wav": "E-AUDIO-NOT-RIFF",
+  "zero-length-data.wav": "E-AUDIO-NO-DATA"
+}

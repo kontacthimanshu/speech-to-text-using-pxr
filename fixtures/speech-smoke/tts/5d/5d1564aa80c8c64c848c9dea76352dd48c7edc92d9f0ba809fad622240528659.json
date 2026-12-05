@@ -1,0 +1,27 @@
+{
+  "engine_args": [
+    "-v",
+    "en-us+f2",
+    "-s",
+    "158",
+    "-p",
+    "50",
+    "-w",
+    "{out}",
+    "--stdin"
+  ],
+  "engine_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "provider_id": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "request": {
+    "phonemes": null,
+    "pitch_semitones": 0.0,
+    "rate": 0.9,
+    "seed": null,
+    "text": "food",
+    "voice_id": "espeak-ng:en-us+f2"
+  },
+  "request_sha256": "sha256:5d1564aa80c8c64c848c9dea76352dd48c7edc92d9f0ba809fad622240528659",
+  "unsupported": [],
+  "wav_sha256": "sha256:e6c6e635dfd6176499452355d7ec9c5462bba11e362f656f0f301a3420576a36"
+}

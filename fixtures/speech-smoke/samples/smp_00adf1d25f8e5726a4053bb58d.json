@@ -1,0 +1,87 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.784125",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_e2c151b1e8ea238dddf12a087b",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 20.0
+        },
+        "seed": 3890296927
+      }
+    ],
+    "parent_sample_id": "smp_e2c151b1e8ea238dddf12a087b"
+  },
+  "checksums": {
+    "pcm16": "sha256:5522595643f2da198047291b98a2dc117d91b8837871a7dbc4a0deb193898dab",
+    "wav": "sha256:8729649bc27b1d32b52ef2394f7e06aec916ea6f7e29a8dec61ac14bdb0b5ca1"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "L",
+    "EH",
+    "F",
+    "T"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "left",
+  "language": "en-US",
+  "normalized_text": "left",
+  "pronunciation_variants": [
+    [
+      "L",
+      "EH",
+      "F",
+      "T"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_8729649bc27b1d32b52ef2394f",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_00adf1d25f8e5726a4053bb58d",
+  "schema_version": 1,
+  "seed": 3890296927,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:e2c151b1e8ea238dddf12a087bb938aa1c357e3447f4b342156181a85ec82f9d",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "left",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-left",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

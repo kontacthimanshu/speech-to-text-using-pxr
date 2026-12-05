@@ -1,0 +1,347 @@
+# Phase 1 smoke corpus (T073): 20 words incl. minimal pairs, 17 phone contexts,
+# one connected sentence and one deliberately unsupported context; 4 voices across 2 engines.
+schema_version = 1
+manifest_id = "smoke-words-v1"
+manifest_version = "1.0.0"
+language = "en-US"
+phone_inventory = "en-US-arpabet39-v1"
+lexicon = "lexicon-smoke"
+
+[budget]
+max_requests = 500
+max_cost_units = 0
+max_wall_s = 1800
+
+[execution]
+concurrency = 2
+timeout_s = 30
+max_attempts = 3
+max_requests_per_s = 5
+seed = 20261205
+
+[[voices]]
+voice_id = "piper:en_US-libritts_r-medium#spk0012"
+identity_group = "libritts_r-spk0012"
+
+[[voices]]
+voice_id = "piper:en_US-libritts_r-medium#spk0105"
+identity_group = "libritts_r-spk0105"
+
+[[voices]]
+voice_id = "espeak-ng:en-us+m3"
+identity_group = "espeak-en-us-m3"
+
+[[voices]]
+voice_id = "espeak-ng:en-us+f2"
+identity_group = "espeak-en-us-f2"
+
+[[targets]]
+target_id = "w-yes"
+kind = "word"
+text = "yes"
+expected_phones = ["Y", "EH", "S"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-no"
+kind = "word"
+text = "no"
+expected_phones = ["N", "OW"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-up"
+kind = "word"
+text = "up"
+expected_phones = ["AH", "P"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-down"
+kind = "word"
+text = "down"
+expected_phones = ["D", "AW", "N"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-left"
+kind = "word"
+text = "left"
+expected_phones = ["L", "EH", "F", "T"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-right"
+kind = "word"
+text = "right"
+expected_phones = ["R", "AY", "T"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-on"
+kind = "word"
+text = "on"
+expected_phones = ["AA", "N"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-off"
+kind = "word"
+text = "off"
+expected_phones = ["AO", "F"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-stop"
+kind = "word"
+text = "stop"
+expected_phones = ["S", "T", "AA", "P"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-go"
+kind = "word"
+text = "go"
+expected_phones = ["G", "OW"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-three"
+kind = "word"
+text = "three"
+expected_phones = ["TH", "R", "IY"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-four"
+kind = "word"
+text = "four"
+expected_phones = ["F", "AO", "R"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-five"
+kind = "word"
+text = "five"
+expected_phones = ["F", "AY", "V"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-seven"
+kind = "word"
+text = "seven"
+expected_phones = ["S", "EH", "V", "AH", "N"]
+context_type = "bare"
+carriers = ["{w}", "say {w} again"]
+
+[[targets]]
+target_id = "w-bit"
+kind = "word"
+text = "bit"
+expected_phones = ["B", "IH", "T"]
+context_type = "minimal_pair"
+carriers = ["{w}"]
+
+[[targets]]
+target_id = "w-bet"
+kind = "word"
+text = "bet"
+expected_phones = ["B", "EH", "T"]
+context_type = "minimal_pair"
+carriers = ["{w}"]
+
+[[targets]]
+target_id = "w-pat"
+kind = "word"
+text = "pat"
+expected_phones = ["P", "AE", "T"]
+context_type = "minimal_pair"
+carriers = ["{w}"]
+
+[[targets]]
+target_id = "w-bat"
+kind = "word"
+text = "bat"
+expected_phones = ["B", "AE", "T"]
+context_type = "minimal_pair"
+carriers = ["{w}"]
+
+[[targets]]
+target_id = "w-sip"
+kind = "word"
+text = "sip"
+expected_phones = ["S", "IH", "P"]
+context_type = "minimal_pair"
+carriers = ["{w}"]
+
+[[targets]]
+target_id = "w-zip"
+kind = "word"
+text = "zip"
+expected_phones = ["Z", "IH", "P"]
+context_type = "minimal_pair"
+carriers = ["{w}"]
+
+[[targets]]
+target_id = "pc-cv-b-iy"
+kind = "phone_context"
+text = "bee"
+expected_phones = ["B", "IY"]
+context_type = "CV"
+
+[[targets]]
+target_id = "pc-cv-b-ey"
+kind = "phone_context"
+text = "bay"
+expected_phones = ["B", "EY"]
+context_type = "CV"
+
+[[targets]]
+target_id = "pc-cv-hh-aw"
+kind = "phone_context"
+text = "how"
+expected_phones = ["HH", "AW"]
+context_type = "CV"
+
+[[targets]]
+target_id = "pc-cv-b-oy"
+kind = "phone_context"
+text = "boy"
+expected_phones = ["B", "OY"]
+context_type = "CV"
+
+[[targets]]
+target_id = "pc-vc-ae-d"
+kind = "phone_context"
+text = "add"
+expected_phones = ["AE", "D"]
+context_type = "VC"
+
+[[targets]]
+target_id = "pc-vc-iy-z"
+kind = "phone_context"
+text = "ease"
+expected_phones = ["IY", "Z"]
+context_type = "VC"
+
+[[targets]]
+target_id = "pc-cvc-ch-ih-p"
+kind = "phone_context"
+text = "chip"
+expected_phones = ["CH", "IH", "P"]
+context_type = "CVC"
+
+[[targets]]
+target_id = "pc-cvc-jh-ah-jh"
+kind = "phone_context"
+text = "judge"
+expected_phones = ["JH", "AH", "JH"]
+context_type = "CVC"
+
+[[targets]]
+target_id = "pc-cvc-m-ae-n"
+kind = "phone_context"
+text = "man"
+expected_phones = ["M", "AE", "N"]
+context_type = "CVC"
+
+[[targets]]
+target_id = "pc-cvc-th-ih-ng"
+kind = "phone_context"
+text = "thing"
+expected_phones = ["TH", "IH", "NG"]
+context_type = "CVC"
+
+[[targets]]
+target_id = "pc-cvc-l-ay-t"
+kind = "phone_context"
+text = "light"
+expected_phones = ["L", "AY", "T"]
+context_type = "CVC"
+
+[[targets]]
+target_id = "pc-cvc-b-ey-zh"
+kind = "phone_context"
+text = "beige"
+expected_phones = ["B", "EY", "ZH"]
+context_type = "CVC"
+
+[[targets]]
+target_id = "pc-cvc-g-uh-d"
+kind = "phone_context"
+text = "good"
+expected_phones = ["G", "UH", "D"]
+context_type = "CVC"
+
+[[targets]]
+target_id = "pc-cvc-f-uw-d"
+kind = "phone_context"
+text = "food"
+expected_phones = ["F", "UW", "D"]
+context_type = "CVC"
+
+[[targets]]
+target_id = "pc-cvc-w-ih-ng"
+kind = "phone_context"
+text = "wing"
+expected_phones = ["W", "IH", "NG"]
+context_type = "CVC"
+
+[[targets]]
+target_id = "pc-cluster-s-t-r-iy-t"
+kind = "phone_context"
+text = "street"
+expected_phones = ["S", "T", "R", "IY", "T"]
+context_type = "cluster"
+
+[[targets]]
+target_id = "pc-carrier-th-ao-t"
+kind = "phone_context"
+text = "thought"
+expected_phones = ["TH", "AO", "T"]
+context_type = "carrier"
+carriers = ["say {w} again"]
+
+[[targets]]
+target_id = "s-young-ship"
+kind = "sentence"
+text = "The young ship sang a very cheap song."
+expected_phones = ["DH", "AH", "Y", "AH", "NG", "SH", "IH", "P", "S", "AE", "NG", "AH", "V", "EH", "R", "IY", "CH", "IY", "P", "S", "AO", "NG"]
+context_type = "sentence"
+
+[[targets]]
+target_id = "pc-unsupported-initial-ng"
+kind = "phone_context"
+text = "[[Nap]]"
+expected_phones = ["NG", "AE", "P"]
+context_type = "CV"
+expect_unsupported = true  # word-initial NG is phonotactically impossible in English
+
+[variation]
+realizations_per_target_voice = 3
+rate = [0.9, 1.0, 1.1]
+pitch_semitones = [-2, 0, 2]
+
+[[augmentations]]
+kind = "gain"
+gain_db = [-6]
+seed = 3
+
+[[augmentations]]
+kind = "noise"
+noise_source = "white"
+snr_db = [20, 10]
+seed = 7

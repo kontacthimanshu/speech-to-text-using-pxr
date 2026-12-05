@@ -1,0 +1,173 @@
+# Phase 1 acceptance gate (contracts/gate-report.md section 1).
+# Thresholds are copied from specs/001-pare-acoustic-recognition/spec.md and MUST NOT differ from
+# it. Changes need the `gate-change` PR label and owner review; the file's SHA-256 is recorded in
+# every report.
+schema_version = 1
+gate_id = "phase1"
+gate_version = "1.0.0"
+phase = 1
+spec_ref = "specs/001-pare-acoustic-recognition/spec.md"
+
+[[criteria]]
+id = "SC-101"
+requirements = ["FR-005", "FR-006"]
+description = "100% exact pixel and metadata round trip, >= 1,000 randomized matrices + golden fixtures"
+evidence = "codec_conformance"
+metric = "exact_roundtrip_rate"
+op = "=="
+threshold = 1.0
+min_denominator = 1000
+requires = ["reference_codec"]
+
+[[criteria]]
+id = "SC-102"
+requirements = ["FR-001", "FR-002"]
+description = "All declared valid WAVs convert; all declared malformed/oversized inputs refused"
+evidence = "conversion_fixtures"
+metric = "fixture_outcome_rate"
+op = "=="
+threshold = 1.0
+min_denominator = 1
+
+[[criteria]]
+id = "SC-103"
+requirements = ["FR-003"]
+description = "Known tones localized within the expected STFT bin tolerance"
+evidence = "tone_localization"
+metric = "tone_localized_rate"
+op = "=="
+threshold = 1.0
+min_denominator = 1
+
+[[criteria]]
+id = "SC-104"
+requirements = ["FR-004", "FR-007", "FR-008"]
+description = "Dimensions and time mapping correct; matrix reconstructible without the WAV"
+evidence = "timing"
+metric = "timing_correct_rate"
+op = "=="
+threshold = 1.0
+min_denominator = 1
+
+[[criteria]]
+id = "SC-105"
+requirements = ["FR-003", "FR-049"]
+description = "Deterministic repeated output hashes in the pinned environment"
+evidence = "determinism"
+metric = "deterministic_rate"
+op = "=="
+threshold = 1.0
+min_denominator = 1
+
+[[criteria]]
+id = "SC-106"
+requirements = ["FR-009"]
+description = "In-range normalized 8-bit intensity error <= 0.5/255; clipped values counted apart"
+evidence = "quantization"
+metric = "max_abs_error_normalized_in_range"
+op = "<="
+threshold = 0.0019607843137254902
+tolerance = 1e-12
+min_denominator = 1
+
+[[criteria]]
+id = "SC-107"
+requirements = ["FR-009", "FR-011", "FR-018", "FR-053"]
+description = "Conversion report; corpus-generation smoke run and codec/pipeline integration suites pass"
+evidence = "corpus_smoke"
+metric = "smoke_and_integration_passed"
+op = "=="
+threshold = true
+
+[[criteria]]
+id = "SC-070"
+requirements = ["FR-050", "FR-051", "FR-052", "FR-056"]
+description = "Required deterministic tests pass; core >= 90% line / 85% branch; project >= 85% line"
+evidence = "coverage"
+metric = "tests_failed"
+op = "=="
+threshold = 0
+min_denominator = 1
+
+  [[criteria.additional]]
+  metric = "core_line"
+  op = ">="
+  threshold = 0.90
+
+  [[criteria.additional]]
+  metric = "core_branch"
+  op = ">="
+  threshold = 0.85
+
+  [[criteria.additional]]
+  metric = "project_line"
+  op = ">="
+  threshold = 0.85
+
+[[criteria]]
+id = "SC-071"
+requirements = ["FR-008", "FR-033", "FR-048"]
+description = "Decoded PXR only; offline; no external/pretrained ASR or concealed features"
+evidence = "offline_guard"
+metric = "offline_checks_rate"
+op = "=="
+threshold = 1.0
+min_denominator = 1
+
+[[criteria]]
+id = "SC-072"
+requirements = ["FR-017", "FR-018", "FR-020", "FR-021", "FR-022", "FR-023"]
+description = "Rights, hashes, split isolation, duplicate audits, frozen manifests; absent evidence BLOCKED"
+evidence = "data_integrity"
+metric = "integrity_checks_rate"
+op = "=="
+threshold = 1.0
+min_denominator = 1
+
+[[criteria]]
+id = "SC-073"
+requirements = ["FR-009", "FR-025", "FR-027"]
+description = "Baselines: quantization, storage/compression and runtime trade-offs incl. unfavourable"
+evidence = "baselines"
+metric = "baselines_reported"
+op = "=="
+threshold = true
+
+[[criteria]]
+id = "SC-074"
+requirements = ["FR-057"]
+description = "Pinned environment; p50/p95 latency, RTF, peak RAM, storage; >10% regression needs approval"
+evidence = "environment"
+metric = "resources_reported"
+op = "=="
+threshold = true
+
+  [[criteria.additional]]
+  metric = "max_regression_ratio"
+  op = "<="
+  threshold = 1.10
+
+[[criteria]]
+id = "SC-075"
+requirements = ["FR-055", "FR-058"]
+description = "Repeatable gate command emits JSON + Markdown with explicit status and nonzero exit"
+evidence = "report_contract"
+metric = "report_contract_ok"
+op = "=="
+threshold = true
+
+[[criteria]]
+id = "GOV-001"
+requirements = ["FR-059", "FR-060"]
+description = "Owner decision record for increment scope and the Principle I codec interpretation"
+evidence = "governance"
+metric = "owner_decision_accepted"
+op = "=="
+threshold = true
+
+[[criteria]]
+id = "SC-076"
+requirements = ["FR-060"]
+description = "Project owner explicitly approves formal phase completion"
+evidence = "release_approval"
+owner_approval = true

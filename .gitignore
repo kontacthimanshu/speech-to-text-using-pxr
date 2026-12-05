@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PARE runtime outputs (never committed; evidence is archived explicitly)
+/data/
+/out/
+/artifacts/
+.venv/
+.hypothesis/
+coverage.json
+.coverage
+
+# Pinned reference codec checkout (created by tools/fetch_cssimg.py; SHA-1 repo cannot be a submodule of this SHA-256 repo)
+external/
+/models/

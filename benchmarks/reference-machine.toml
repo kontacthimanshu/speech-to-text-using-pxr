@@ -1,0 +1,44 @@
+# Phase 1 reference machine and benchmark baseline (SC-074, research R-015).
+#
+# [machine] comes from `pare env fingerprint`. [baseline] comes from `pare bench phase1`: the 5
+# default signal fixtures, 1 untimed warm-up and 20 timed conversions each, in a fresh process,
+# on this machine. The gate's SC-074 check runs exactly the same command, so it measures the same
+# thing as this baseline.
+#
+# Measurement record (2026-12-05), six fresh-process runs:
+#   p95 latency (ms): 16.127, 16.107, 13.882, 16.760, 17.015, 16.758  -> median 16.44, max +3.5%
+#   peak RSS (bytes): 122986496, 123625472, 123289600, 123895808, 123166720, 123424768
+#                     -> median 123357184
+# Before the warm-up and fresh-process change, a single 16-sample pass ranged from 9.8 to 110 ms
+# p95, and in-process peak RSS reflected earlier gate collectors (156 MB). Neither could support a
+# 10% rule.
+#
+# The env fingerprint id changes whenever installed tools change (Piper and eSpeak NG were added
+# today). The regression rule compares figures, not ids; the id is recorded for traceability.
+
+[machine]
+env_fingerprint_id = "sha256:60da48aa890b5f9c23fe0f9b111ff7cb2ea76b7a48e42b800230c62cf355a8da"
+os = "Windows 11"
+cpu_model = "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel"
+logical_cores = 8
+threads_used = 1
+ram_bytes = 33847832576
+python_version = "3.14.6"
+piper_version = "1.9.0"
+espeak_ng_version = "1.52.0"
+
+[baseline]
+latency_ms_p95 = 16.44
+peak_rss_bytes = 123357184
+env_fingerprint_id = "sha256:60da48aa890b5f9c23fe0f9b111ff7cb2ea76b7a48e42b800230c62cf355a8da"
+
+[accepted]
+approved_by = "Claude, under owner delegation (docs/decisions/0002-owner-delegation.md)"
+date = "2026-12-05"
+
+# A latency or peak-memory increase above 10% needs an explanation and approval, e.g.:
+# [[approved_regression]]
+# metric = "latency_ms_p95"
+# max_ratio = 1.25
+# reason = "..."
+# approved_by = ""
