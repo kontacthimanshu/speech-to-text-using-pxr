@@ -1,0 +1,77 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "1.312925",
+    "sample_rate_hz": 22050
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_242a15dcc57d0eb70eeb075c4d",
+    "ops": [],
+    "parent_sample_id": null
+  },
+  "checksums": {
+    "pcm16": "sha256:c1a68138b7567ad68d0cc5518abb065c1bd6346c57e41f394d98543c67acdac9",
+    "wav": "sha256:094b6b943c13c4d1a46604d24c4871ec1f8896c94299f8884b61f596ab778f50"
+  },
+  "context_type": "carrier",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "TH",
+    "AO",
+    "T"
+  ],
+  "identity_group": "espeak-en-us-m3",
+  "intended_text": "say thought again",
+  "language": "en-US",
+  "normalized_text": "say thought again",
+  "pronunciation_variants": [
+    [
+      "TH",
+      "AO",
+      "T"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_094b6b943c13c4d1a46604d24c",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_242a15dcc57d0eb70eeb075c4d",
+  "schema_version": 1,
+  "seed": null,
+  "source_type": "synthetic",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "say {w} again",
+    "engine_args": [
+      "-v",
+      "en-us+m3",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:242a15dcc57d0eb70eeb075c4dc8d48528210346a7ac2c678176492bdfc445cf",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "say thought again",
+      "voice_id": "espeak-ng:en-us+m3"
+    },
+    "unsupported": []
+  },
+  "target_id": "pc-carrier-th-ao-t",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+m3"
+}

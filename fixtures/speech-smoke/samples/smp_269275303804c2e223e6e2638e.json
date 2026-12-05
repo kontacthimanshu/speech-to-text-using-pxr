@@ -1,0 +1,90 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.429625",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_ffb89750ad85ff01fed51b386f",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 10.0
+        },
+        "seed": 3189624963
+      }
+    ],
+    "parent_sample_id": "smp_ffb89750ad85ff01fed51b386f"
+  },
+  "checksums": {
+    "pcm16": "sha256:1e4f06d00a3f9801cf208a6ff0f3104556d5f4e2c0686149e213bf9d18db6b55",
+    "wav": "sha256:cf18292035c7dd6c634b17c3c14de6735df75b7f0966c291823dd89b8f7a412e"
+  },
+  "context_type": "minimal_pair",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "P",
+    "AE",
+    "T"
+  ],
+  "identity_group": "libritts_r-spk0012",
+  "intended_text": "pat",
+  "language": "en-US",
+  "normalized_text": "pat",
+  "pronunciation_variants": [
+    [
+      "P",
+      "AE",
+      "T"
+    ]
+  ],
+  "provider": "piper",
+  "provider_model": "en_US-libritts_r-medium",
+  "provider_version": "piper 1.9.0",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_cf18292035c7dd6c634b17c3c1",
+  "rights_ref": "rights_piper_libritts_r",
+  "sample_id": "smp_269275303804c2e223e6e2638e",
+  "schema_version": 1,
+  "seed": 3189624963,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "--model",
+      "en_US-libritts_r-medium.onnx",
+      "--output_file",
+      "{out}",
+      "--speaker",
+      "12",
+      "--length-scale",
+      "1.111",
+      "--noise-scale",
+      "0.667",
+      "--noise-w",
+      "0.8"
+    ],
+    "item_key": "sha256:ffb89750ad85ff01fed51b386fe745db0395ab95e9bad16135e6f8eb27e03c14",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "pat",
+      "voice_id": "piper:en_US-libritts_r-medium#spk0012"
+    },
+    "unsupported": [
+      "pitch"
+    ]
+  },
+  "target_id": "w-pat",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "piper:en_US-libritts_r-medium#spk0012"
+}

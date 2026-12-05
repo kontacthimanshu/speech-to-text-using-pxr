@@ -1,0 +1,27 @@
+{
+  "engine_args": [
+    "-v",
+    "en-us+m3",
+    "-s",
+    "158",
+    "-p",
+    "58",
+    "-w",
+    "{out}",
+    "--stdin"
+  ],
+  "engine_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "provider_id": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "request": {
+    "phonemes": null,
+    "pitch_semitones": 2.0,
+    "rate": 0.9,
+    "seed": null,
+    "text": "wing",
+    "voice_id": "espeak-ng:en-us+m3"
+  },
+  "request_sha256": "sha256:9f7f4a950e61382e34d6acbcf083db3c7caa96f5bc4d509aaad466fbd0c613b4",
+  "unsupported": [],
+  "wav_sha256": "sha256:d6df5606a25984b2315fbadc38ec1bf3164131d1818b709c1c30e9d4885e0bc0"
+}

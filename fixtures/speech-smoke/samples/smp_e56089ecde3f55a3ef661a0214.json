@@ -1,0 +1,83 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.711625",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_1886703abd8a6b2a8355431c3e",
+    "ops": [
+      {
+        "op": "gain",
+        "params": {
+          "gain_db": -6.0
+        },
+        "seed": 2333998894
+      }
+    ],
+    "parent_sample_id": "smp_1886703abd8a6b2a8355431c3e"
+  },
+  "checksums": {
+    "pcm16": "sha256:174780e6ef4f62734c63dd62ccd3e6d22b792612e028650e4a5572ce74180aed",
+    "wav": "sha256:f2b78df90b149cf29f6c18d38132eb34a2af71c91d9a53ba9c93a3a7b5985e15"
+  },
+  "context_type": "CV",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "B",
+    "IY"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "bee",
+  "language": "en-US",
+  "normalized_text": "bee",
+  "pronunciation_variants": [
+    [
+      "B",
+      "IY"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_f2b78df90b149cf29f6c18d381",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_e56089ecde3f55a3ef661a0214",
+  "schema_version": 1,
+  "seed": 2333998894,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:1886703abd8a6b2a8355431c3e67642e1d446715838a7a93597c8e4e9d191f29",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "bee",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "pc-cv-b-iy",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

@@ -1,0 +1,32 @@
+{
+  "engine_args": [
+    "--model",
+    "en_US-libritts_r-medium.onnx",
+    "--output_file",
+    "{out}",
+    "--speaker",
+    "105",
+    "--length-scale",
+    "1.111",
+    "--noise-scale",
+    "0.667",
+    "--noise-w",
+    "0.8"
+  ],
+  "engine_version": "piper 1.9.0",
+  "provider_id": "piper",
+  "provider_model": "en_US-libritts_r-medium",
+  "request": {
+    "phonemes": null,
+    "pitch_semitones": 0.0,
+    "rate": 0.9,
+    "seed": null,
+    "text": "beige",
+    "voice_id": "piper:en_US-libritts_r-medium#spk0105"
+  },
+  "request_sha256": "sha256:47cdcbfa926705748d14bd2540ea51873f78e55b2afc53c1a668784ca4628508",
+  "unsupported": [
+    "pitch"
+  ],
+  "wav_sha256": "sha256:a8b84b69850295f3743d977b6b0f3dd3f04fab60ef583a192c8cbca2da94e90e"
+}

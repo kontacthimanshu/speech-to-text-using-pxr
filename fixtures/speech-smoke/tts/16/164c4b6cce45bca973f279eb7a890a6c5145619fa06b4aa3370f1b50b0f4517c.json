@@ -1,0 +1,27 @@
+{
+  "engine_args": [
+    "-v",
+    "en-us+m3",
+    "-s",
+    "158",
+    "-p",
+    "42",
+    "-w",
+    "{out}",
+    "--stdin"
+  ],
+  "engine_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "provider_id": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "request": {
+    "phonemes": null,
+    "pitch_semitones": -2.0,
+    "rate": 0.9,
+    "seed": null,
+    "text": "seven",
+    "voice_id": "espeak-ng:en-us+m3"
+  },
+  "request_sha256": "sha256:164c4b6cce45bca973f279eb7a890a6c5145619fa06b4aa3370f1b50b0f4517c",
+  "unsupported": [],
+  "wav_sha256": "sha256:9182e2dd24c8d35e822cb29889d667edd3b2b70f88dbe7cf316f1a3c1d7e43a7"
+}

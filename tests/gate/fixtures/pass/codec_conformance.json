@@ -1,0 +1,1 @@
+{"collector": "codec_conformance", "status": "ok", "metrics": {"exact_roundtrip_rate": {"observed": 1.0, "numerator": 1000, "denominator": 1000}}, "evidence": ["artifacts/codec/roundtrip.jsonl"]}

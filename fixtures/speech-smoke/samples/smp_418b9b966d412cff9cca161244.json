@@ -1,0 +1,85 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.752500",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_50f2c9d9534c4e38313a3812c9",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 20.0
+        },
+        "seed": 1641801626
+      }
+    ],
+    "parent_sample_id": "smp_50f2c9d9534c4e38313a3812c9"
+  },
+  "checksums": {
+    "pcm16": "sha256:e9bcc06bb5fae5413d22fd680c3c1849c7629093764b41424e23bfe5c6748362",
+    "wav": "sha256:9f6827e54b86be6c45c07afd5bc9d40a6806621607e26e03f1b8f552eaa99fd9"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "D",
+    "AW",
+    "N"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "down",
+  "language": "en-US",
+  "normalized_text": "down",
+  "pronunciation_variants": [
+    [
+      "D",
+      "AW",
+      "N"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_9f6827e54b86be6c45c07afd5b",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_418b9b966d412cff9cca161244",
+  "schema_version": 1,
+  "seed": 1641801626,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "42",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:50f2c9d9534c4e38313a3812c909380028ec42ea513b0d41b8989b05f9cb2284",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": -2.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "down",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-down",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

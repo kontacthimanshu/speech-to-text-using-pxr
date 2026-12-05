@@ -1,0 +1,81 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.826939",
+    "sample_rate_hz": 22050
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_457e3644b97301751c3af8d538",
+    "ops": [],
+    "parent_sample_id": null
+  },
+  "checksums": {
+    "pcm16": "sha256:2bc35f29073e0e9361d5db53417cb1dce246b78a847f0f5c945fe50319afc7e5",
+    "wav": "sha256:6401cf63443768b4e94025e33ce3d491042ce403f3f7852a291a6599f250b9c0"
+  },
+  "context_type": "cluster",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "S",
+    "T",
+    "R",
+    "IY",
+    "T"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "street",
+  "language": "en-US",
+  "normalized_text": "street",
+  "pronunciation_variants": [
+    [
+      "S",
+      "T",
+      "R",
+      "IY",
+      "T"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_6401cf63443768b4e94025e33c",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_457e3644b97301751c3af8d538",
+  "schema_version": 1,
+  "seed": null,
+  "source_type": "synthetic",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "42",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:457e3644b97301751c3af8d5384fd4729d8ea54d1228a2aa3aaa5477e161680a",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": -2.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "street",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "pc-cluster-s-t-r-iy-t",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

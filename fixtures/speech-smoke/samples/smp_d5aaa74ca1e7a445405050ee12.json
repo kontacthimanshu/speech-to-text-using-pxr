@@ -1,0 +1,85 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.708562",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_f758bc587ccb86346b3d7af33c",
+    "ops": [
+      {
+        "op": "gain",
+        "params": {
+          "gain_db": -6.0
+        },
+        "seed": 3071493632
+      }
+    ],
+    "parent_sample_id": "smp_f758bc587ccb86346b3d7af33c"
+  },
+  "checksums": {
+    "pcm16": "sha256:faf368bbfcd0b7a5b85927f8c232007005288910bf7553ae93dd20ba27cee765",
+    "wav": "sha256:63091a0c7ba638668348b7c5aff0c4c65faf5955d8eb1b24dee44d0dc583ef4d"
+  },
+  "context_type": "minimal_pair",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "B",
+    "EH",
+    "T"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "bet",
+  "language": "en-US",
+  "normalized_text": "bet",
+  "pronunciation_variants": [
+    [
+      "B",
+      "EH",
+      "T"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_63091a0c7ba638668348b7c5af",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_d5aaa74ca1e7a445405050ee12",
+  "schema_version": 1,
+  "seed": 3071493632,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "42",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:f758bc587ccb86346b3d7af33c1a1114252ae5765a35ffd362014e69eff33ecd",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": -2.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "bet",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-bet",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

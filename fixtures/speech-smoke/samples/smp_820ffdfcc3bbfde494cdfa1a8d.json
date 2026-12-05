@@ -1,0 +1,89 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.826000",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_ba04e097dd72e5ee87dd20a1a9",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 20.0
+        },
+        "seed": 1806389948
+      }
+    ],
+    "parent_sample_id": "smp_ba04e097dd72e5ee87dd20a1a9"
+  },
+  "checksums": {
+    "pcm16": "sha256:9a8e1e9c5ed29d106cac3167a49c99a83de08b90011af535c05a2d06bac1296c",
+    "wav": "sha256:c9d1616882790a45963dfd513499e22366fbdd63a3842da32fbea95f375a2b1c"
+  },
+  "context_type": "cluster",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "S",
+    "T",
+    "R",
+    "IY",
+    "T"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "street",
+  "language": "en-US",
+  "normalized_text": "street",
+  "pronunciation_variants": [
+    [
+      "S",
+      "T",
+      "R",
+      "IY",
+      "T"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_c9d1616882790a45963dfd5134",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_820ffdfcc3bbfde494cdfa1a8d",
+  "schema_version": 1,
+  "seed": 1806389948,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:ba04e097dd72e5ee87dd20a1a97096b447f35066a1b2b823e3d2950098fba518",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "street",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "pc-cluster-s-t-r-iy-t",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

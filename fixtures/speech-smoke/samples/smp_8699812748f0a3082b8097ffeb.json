@@ -1,0 +1,85 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.771438",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_1409bcaa32972e784012db1dd4",
+    "ops": [
+      {
+        "op": "gain",
+        "params": {
+          "gain_db": -6.0
+        },
+        "seed": 700060970
+      }
+    ],
+    "parent_sample_id": "smp_1409bcaa32972e784012db1dd4"
+  },
+  "checksums": {
+    "pcm16": "sha256:64c1660b8ccf8d644128b805559380299091dc0c868f10671bddd63cec1c7676",
+    "wav": "sha256:c48f766c32b18e633b54393f40f52f4ac578f5720f6c7382dab39f87f6062671"
+  },
+  "context_type": "minimal_pair",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "B",
+    "AE",
+    "T"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "bat",
+  "language": "en-US",
+  "normalized_text": "bat",
+  "pronunciation_variants": [
+    [
+      "B",
+      "AE",
+      "T"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_c48f766c32b18e633b54393f40",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_8699812748f0a3082b8097ffeb",
+  "schema_version": 1,
+  "seed": 700060970,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:1409bcaa32972e784012db1dd474ccefef9aad9ff24a53be15ffc1512452bf63",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "bat",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-bat",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

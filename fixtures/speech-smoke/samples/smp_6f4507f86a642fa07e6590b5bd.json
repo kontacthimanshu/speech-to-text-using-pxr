@@ -1,0 +1,85 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.746375",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_0facf827c8835f2fd87d126379",
+    "ops": [
+      {
+        "op": "gain",
+        "params": {
+          "gain_db": -6.0
+        },
+        "seed": 3509264533
+      }
+    ],
+    "parent_sample_id": "smp_0facf827c8835f2fd87d126379"
+  },
+  "checksums": {
+    "pcm16": "sha256:50f45e461698bc083960e08b533e6d18cbf7b7953759f74bbf31a0abe0f54c45",
+    "wav": "sha256:ae44f698ad7de8a41fa3371a0293224ccfe4f3704dcd56810dbbacb0f4b5e3b4"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "F",
+    "AO",
+    "R"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "four",
+  "language": "en-US",
+  "normalized_text": "four",
+  "pronunciation_variants": [
+    [
+      "F",
+      "AO",
+      "R"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_ae44f698ad7de8a41fa3371a02",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_6f4507f86a642fa07e6590b5bd",
+  "schema_version": 1,
+  "seed": 3509264533,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "42",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:0facf827c8835f2fd87d1263792e2b0319c9953838c31ade4564cfdd4c0a282f",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": -2.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "four",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-four",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

@@ -1,0 +1,80 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.603719",
+    "sample_rate_hz": 22050
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_ed67e914b4adb13ecb08eb6e33",
+    "ops": [],
+    "parent_sample_id": null
+  },
+  "checksums": {
+    "pcm16": "sha256:d90717df485ce4d8c89a219b566aed1c8aee9600aeb0004d0a9553f48a8f718b",
+    "wav": "sha256:13dd93841b50d6b5169975193ddc1753766b301d9b010cd0315fedf97bb9f5d3"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "N",
+    "OW"
+  ],
+  "identity_group": "libritts_r-spk0012",
+  "intended_text": "no",
+  "language": "en-US",
+  "normalized_text": "no",
+  "pronunciation_variants": [
+    [
+      "N",
+      "OW"
+    ]
+  ],
+  "provider": "piper",
+  "provider_model": "en_US-libritts_r-medium",
+  "provider_version": "piper 1.9.0",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_13dd93841b50d6b5169975193d",
+  "rights_ref": "rights_piper_libritts_r",
+  "sample_id": "smp_ed67e914b4adb13ecb08eb6e33",
+  "schema_version": 1,
+  "seed": null,
+  "source_type": "synthetic",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "--model",
+      "en_US-libritts_r-medium.onnx",
+      "--output_file",
+      "{out}",
+      "--speaker",
+      "12",
+      "--length-scale",
+      "1.111",
+      "--noise-scale",
+      "0.667",
+      "--noise-w",
+      "0.8"
+    ],
+    "item_key": "sha256:ed67e914b4adb13ecb08eb6e338df907bcd818b2bfba663574e1c403b93efe55",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "no",
+      "voice_id": "piper:en_US-libritts_r-medium#spk0012"
+    },
+    "unsupported": [
+      "pitch"
+    ]
+  },
+  "target_id": "w-no",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "piper:en_US-libritts_r-medium#spk0012"
+}

@@ -1,0 +1,32 @@
+{
+  "engine_args": [
+    "--model",
+    "en_US-libritts_r-medium.onnx",
+    "--output_file",
+    "{out}",
+    "--speaker",
+    "105",
+    "--length-scale",
+    "1.111",
+    "--noise-scale",
+    "0.667",
+    "--noise-w",
+    "0.8"
+  ],
+  "engine_version": "piper 1.9.0",
+  "provider_id": "piper",
+  "provider_model": "en_US-libritts_r-medium",
+  "request": {
+    "phonemes": null,
+    "pitch_semitones": 0.0,
+    "rate": 0.9,
+    "seed": null,
+    "text": "boy",
+    "voice_id": "piper:en_US-libritts_r-medium#spk0105"
+  },
+  "request_sha256": "sha256:0dd2add5440cff344f773de59f1ddad9237ed7e1c80a150f28a28704a9199380",
+  "unsupported": [
+    "pitch"
+  ],
+  "wav_sha256": "sha256:d2cc33afc5f19aff3d9a2c48eff1370c1dbda029195fd5d1d1af938cd50b414c"
+}

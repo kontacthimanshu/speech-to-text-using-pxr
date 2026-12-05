@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        python: ["3.12", "3.14"]
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      HYPOTHESIS_PROFILE: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: uv sync --frozen --all-extras
+      - name: Lint
+        run: uv run ruff check .
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Types
+        run: uv run mypy src
+      - name: Dependency audit
+        run: uv run pip-audit
+      - name: Security lint
+        run: uv run bandit -q -r src
+      - name: Tests (offline, no external tools)
+        run: >
+          uv run pytest -m "not network and not reference and not piper and not espeak and not perf"
+          --cov=pare --cov-branch --cov-report=json
+      - name: Coverage thresholds
+        run: uv run python tools/check_coverage.py coverage.json
+
+  gate-config-guard:
+    # Gate definitions, golden codec fixtures, split policies and frozen manifests may only change
+    # with the `gate-change` label (owner review via CODEOWNERS) - FR-059.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect protected changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          HAS_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'gate-change') }}
+        run: |
+          changed=$(git diff --name-only "$BASE" "$HEAD" | grep -E '^(configs/gates/|fixtures/pxr-golden/|configs/splits/)|/frozen/' || true)
+          if [ -n "$changed" ] && [ "$HAS_LABEL" != "true" ]; then
+            echo "Protected gate/fixture/split files changed without the 'gate-change' label:"
+            echo "$changed"
+            exit 1
+          fi
+          echo "gate-config-guard ok"

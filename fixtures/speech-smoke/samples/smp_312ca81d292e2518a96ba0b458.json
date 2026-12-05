@@ -1,0 +1,85 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.768312",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_9619fe36dbe526778c281dbb2e",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 10.0
+        },
+        "seed": 164176995
+      }
+    ],
+    "parent_sample_id": "smp_9619fe36dbe526778c281dbb2e"
+  },
+  "checksums": {
+    "pcm16": "sha256:8214d612cfc4947945ff5df7a3edd274560974aca35d94596f2b3b0a03f24071",
+    "wav": "sha256:fc520b1b178c0fd914f0b2971f57c357eaf84fe3443e9a5e9521fb756a00b7b4"
+  },
+  "context_type": "minimal_pair",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "Z",
+    "IH",
+    "P"
+  ],
+  "identity_group": "espeak-en-us-m3",
+  "intended_text": "zip",
+  "language": "en-US",
+  "normalized_text": "zip",
+  "pronunciation_variants": [
+    [
+      "Z",
+      "IH",
+      "P"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_fc520b1b178c0fd914f0b2971f",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_312ca81d292e2518a96ba0b458",
+  "schema_version": 1,
+  "seed": 164176995,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+m3",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:9619fe36dbe526778c281dbb2eb94125a2fbb846e698d67c2fc5ab7041d29e23",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "zip",
+      "voice_id": "espeak-ng:en-us+m3"
+    },
+    "unsupported": []
+  },
+  "target_id": "w-zip",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+m3"
+}

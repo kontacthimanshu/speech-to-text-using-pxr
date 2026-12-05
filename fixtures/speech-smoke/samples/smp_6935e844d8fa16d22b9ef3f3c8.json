@@ -1,0 +1,83 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.776562",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_27a09b04cd6377e99d52a7d5f8",
+    "ops": [
+      {
+        "op": "noise",
+        "params": {
+          "snr_db": 20.0
+        },
+        "seed": 3605329482
+      }
+    ],
+    "parent_sample_id": "smp_27a09b04cd6377e99d52a7d5f8"
+  },
+  "checksums": {
+    "pcm16": "sha256:e82fe51320c4d388ab83410dfcb181379de106636922416f6e00ee683cca7129",
+    "wav": "sha256:5e6006c2dd04b356cc423e70f5d71295363c5b4af6e2da99e8745e67ea8f3a81"
+  },
+  "context_type": "CV",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "HH",
+    "AW"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "how",
+  "language": "en-US",
+  "normalized_text": "how",
+  "pronunciation_variants": [
+    [
+      "HH",
+      "AW"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_5e6006c2dd04b356cc423e70f5",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_6935e844d8fa16d22b9ef3f3c8",
+  "schema_version": 1,
+  "seed": 3605329482,
+  "source_type": "augmented",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "{w}",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "42",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:27a09b04cd6377e99d52a7d5f8399e6ad4cfc38131f45898c82a7bba555e70d4",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 0,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": -2.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "how",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "pc-cv-hh-aw",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

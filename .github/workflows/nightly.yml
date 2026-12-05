@@ -1,0 +1,74 @@
+name: nightly
+
+# Full reference/slow suites and the Phase 1 gate in a clean environment (FR-055, SC-075).
+# Evidence is uploaded as workflow artifacts only; this job never commits evidence, and a BLOCKED
+# gate (exit 11) is reported as a visible non-green status rather than silently passing.
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate-phase1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      HYPOTHESIS_PROFILE: nightly
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.302"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.14"
+      - name: Install
+        run: uv sync --frozen --all-extras
+      - name: Fetch and build the pinned cssimg reference codec
+        # cssimg is SHA-1 and this repository is SHA-256, so it is a verified pinned checkout
+        # rather than a submodule (tools/fetch_cssimg.py).
+        run: |
+          uv run python tools/fetch_cssimg.py
+          dotnet build external/cssimg/src/Cssimg.Cli -c Release -p:WarningsNotAsErrors="NU1901%3BNU1902%3BNU1903%3BNU1904"
+      - name: Reference and slow suites
+        run: >
+          uv run pytest -m "reference or slow"
+          --junitxml=artifacts/nightly-reference-junit.xml
+      - name: Phase 1 gate (tests + coverage + evidence)
+        id: gate
+        run: |
+          set +e
+          uv run pare gate run --phase 1 --with-tests --out-dir artifacts/gate-phase1
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          case "$code" in
+            0)  echo "::notice::Phase 1 gate PASS (owner approval still required: SC-076)";;
+            10) echo "::error::Phase 1 gate FAIL";;
+            11) echo "::warning::Phase 1 gate BLOCKED (missing prerequisites; see gate-report.md)";;
+            *)  echo "::error::gate command error ($code)";;
+          esac
+          exit 0
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-evidence-${{ github.run_id }}
+          path: |
+            artifacts/gate-phase1/
+            artifacts/codec/
+            artifacts/nightly-reference-junit.xml
+          if-no-files-found: warn
+      - name: Fail unless the gate passed
+        if: steps.gate.outputs.exit_code != '0'
+        run: |
+          echo "Gate exit code ${{ steps.gate.outputs.exit_code }} (10 = FAIL, 11 = BLOCKED)."
+          exit 1

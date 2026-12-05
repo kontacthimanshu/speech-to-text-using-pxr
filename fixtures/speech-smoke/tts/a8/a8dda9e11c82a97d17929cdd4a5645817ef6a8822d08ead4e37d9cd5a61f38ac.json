@@ -1,0 +1,27 @@
+{
+  "engine_args": [
+    "-v",
+    "en-us+f2",
+    "-s",
+    "158",
+    "-p",
+    "42",
+    "-w",
+    "{out}",
+    "--stdin"
+  ],
+  "engine_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "provider_id": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "request": {
+    "phonemes": null,
+    "pitch_semitones": -2.0,
+    "rate": 0.9,
+    "seed": null,
+    "text": "The young ship sang a very cheap song.",
+    "voice_id": "espeak-ng:en-us+f2"
+  },
+  "request_sha256": "sha256:a8dda9e11c82a97d17929cdd4a5645817ef6a8822d08ead4e37d9cd5a61f38ac",
+  "unsupported": [],
+  "wav_sha256": "sha256:b46e6619cf8d88f7b4b765a5a29a2a1a405c77b732f7d693aa66eee2e0924d26"
+}

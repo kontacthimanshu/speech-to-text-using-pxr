@@ -1,0 +1,27 @@
+{
+  "engine_args": [
+    "-v",
+    "en-us+f2",
+    "-s",
+    "158",
+    "-p",
+    "42",
+    "-w",
+    "{out}",
+    "--stdin"
+  ],
+  "engine_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "provider_id": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "request": {
+    "phonemes": null,
+    "pitch_semitones": -2.0,
+    "rate": 0.9,
+    "seed": null,
+    "text": "say thought again",
+    "voice_id": "espeak-ng:en-us+f2"
+  },
+  "request_sha256": "sha256:3d9a459e0b24071c445fba89246ea95d91b5185e673a096c8e25dab70f21c944",
+  "unsupported": [],
+  "wav_sha256": "sha256:6595ac717728cb46d8973fc2d5609a9c6d69509dbe26c4d6f57d98beb358b718"
+}

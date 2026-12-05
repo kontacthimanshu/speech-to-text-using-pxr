@@ -1,0 +1,77 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "1.387483",
+    "sample_rate_hz": 22050
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_2bf9fb00712a99f373bb4a9773",
+    "ops": [],
+    "parent_sample_id": null
+  },
+  "checksums": {
+    "pcm16": "sha256:5eecc20051babcab9c99bd5a4415652445a4f225021985184d8f3c907f68eb0e",
+    "wav": "sha256:6ef84db052dbb5d70702cea08b24335aecb4cfb7e89ebaf93bf4a8916fdf2d43"
+  },
+  "context_type": "carrier",
+  "duplicate_family_id": null,
+  "expected_phones": [
+    "TH",
+    "AO",
+    "T"
+  ],
+  "identity_group": "espeak-en-us-f2",
+  "intended_text": "say thought again",
+  "language": "en-US",
+  "normalized_text": "say thought again",
+  "pronunciation_variants": [
+    [
+      "TH",
+      "AO",
+      "T"
+    ]
+  ],
+  "provider": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "provider_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_6ef84db052dbb5d70702cea08b",
+  "rights_ref": "rights_espeak_ng",
+  "sample_id": "smp_2bf9fb00712a99f373bb4a9773",
+  "schema_version": 1,
+  "seed": null,
+  "source_type": "synthetic",
+  "split": "unassigned",
+  "synthesis_settings": {
+    "carrier": "say {w} again",
+    "engine_args": [
+      "-v",
+      "en-us+f2",
+      "-s",
+      "158",
+      "-p",
+      "50",
+      "-w",
+      "{out}",
+      "--stdin"
+    ],
+    "item_key": "sha256:2bf9fb00712a99f373bb4a9773c6c742bfb69aeec56737755ea926b3b196afbf",
+    "manifest_id": "smoke-words-v1",
+    "realization_index": 1,
+    "request": {
+      "phonemes": null,
+      "pitch_semitones": 0.0,
+      "rate": 0.9,
+      "seed": null,
+      "text": "say thought again",
+      "voice_id": "espeak-ng:en-us+f2"
+    },
+    "unsupported": []
+  },
+  "target_id": "pc-carrier-th-ao-t",
+  "target_kind": "phone_context",
+  "timings": [],
+  "voice_id": "espeak-ng:en-us+f2"
+}

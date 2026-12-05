@@ -1,0 +1,28 @@
+# Reference acoustic feature configuration (data-model §3-§4, research R-005/R-006).
+# Immutable once used for evidence: changing any field requires a new config_id.
+config_id = "pare-logmel-ref-v1"
+sample_rate_hz = 16000
+window = "hann_periodic"
+win_length = 400
+hop_length = 160
+n_fft = 512
+framing = "no_center_zero_pad_end"
+power_scaling = "sum_window_squared"
+mel_scale = "htk"
+n_mels = 80
+f_min_hz = 0.0
+f_max_hz = 8000.0
+mel_norm = "none"
+log_floor_power = 1e-10
+orientation = "rows=mel_desc,cols=time"
+# Declared tolerance for cross-platform comparison of float log-Mel features (SC-105).
+cross_platform_atol_db = 1e-6
+
+[quantization]
+mapping_id = "pare-gray-fixed-v1"
+db_min = -100.0
+db_max = 0.0
+levels = 256
+rounding = "half_even"
+channels = "rgb_equal"
+alpha = "none"

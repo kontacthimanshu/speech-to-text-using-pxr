@@ -1,0 +1,7 @@
+rights_id = "rights_speech_commands_v002"
+kind = "dataset_licence"
+licence_id = "CC-BY-4.0"
+attribution = "Warden, P. (2018). Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition. arXiv:1804.03209."
+source_url = "https://www.tensorflow.org/datasets/catalog/speech_commands"
+retention_policy = "retain"
+rights_status = "approved"

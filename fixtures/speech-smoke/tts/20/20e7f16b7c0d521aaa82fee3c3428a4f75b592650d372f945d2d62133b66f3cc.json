@@ -1,0 +1,27 @@
+{
+  "engine_args": [
+    "-v",
+    "en-us+m3",
+    "-s",
+    "158",
+    "-p",
+    "50",
+    "-w",
+    "{out}",
+    "--stdin"
+  ],
+  "engine_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+  "provider_id": "espeak-ng",
+  "provider_model": "espeak-ng:en-us",
+  "request": {
+    "phonemes": null,
+    "pitch_semitones": 0.0,
+    "rate": 0.9,
+    "seed": null,
+    "text": "street",
+    "voice_id": "espeak-ng:en-us+m3"
+  },
+  "request_sha256": "sha256:20e7f16b7c0d521aaa82fee3c3428a4f75b592650d372f945d2d62133b66f3cc",
+  "unsupported": [],
+  "wav_sha256": "sha256:92b859304ee430fc8d6d14980dfaa540b257b1736ef789cb80fd48d3e3f55202"
+}

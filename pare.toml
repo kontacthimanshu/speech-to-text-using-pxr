@@ -1,0 +1,43 @@
+# PARE default project configuration. All paths are relative to this file (FR-047).
+# Credentials never belong here: keys containing key/secret/token/password are refused (FR-020).
+
+[paths]
+data_root = "data"
+cache_root = "data/cache"
+fixtures_root = "fixtures"
+configs_root = "configs"
+
+[network]
+# Runtime is offline. Network-capable providers/downloads also need --allow-network.
+enabled = false
+
+[pxr]
+# Default codec backend: "native" (option A) or "reference" (option B, needs the built cssimg CLI).
+# The project owner decides in docs/decisions/0001-increment-001-scope.md.
+backend = "native"
+
+[features]
+config_id = "pare-logmel-ref-v1"
+
+[retention]
+default_policy = "retain"
+
+[limits]
+max_wav_bytes = 67108864
+max_duration_s = 40.0
+max_channels = 8
+min_sample_rate_hz = 8000
+max_sample_rate_hz = 192000
+max_work_bytes = 536870912
+pxr_max_dimension = 4096
+pxr_max_bytes = 16777216
+max_jobs = 8
+
+# Local synthesis engines (docs/provider-setup.md). Voice models are downloaded, never committed.
+[providers.piper]
+executable = "piper"
+model_dir = "models/piper"
+timeout_s = 60
+
+[providers.espeak-ng]
+executable = "espeak-ng"

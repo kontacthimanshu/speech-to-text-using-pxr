@@ -1,0 +1,1 @@
+{"collector": "quantization", "status": "ok", "metrics": {"max_abs_error_normalized_in_range": {"observed": 0.0019607843137254, "denominator": 7920}}}
