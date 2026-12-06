@@ -14,7 +14,18 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-CORE_PACKAGES = ("pxr", "features", "audio", "quantize", "pipeline", "evaluation")
+CORE_PACKAGES = (
+    "pxr",
+    "features",
+    "audio",
+    "quantize",
+    "pipeline",
+    "evaluation",
+    "vocabulary",
+    "dictionary",
+    "matching",
+    "recognition",
+)
 CORE_LINE = 0.90
 CORE_BRANCH = 0.85
 PROJECT_LINE = 0.85

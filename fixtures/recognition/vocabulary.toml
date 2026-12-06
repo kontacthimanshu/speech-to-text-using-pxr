@@ -1,0 +1,28 @@
+# Fixture vocabulary (task T018); never formal evidence.
+vocabulary_id = "fixture-v1"
+version = "1.0.0"
+lexicon = "lexicon-phase2"
+word_count = 6
+oov_words = ["table", "paper"]
+
+[[words]]
+word_id = "bed"
+confusable_with = ["bad"]
+
+[[words]]
+word_id = "bad"
+confusable_with = ["bed"]
+
+[[words]]
+word_id = "house"
+confusable_with = ["mouse"]
+
+[[words]]
+word_id = "mouse"
+confusable_with = ["house"]
+
+[[words]]
+word_id = "yes"
+
+[[words]]
+word_id = "no"

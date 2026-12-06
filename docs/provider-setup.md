@@ -100,3 +100,88 @@ uv run pare corpus import fixtures/human/speech-commands-subset --rights configs
 
 `pare env fingerprint --out artifacts/env.json` records `piper_version` and `espeak_ng_version`
 alongside the Python, NumPy, SciPy and BLAS versions. Gate reports include that fingerprint.
+
+## 6. Phase 2 corpus (increment 002)
+
+### 6.1 The 11 additional Piper voices (ADR 0003, owner item O-1)
+
+The Phase 2 voices are pinned by `configs/voices/phase2-voices.lock.json`, which records the
+`rhasspy/piper-voices` revision and each file's SHA-256 and size. Download each listed file from
+
+```text
+https://huggingface.co/rhasspy/piper-voices/resolve/<revision>/<source>
+```
+
+into `models/piper/`. This folder is git-ignored and never committed. Then verify the files:
+
+```bash
+uv run python -c "from pare.corpus.fetch import verify_voice_lock as v; \
+print(v('models/piper', 'configs/voices/phase2-voices.lock.json') or 'all voice files match')"
+```
+
+Every voice's licence review is recorded in `configs/rights/piper-voices-phase2.toml`.
+`configs/voices/piper.toml` declares 16 Phase 2 voices:
+
+- 12 reference voices;
+- 2 validation-only voices: `piper-aru-s1`, `piper-vctk-s2`;
+- 2 test-only voices: `piper-aru-s2`, `piper-vctk-s3`.
+
+Held-out voices (FR-224) carry `fixed_role` and never enter a dictionary. eSpeak NG adds
+`espeak-ng:en-us` as a second engine.
+
+### 6.2 Generate the synthetic corpus
+
+eSpeak NG must be on `PATH`. On Windows, run
+`export PATH="/c/Program Files/eSpeak NG:$PATH"` in Git Bash.
+
+```bash
+uv run pare corpus generate configs/corpus/phase2-words.manifest.toml --provider piper
+uv run pare corpus generate configs/corpus/phase2-words.manifest.toml --provider espeak-ng
+uv run pare corpus generate configs/corpus/phase2-oov.manifest.toml   --provider piper
+uv run pare corpus generate configs/corpus/phase2-oov.manifest.toml   --provider espeak-ng
+uv run pare corpus generate configs/corpus/phase2-noise.manifest.toml --provider noise
+uv run pare corpus generate configs/corpus/phase2-words-espeak.manifest.toml --provider espeak-ng
+```
+
+The last manifest is the eSpeak NG pitch extension. eSpeak is deterministic, and the shared
+grid's rate and punctuation variants often render identically, so the second engine fell short of
+10 unique reference realisations per word. The extension adds cells with pitch offsets (a declared
+prosody control) that the shared grid never uses. Selection keeps the first N unique syntheses of
+each cell from both manifests together.
+
+- The plan has 13,150 word syntheses, 950 eSpeak extension syntheses, 680 OOV and 120
+  generated noise clips (R2-005, R2-009).
+- Generation is resumable. On the reference machine it ran at about 85 Piper syntheses a minute
+  with the default concurrency.
+- `pare corpus dedupe` then keeps the first N unique syntheses of every (voice, word, role)
+  cell. It marks spares `spare_unused` and duplicates `duplicate`, and reports any cell left
+  short. Short cells are never padded.
+
+### 6.3 Speech Commands for Phase 2 and real background noise (T058)
+
+This is a one-time, network-enabled maintainer step. The archive is streamed once. For each of
+the vocabulary's 35 Speech Commands words, it keeps:
+
+- the first 3 speakers (sorted by id) that have at least 5 takes;
+- for each of them, takes 1 to 5 by take index, with the roles reference, validation, test,
+  test, test;
+- the 6 `_background_noise_` files.
+
+```bash
+# pare.toml must have [network] enabled = true for this one command
+uv run pare --allow-network corpus fetch-speech-commands --out external/speech-commands-phase2 \
+    --phase2-selection configs/corpus/phase2-speech-commands.selection.json
+uv run pare corpus import external/speech-commands-phase2 --kind human \
+    --rights configs/rights/speech-commands.toml \
+    --roles configs/corpus/phase2-speech-commands.selection.roles.json
+uv run pare corpus segment-noise external/speech-commands-phase2/_background_noise_/*.wav \
+    --rights configs/rights/speech-commands.toml
+```
+
+- The selection record (committed) lists every chosen file with its SHA-256, and any word with
+  fewer than 3 qualifying speakers. In v0.02, `bird`, `cat` and `marvin` have fewer than 3
+  speakers with 5 takes. They are kept short, never padded.
+- Speech Commands results are reported as `human_supplementary` (INFO). They are never the human
+  part of SC-201, which needs the consented cohort (`docs/recording-guide.md`).
+- `segment-noise` cuts each noise file into 1 s segments. The first third of each file goes to
+  validation and the rest to test, with trial source `real_noise`.

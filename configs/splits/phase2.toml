@@ -1,0 +1,9 @@
+# Phase 2 split policy (research R2-005, data-model §2). Roles are fixed by design: the split
+# equals each sample's declared grid role (synthetic: kept grid cells; human cohort: the take's
+# role from the record plan; Speech Commands: the selection file; noise segments: first third of
+# each file validation, rest test). The enrolled-speaker experiment intentionally shares speakers
+# across roles; recording, augmentation-family and duplicate-family isolation is still audited.
+policy_id = "phase2-v1"
+kind = "grid_roles"
+salt = "pare-phase2-2026-12-05"
+same_speaker_allowed = true

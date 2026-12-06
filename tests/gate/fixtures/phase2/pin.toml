@@ -1,0 +1,14 @@
+# FIXTURE corpus pin for the Phase 2 gate harness tests (T072). Not formal evidence: the fixture
+# corpus is tiny, so the test gate config uses reduced, clearly labelled minimum denominators.
+schema_version = 1
+label = "fixture"
+data_root = "fixtures/recognition"
+split_id = "fixture-v1"
+split_frozen_sha256 = "sha256:88c974cdf2b11f5361792a8067eeafebd5e863a6cb1208160cdfbe92eda30478"
+vocabulary = "fixtures/recognition/vocabulary.toml"
+dictionary_id = "fixture-v1"
+matcher = "pare-dtw-slope2-v1"
+fitted_at = "2026-12-06"
+conditions = ["clean", "white10db"]   # the fixture has no real background noise (bg10db)
+baseline_conditions = ["clean"]
+jobs = 2

@@ -42,3 +42,24 @@ date = "2026-12-05"
 # max_ratio = 1.25
 # reason = "..."
 # approved_by = ""
+
+# Phase 2 recognition baseline (task T081; SC-074 Phase 2 extension, SC-206).
+# Workload, identical to the gate's recognition_latency collector: `pare bench recognise` in a fresh
+# process; the pinned dictionary phase2-v1 (sha256:11463865...7a2c, split phase2-v3); the
+# validation-fitted rule data/rejection/primary-pxr.json; and the first 5 clean, enrolled-voice,
+# in-vocabulary test WAVs sorted by sample id. 1 warm-up and 20 timed WAV-to-result recognitions
+# per input. Measured on a quiet machine (no generation or evaluation running).
+#
+# Measurement record (2026-12-06), five fresh-process runs:
+#   p95 latency (ms): 577.621, 593.769, 579.158, 587.518, 592.254  -> median 587.518, max +1.1%
+#   p50 latency (ms): 439.463, 446.982, 437.506, 438.587, 455.254
+#   peak RSS (bytes): 365215744, 365035520, 366858240, 364949504, 364183552 -> median 365035520
+# The time is dominated by DTW against 6,598 templates (single thread). SC-206 (p95 <= 2.0 s,
+# reported) is met with margin.
+
+[recognition_baseline]
+latency_ms_p95 = 587.518
+peak_rss_bytes = 365035520
+dictionary_content_sha256 = "sha256:11463865123786e07b8f325b2982867dc09d16e902f5753572ffb40258eb7a2c"
+approved_by = "Claude, under owner delegation (docs/decisions/0002-owner-delegation.md)"
+date = "2026-12-06"

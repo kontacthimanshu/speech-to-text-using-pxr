@@ -93,3 +93,58 @@ The project owner reviews these in decision 0001.
 | FR-012 | Full 5,000-recording isolated-word corpus plan with at least 10 voices | Increment 002 |
 | FR-016 | Reverberation, microphone filtering, sample-rate and timing augmentations (gain and noise are delivered) | Increments 002 and 003 |
 | FR-024 | Independent phonetic label audit tooling | Increment 004 |
+
+---
+
+# Increment 002: enrolled-speaker word recognition (Phase 2)
+
+Gate criteria are in `configs/gates/phase2.toml`. It includes every Phase 1 criterion and
+redefines SC-073 and SC-074 with their Phase 2 extensions. The collectors live in
+`src/pare/evaluation/collectors/`. The Phase 2 inputs (corpus pin, dictionary builds, rules and
+evaluations) are computed once per gate run by `pare.evaluation.phase2`. Test paths are relative
+to `tests/`.
+
+## Functional requirements (increment 002)
+
+| Req | Scope | Tests | Gate criterion (collector) |
+|-----|-------|-------|----------------------------|
+| FR-201 | full | `unit/test_vocabulary.py` | none (vocabulary is validated at load) |
+| FR-202 | full | `unit/test_vocabulary.py`, `unit/test_speech_commands_selection.py` | SC-201-supplementary (INFO, `recognition_accuracy`) |
+| FR-203 | full | `unit/test_manifest_grid.py`, `unit/test_voice_lock.py`, `unit/test_piper_provider.py` | SC-201-synthetic (`recognition_accuracy`, `synthetic_voices_covering`) |
+| FR-204 | full | `unit/test_manifest_grid.py`, `unit/test_splits_grid_roles.py` | SC-201-synthetic (min denominator 750) |
+| FR-205 | full | `unit/test_noise_segments.py`, `unit/test_manifest_grid.py` (non-speech targets) | SC-203 (`rejection`), SC-204 (`robustness`) |
+| FR-206 | full (synthetic, Speech Commands); cohort BLOCKED on O-2 | `unit/test_record_script.py`, `unit/test_speech_commands_selection.py`, `unit/test_import_rights.py` | SC-201-human (`recognition_accuracy`) |
+| FR-207 | full | `unit/test_splits_grid_roles.py`, `unit/test_trials.py` | SC-072 (`data_integrity`) |
+| FR-224 | full | `unit/test_heldout_voices.py` | FR-224-unseen-voices (INFO, `recognition_accuracy`) |
+| FR-208 | full | `integration/test_dictionary_build.py`, `unit/test_dictionary_format.py` | SC-208 (`recognition_trace`) |
+| FR-209 | full | `integration/test_dictionary_reproducible.py` | SC-205, SC-207 (`dictionary_reproducibility`) |
+| FR-210 | full | `unit/test_dictionary_format.py`, `contract/test_cli_recognise.py` (corrupt dictionary) | none |
+| FR-211 | full | `unit/test_dictionary_crossdup.py`, `integration/test_dictionary_build.py` | none |
+| FR-212 | full | `unit/matching/test_dtw.py`, `property/matching/test_dtw_properties.py`, `unit/test_dtw_ref_selfcheck.py`, `unit/matching/test_segmean.py` | SC-201/202 (`recognition_accuracy`) |
+| FR-213 | full | `contract/test_recognition_result.py`, `integration/test_recognise.py` | SC-205 (`recognition_trace`, `results_complete_rate`) |
+| FR-214 | full | `integration/test_recognise_input_path.py`, `unit/matching/test_frontend.py` | SC-208 (`recognition_trace`) |
+| FR-215 | full | `integration/test_recognise.py`, `integration/test_eval_run.py` (same run id, same metrics) | SC-207 (`dictionary_reproducibility`) |
+| FR-216 | full | `unit/test_config_recognition.py`, `integration/test_recognise.py` (limits) | SC-204 (refusals counted, never crashes) |
+| FR-217 | full | `unit/test_rejection.py`, `integration/test_rejection_fixtures.py` | SC-203 (`rejection`) |
+| FR-218 | full | `unit/test_rejection.py` (trade-off), `contract/test_cli_reject.py` | SC-203 (`tradeoff-validation.csv`, `tradeoff.png`) |
+| FR-219 | full | `unit/test_representations.py`, `contract/test_cli_eval.py` | SC-073 (`baselines`, `representations_compared`) |
+| FR-220 | full | `unit/test_representations.py` (quantised float equals PXR bit for bit) | R2-012-serialisation (INFO, `representation_comparison`) |
+| FR-221 | full | `contract/test_cli_recognise.py`, `contract/test_cli_reject.py`, `contract/test_cli_eval.py`, `performance/test_bench_recognise.py` | SC-205, SC-206 (INFO, `recognition_latency`) |
+| FR-222 | full | `integration/test_eval_run.py` | SC-201 to SC-204 (evidence files) |
+| FR-223 | full | `gate/test_phase2_definition.py`, `gate/test_phase2_collectors.py`, `gate/test_phase2_gate_e2e.py` | all |
+
+## Success criteria (increment 002)
+
+| Criterion | Collector(s) | Tests | Notes |
+|---|---|---|---|
+| SC-201-synthetic | `recognition_accuracy` | `gate/test_phase2_collectors.py` | ≥ 750 trials, ≥ 5 voices covering every word |
+| SC-201-human | `recognition_accuracy` | `gate/test_phase2_collectors.py` | BLOCKED until 3 cohort speakers (owner item O-2); the reason names the uncovered speaker–word cells |
+| SC-202 | `recognition_accuracy` | `gate/test_phase2_collectors.py` | synthetic and human cohort each |
+| SC-203 | `rejection` | `gate/test_phase2_collectors.py` | per source category; `synthetic_unseen` excluded |
+| SC-204 | `robustness` | `gate/test_phase2_collectors.py` | crashes counted, never abort; noise accuracy reported |
+| SC-205 | `recognition_trace` | `gate/test_phase2_collectors.py`, `gate/test_phase2_gate_e2e.py` | completeness, offline end to end, reproducible builds |
+| SC-206 | `recognition_latency` | `performance/test_bench_recognise.py` | INFO, non-gating |
+| SC-207 | `dictionary_reproducibility` | `integration/test_dictionary_reproducible.py` | ≥ 20 repeated recognitions |
+| SC-208 | `recognition_trace` | `integration/test_recognise_input_path.py` | every formal result traced |
+| SC-073 (extended) | `baselines` + `representation_comparison` | `contract/test_cli_eval.py` | 4 representations on identical trials |
+| SC-074 (extended) | `environment` + `recognition_latency` | `performance/test_bench_recognise.py` | recognition baseline in `benchmarks/reference-machine.toml` |

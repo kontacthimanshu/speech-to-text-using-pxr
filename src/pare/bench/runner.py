@@ -230,3 +230,112 @@ def render_bench_md(result: BenchResult, comparison: Comparison) -> str:
             f"approved: {comparison.approved or 'none'}."
         )
     return "\n".join(lines) + "\n"
+
+
+# --- Phase 2: WAV-to-result recognition latency (SC-206, SC-074 extension) ---------------------
+
+#: Declared recognition workload: the in-vocabulary test-role WAVs of the fixture corpus, the first
+#: ``RECOGNISE_INPUTS`` by sample id (resolved by :func:`recognise_inputs`).
+RECOGNISE_INPUTS = 5
+RECOGNISE_FIXTURES = ("fixtures", "recognition")
+
+
+def recognise_inputs(repo_root: Path) -> list[Path]:
+    from pare.corpus.registry import CorpusStore
+    from pare.errors import ConfigError
+
+    root = repo_root.joinpath(*RECOGNISE_FIXTURES)
+    if not (root / "samples").is_dir() and not (root / "corpus" / "samples").is_dir():
+        raise ConfigError(
+            "E-ARGS",
+            f"the declared recognition workload ({'/'.join(RECOGNISE_FIXTURES)}) is not under "
+            f"{repo_root}; run from the repository root or pass --inputs",
+        )
+    store = CorpusStore(root)
+    chosen = sorted(
+        (s for s in store.samples() if s.split == "test" and s.target_kind == "word"),
+        key=lambda s: s.sample_id,
+    )[:RECOGNISE_INPUTS]
+    return [store.audio_path(s.checksums["wav"]) for s in chosen]
+
+
+def fixture_dictionary(repo_root: Path, out_dir: Path) -> Path:
+    """Build the fixture dictionary (the default ``--dict`` of the benchmark)."""
+    from pare.corpus.registry import CorpusStore
+    from pare.dictionary.builder import build_dictionary
+    from pare.tools.recognition_fixtures import FIXTURE_SPLIT
+    from pare.vocabulary import load_vocabulary
+
+    root = repo_root.joinpath(*RECOGNISE_FIXTURES)
+    build = build_dictionary(
+        FIXTURE_SPLIT,
+        load_vocabulary(root / "vocabulary.toml"),
+        CorpusStore(root),
+        dictionary_id="bench-fixture",
+        out_dir=out_dir,
+    )
+    return build.path
+
+
+def run_bench_recognise(
+    inputs: list[Path],
+    dictionary: Path,
+    *,
+    repeat: int = DEFAULT_REPEAT,
+    warmup: int = 1,
+    cfg: ProjectConfig | None = None,
+    rule: Path | None = None,
+) -> dict[str, Any]:
+    """WAV in, ranked result out, timed end to end (conversion, matching, decision).
+
+    The dictionary is loaded once, as a resident recogniser would; ``warmup`` untimed recognitions
+    per input precede ``repeat`` timed ones.
+    """
+    from pare.dictionary.format import load_dictionary
+    from pare.matching.registry import get_matcher
+    from pare.pipeline.convert import peak_rss_bytes
+    from pare.recognition import recognise
+    from pare.recognition.rejection import load_rule
+
+    config = cfg or config_from_dict({}, Path.cwd())
+    loaded = load_dictionary(dictionary, limits=config.recognition.limits)
+    matcher = get_matcher(config.recognition.matcher)
+    rejection = load_rule(rule) if rule is not None else None
+    latencies: list[float] = []
+    per_input = []
+    for wav in inputs:
+        for _ in range(warmup):
+            recognise(wav, loaded, matcher=matcher, rule=rejection, cfg=config)
+        times = []
+        word = None
+        for _ in range(repeat):
+            start = time.perf_counter()
+            result = recognise(wav, loaded, matcher=matcher, rule=rejection, cfg=config)
+            times.append((time.perf_counter() - start) * 1000.0)
+            word = result.candidates[0].word if result.candidates else None
+        latencies += times
+        per_input.append(
+            {"input": Path(wav).name, "latency_ms_p50": _pct(times, 50), "top_word": word}
+        )
+    if not latencies:
+        raise ValueError("repeat must be at least 1 and inputs non-empty")
+    env = environment_fingerprint(config.base_dir or Path.cwd())
+    return {
+        "workload": {
+            "inputs": [Path(p).name for p in inputs],
+            "dictionary_id": loaded.header.dictionary_id,
+            "dictionary_sha256": loaded.header.content_sha256,
+            "n_templates": loaded.header.n_templates,
+            "matcher_id": matcher.matcher_id,
+            "repeat": repeat,
+            "warmup": warmup,
+        },
+        "runs": len(latencies),
+        "summary": {
+            "latency_ms_p50": _pct(latencies, 50),
+            "latency_ms_p95": _pct(latencies, 95),
+            "peak_rss_bytes": peak_rss_bytes(),
+        },
+        "per_input": per_input,
+        "env_fingerprint_id": env.env_id,
+    }

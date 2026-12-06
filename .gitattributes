@@ -19,3 +19,4 @@ fixtures/pxr-malformed/**  binary
 fixtures/wav-malformed/**  binary
 # Archived gate evidence: byte-exact (hashes are recorded in APPROVAL.md files)
 evidence/** text eol=lf
+evidence/**/*.png binary

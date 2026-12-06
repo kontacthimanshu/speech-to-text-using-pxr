@@ -23,7 +23,18 @@ def _load() -> ModuleType:
     return module
 
 
-CORE = ["pxr", "features", "audio", "quantize", "pipeline", "evaluation"]
+CORE = [
+    "pxr",
+    "features",
+    "audio",
+    "quantize",
+    "pipeline",
+    "evaluation",
+    "vocabulary",
+    "dictionary",
+    "matching",
+    "recognition",
+]
 
 
 def _file(lines: int, covered: int, branches: int, covered_branches: int) -> dict[str, Any]:
@@ -82,3 +93,8 @@ def test_missing_core_package_fails(tmp_path: Path) -> None:
     report = _report()
     del report["files"]["src/pare/quantize/mod.py"]
     assert _run(tmp_path, report) == 1
+
+
+def test_core_packages_include_phase2_recognition_modules() -> None:
+    """Increment 002 (T002): the recognition packages are held to the core thresholds."""
+    assert list(_load().CORE_PACKAGES) == CORE

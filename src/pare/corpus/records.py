@@ -104,6 +104,9 @@ class CorpusSample(_Record):
     target_id: str | None = None
     target_kind: str | None = None
     context_type: str | None = None
+    #: Set by spare-cell selection after dedupe (data-model §2); only ``kept`` enters a
+    #: ``grid_roles`` split. ``None`` for samples outside a role grid.
+    selection_status: Literal["kept", "spare_unused", "duplicate"] | None = None
 
     @field_validator("quality_disposition")
     @classmethod
@@ -142,7 +145,10 @@ class CorpusSample(_Record):
 
 
 def sample_bytes(sample: CorpusSample) -> bytes:
-    return canonical_json(sample.model_dump(mode="json"))
+    data = sample.model_dump(mode="json")
+    if data.get("selection_status") is None:
+        data.pop("selection_status", None)  # Phase 1 records stay byte-identical
+    return canonical_json(data)
 
 
 def check_timings(sample: CorpusSample, annotations: Iterable[Annotation]) -> None:

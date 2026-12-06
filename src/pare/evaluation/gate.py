@@ -60,7 +60,7 @@ def default_gate_config(phase: int, repo_root: Path) -> Path:
             f"no gate definition for phase {phase}",
             field="--phase",
             found=str(phase),
-            required="configs/gates/phase1.toml",
+            required=f"configs/gates/phase{phase}.toml",
         )
     return path
 
@@ -178,10 +178,22 @@ def evaluate_criterion(
     )
 
 
+def _non_gating(result: CriterionResult) -> CriterionResult:
+    """INFO keeps the measurement; the status it would have had is stated in the reason."""
+    reason = f"non-gating (would be {result.status})" + (
+        f"; {result.reason}" if result.reason else ""
+    )
+    return result.model_copy(update={"status": "INFO", "reason": reason})
+
+
 def evaluate(
     gate: GateDefinition, evidence: dict[str, Evidence], capabilities: dict[str, bool]
 ) -> list[CriterionResult]:
-    return [evaluate_criterion(c, evidence.get(c.evidence), capabilities) for c in gate.criteria]
+    out = []
+    for c in gate.criteria:
+        result = evaluate_criterion(c, evidence.get(c.evidence), capabilities)
+        out.append(result if c.gating or c.owner_approval else _non_gating(result))
+    return out
 
 
 def _git_dirty(root: Path) -> bool | None:
@@ -257,9 +269,12 @@ def run_gate(
     test_marker: str = "not network",
     junit: Path | None = None,
     coverage: Path | None = None,
+    collect_missing: bool = False,
 ) -> EvidenceReport:
+    """Evaluate the gate. ``evidence_dir`` supplies precomputed collector outputs; with
+    ``collect_missing`` the collectors it does not cover still run (harness tests)."""
     root = repo_root or REPO_ROOT
-    gate, gate_sha = load_gate(gate_config or default_gate_config(phase, root))
+    gate, gate_sha = load_gate(gate_config or default_gate_config(phase, root), root)
     if gate.phase != phase:
         raise ConfigError(
             "E-GATE-CONFIG",
@@ -278,12 +293,12 @@ def run_gate(
     if with_tests:
         junit, coverage = run_tests(out_dir, root, test_marker)
     config = cfg or config_from_dict({}, root)
-    if evidence_dir is not None:
-        evidence = load_evidence_dir(evidence_dir)
-    else:
-        ctx = CollectContext(root, out_dir / "work", config, caps, junit, coverage)
-        names = sorted({c.evidence for c in gate.criteria if not c.owner_approval})
-        evidence = {}
+    evidence = load_evidence_dir(evidence_dir) if evidence_dir is not None else {}
+    if evidence_dir is None or collect_missing:
+        ctx = CollectContext(
+            root, out_dir / "work", config, caps, junit, coverage, inputs=dict(gate.inputs)
+        )
+        names = sorted({c.evidence for c in gate.criteria if not c.owner_approval} - set(evidence))
         timings = {}
         for name in names:
             collector = COLLECTORS.get(name)
@@ -292,9 +307,10 @@ def run_gate(
             start = time.perf_counter()
             evidence[name] = collector(ctx)
             timings[name] = round(time.perf_counter() - start, 3)
-        for extra in ("resources", "baselines", "tests_summary"):
-            if extra not in evidence and extra in COLLECTORS:
-                evidence[extra] = COLLECTORS[extra](ctx)
+        if evidence_dir is None:
+            for extra in ("resources", "baselines", "tests_summary"):
+                if extra not in evidence and extra in COLLECTORS:
+                    evidence[extra] = COLLECTORS[extra](ctx)
     _write_evidence(out_dir, evidence)
     criteria = evaluate(gate, evidence, caps)
     status, awaiting = overall_status(criteria)
@@ -382,7 +398,64 @@ def _assemble(
         coverage=cov,
         known_weaknesses=weaknesses,
         failures=failures,
+        phase2=phase2_sections(evidence),
     )
+
+
+def phase2_sections(evidence: dict[str, Evidence]) -> dict[str, Any]:
+    """The Phase 2 report sections, from the Phase 2 collectors' details (empty for Phase 1)."""
+
+    def details(name: str) -> dict[str, Any]:
+        item = evidence.get(name)
+        return item.details if item is not None and item.status == "ok" else {}
+
+    def metric(name: str, key: str) -> Any:
+        item = evidence.get(name)
+        m = item.metrics.get(key) if item is not None else None
+        return m.model_dump(mode="json") if m is not None else None
+
+    acc, rej, rob = details("recognition_accuracy"), details("rejection"), details("robustness")
+    rep = details("representation_comparison")
+    if not (acc or rej or rob or rep):
+        return {}
+    figures = sorted(
+        f
+        for name in (
+            "recognition_accuracy",
+            "rejection",
+            "representation_comparison",
+            "dictionary_reproducibility",
+            "recognition_trace",
+        )
+        if name in evidence
+        for f in evidence[name].evidence
+    )
+    return {
+        "corpus": acc.get("pin"),
+        "human_coverage": {
+            "cohort_speakers_covering": acc.get("cohort_speakers_covering", []),
+            "cohort_gaps": acc.get("cohort_gaps", {}),
+            "supplementary_per_word": acc.get("human_supplementary_per_word", {}),
+            "synthetic_voices_covering": acc.get("synthetic_voices_covering", []),
+        },
+        "top_confusions": acc.get("top_confusions", []),
+        "per_speaker": acc.get("per_speaker", []),
+        "rejection": {
+            "rule": rej.get("rule"),
+            "operating_point": rej.get("operating_point"),
+            "unknown_by_source": rej.get("unknown_by_source"),
+        },
+        "noise": {
+            k: metric("robustness", k)
+            for k in sorted(evidence["robustness"].metrics)
+            if k.startswith("top1_synthetic_")
+        }
+        if "robustness" in evidence
+        else {},
+        "representations": (rep.get("table") or {}).get("rows", []),
+        "representation_names": (rep.get("table") or {}).get("representations", []),
+        "figures": figures,
+    }
 
 
 def exit_code(report: EvidenceReport) -> int:

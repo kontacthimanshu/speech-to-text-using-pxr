@@ -100,3 +100,14 @@ def test_module_entry_point_runs() -> None:
         [sys.executable, "-m", "pare", "--help"], capture_output=True, text=True, check=False
     )
     assert done.returncode == 0 and "usage: pare" in done.stdout
+
+
+PHASE2_VERBS = ("vocab", "dict", "recognise", "recognise-batch", "reject", "eval")
+
+
+def test_help_lists_every_increment_002_verb(capsys: pytest.CaptureFixture[str]) -> None:
+    """T004 - the Phase 2 verbs are registered (contracts 002 cli.md)."""
+    assert main(["--help"]) == 0
+    out = capsys.readouterr().out
+    for verb in PHASE2_VERBS:
+        assert re.search(rf"(?m)^\s+{re.escape(verb)}\s", out), f"verb {verb!r} missing"

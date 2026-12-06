@@ -1,0 +1,25 @@
+{
+  "collector": "conversion_fixtures",
+  "details": {
+    "failures": [],
+    "malformed": 18,
+    "valid": 16
+  },
+  "evidence": [
+    "fixtures/signals",
+    "fixtures/wav-malformed"
+  ],
+  "metrics": {
+    "fixture_outcome_rate": {
+      "denominator": 34,
+      "numerator": 34,
+      "observed": 1.0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

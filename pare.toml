@@ -33,6 +33,18 @@ pxr_max_dimension = 4096
 pxr_max_bytes = 16777216
 max_jobs = 8
 
+# Recognition defaults (increment 002). `dictionary` and `rejection_rule` are relative paths; when
+# unset they must be passed on the command line, and without a rule nothing is ever "recognised".
+[recognition]
+vocabulary = "phase2-v1"
+matcher = "pare-dtw-slope2-v1"
+
+[recognition.limits]
+max_templates = 20000
+max_dict_bytes = 536870912
+max_input_s = 10.0
+max_dtw_cells = 1500000000
+
 # Local synthesis engines (docs/provider-setup.md). Voice models are downloaded, never committed.
 [providers.piper]
 executable = "piper"

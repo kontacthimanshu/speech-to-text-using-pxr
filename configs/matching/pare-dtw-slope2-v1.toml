@@ -1,0 +1,15 @@
+# Matcher pare-dtw-slope2-v1 (research R2-007). Symmetric slope-constrained DTW over the
+# pare-frontend-v1 features: steps (1,1), (1,2), (2,1) with the intermediate cell's cost added,
+# Sakoe-Chiba band r = max(ceil(band_ratio * max(n, m)), |n - m|), Euclidean local distance, cost
+# normalised by n + m. Word score: the minimum over the word's templates (k = 1); "kmean" with k = 3
+# is available by configuration. Changing a value requires a new matcher id.
+matcher_id = "pare-dtw-slope2-v1"
+
+[params]
+band_ratio = 0.25
+max_length_ratio = 2.0
+steps = "slope2-symmetric"
+local = "euclidean"
+normalisation = "n+m"
+word_score = "min"
+k = 1

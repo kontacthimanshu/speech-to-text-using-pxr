@@ -43,6 +43,7 @@ class PiperProvider:
         self._version: str | None = None
 
     def capabilities(self) -> ProviderCapabilities:
+        """Rate via ``--length-scale``; per-item ``--noise-scale`` comes from the request."""
         return ProviderCapabilities(self.provider_id, rate=True)
 
     def list_voices(self) -> list[VoiceProfile]:
@@ -71,7 +72,7 @@ class PiperProvider:
             "--length-scale",
             length_scale,
             "--noise-scale",
-            NOISE_SCALE,
+            NOISE_SCALE if req.noise_scale is None else f"{req.noise_scale:.4g}",
             "--noise-w",
             NOISE_W,
         ]

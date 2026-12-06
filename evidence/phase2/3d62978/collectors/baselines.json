@@ -1,0 +1,267 @@
+{
+  "collector": "baselines",
+  "details": {
+    "representations": {
+      "representations": [
+        "primary:pxr",
+        "ablation:quantized-float",
+        "baseline:float-logmel",
+        "baseline:waveform"
+      ],
+      "serialisation_differences": 0
+    },
+    "rows": [
+      {
+        "compression_vs_float32": 0.6941,
+        "compression_vs_literal": 1.243,
+        "encode_ms": 2.982,
+        "features_ms": 0.432,
+        "file": "clip-399-samples.wav",
+        "float32_bytes": 320,
+        "float32_npy_bytes": 448,
+        "literal_only_bytes": 573,
+        "mean_abs_error_db": 0.038901,
+        "pxr_bytes": 461,
+        "verify_ms": 0.378
+      },
+      {
+        "compression_vs_float32": 0.6941,
+        "compression_vs_literal": 1.243,
+        "encode_ms": 0.538,
+        "features_ms": 0.111,
+        "file": "clip-400-samples.wav",
+        "float32_bytes": 320,
+        "float32_npy_bytes": 448,
+        "literal_only_bytes": 573,
+        "mean_abs_error_db": 0.039724,
+        "pxr_bytes": 461,
+        "verify_ms": 0.323
+      },
+      {
+        "compression_vs_float32": 0.6992,
+        "compression_vs_literal": 1.2331,
+        "encode_ms": 0.642,
+        "features_ms": 0.207,
+        "file": "clip-561-samples.wav",
+        "float32_bytes": 960,
+        "float32_npy_bytes": 1088,
+        "literal_only_bytes": 1693,
+        "mean_abs_error_db": 0.059597,
+        "pxr_bytes": 1373,
+        "verify_ms": 0.37
+      },
+      {
+        "compression_vs_float32": 15.1289,
+        "compression_vs_literal": 26.4823,
+        "encode_ms": 0.814,
+        "features_ms": 1.019,
+        "file": "impulse-0.5s.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.001967,
+        "pxr_bytes": 2094,
+        "verify_ms": 0.445
+      },
+      {
+        "compression_vs_float32": 54.3396,
+        "compression_vs_literal": 95.1184,
+        "encode_ms": 0.568,
+        "features_ms": 1.534,
+        "file": "silence-1s.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.0,
+        "pxr_bytes": 583,
+        "verify_ms": 0.346
+      },
+      {
+        "compression_vs_float32": 3.8088,
+        "compression_vs_literal": 6.6664,
+        "encode_ms": 2.721,
+        "features_ms": 1.439,
+        "file": "sweep-100-7000hz-2s.wav",
+        "float32_bytes": 63680,
+        "float32_npy_bytes": 63808,
+        "literal_only_bytes": 111455,
+        "mean_abs_error_db": 0.020917,
+        "pxr_bytes": 16719,
+        "verify_ms": 1.319
+      },
+      {
+        "compression_vs_float32": 3.4484,
+        "compression_vs_literal": 6.0361,
+        "encode_ms": 1.635,
+        "features_ms": 5.674,
+        "file": "sweep-stereo-44k1.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.020539,
+        "pxr_bytes": 9187,
+        "verify_ms": 0.929
+      },
+      {
+        "compression_vs_float32": 22.0,
+        "compression_vs_literal": 38.5097,
+        "encode_ms": 0.826,
+        "features_ms": 0.943,
+        "file": "tone-1000hz-1s.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.04032,
+        "pxr_bytes": 1440,
+        "verify_ms": 0.408
+      },
+      {
+        "compression_vs_float32": 22.0,
+        "compression_vs_literal": 38.5097,
+        "encode_ms": 0.875,
+        "features_ms": 9.033,
+        "file": "tone-1000hz-24bit.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.040306,
+        "pxr_bytes": 1440,
+        "verify_ms": 0.425
+      },
+      {
+        "compression_vs_float32": 22.0,
+        "compression_vs_literal": 38.5097,
+        "encode_ms": 1.306,
+        "features_ms": 5.002,
+        "file": "tone-1000hz-8k.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.043105,
+        "pxr_bytes": 1440,
+        "verify_ms": 0.463
+      },
+      {
+        "compression_vs_float32": 22.0,
+        "compression_vs_literal": 38.5097,
+        "encode_ms": 0.731,
+        "features_ms": 3.111,
+        "file": "tone-1000hz-float32.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.040306,
+        "pxr_bytes": 1440,
+        "verify_ms": 0.414
+      },
+      {
+        "compression_vs_float32": 23.3456,
+        "compression_vs_literal": 40.8651,
+        "encode_ms": 0.765,
+        "features_ms": 1.029,
+        "file": "tone-2000hz-1s.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.025573,
+        "pxr_bytes": 1357,
+        "verify_ms": 0.407
+      },
+      {
+        "compression_vs_float32": 22.0,
+        "compression_vs_literal": 38.5097,
+        "encode_ms": 0.833,
+        "features_ms": 6.278,
+        "file": "tone-250hz-1s.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.031403,
+        "pxr_bytes": 1440,
+        "verify_ms": 0.505
+      },
+      {
+        "compression_vs_float32": 23.9637,
+        "compression_vs_literal": 41.947,
+        "encode_ms": 0.773,
+        "features_ms": 4.044,
+        "file": "tone-4000hz-1s.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.017288,
+        "pxr_bytes": 1322,
+        "verify_ms": 0.414
+      },
+      {
+        "compression_vs_float32": 22.0,
+        "compression_vs_literal": 38.5097,
+        "encode_ms": 0.791,
+        "features_ms": 2.139,
+        "file": "tone-500hz-1s.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.03956,
+        "pxr_bytes": 1440,
+        "verify_ms": 0.408
+      },
+      {
+        "compression_vs_float32": 4.0589,
+        "compression_vs_literal": 7.1049,
+        "encode_ms": 1.52,
+        "features_ms": 1.745,
+        "file": "two-tone-440-3000hz.wav",
+        "float32_bytes": 31680,
+        "float32_npy_bytes": 31808,
+        "literal_only_bytes": 55454,
+        "mean_abs_error_db": 0.054803,
+        "pxr_bytes": 7805,
+        "verify_ms": 0.769
+      }
+    ],
+    "totals": {
+      "float32_bytes": 445440,
+      "float32_npy_bytes": 447488,
+      "literal_only_bytes": 779742,
+      "pxr_bytes": 50002
+    }
+  },
+  "evidence": [
+    "fixtures/signals"
+  ],
+  "metrics": {
+    "baselines_reported": {
+      "denominator": 16,
+      "numerator": null,
+      "observed": true,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "representations_compared": {
+      "denominator": null,
+      "numerator": null,
+      "observed": 4,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": [
+    "clip-399-samples.wav: PXR (461 B) is not smaller than float32 (320 B)",
+    "clip-399-samples.wav: PXR encode+verify is slower than feature extraction",
+    "clip-400-samples.wav: PXR (461 B) is not smaller than float32 (320 B)",
+    "clip-400-samples.wav: PXR encode+verify is slower than feature extraction",
+    "clip-561-samples.wav: PXR (1373 B) is not smaller than float32 (960 B)",
+    "clip-561-samples.wav: PXR encode+verify is slower than feature extraction",
+    "impulse-0.5s.wav: PXR encode+verify is slower than feature extraction",
+    "sweep-100-7000hz-2s.wav: PXR encode+verify is slower than feature extraction",
+    "tone-1000hz-1s.wav: PXR encode+verify is slower than feature extraction",
+    "tone-2000hz-1s.wav: PXR encode+verify is slower than feature extraction",
+    "two-tone-440-3000hz.wav: PXR encode+verify is slower than feature extraction",
+    "quantization to 8 bits is lossy: mean in-range error is reported per fixture; PXR does not preserve the waveform"
+  ]
+}

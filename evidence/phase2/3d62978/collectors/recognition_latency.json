@@ -1,0 +1,78 @@
+{
+  "collector": "recognition_latency",
+  "details": {
+    "env_fingerprint_id": "sha256:cd9fa29dce91ca84bcd6cf3ee9ef1009ad0866153a9c53991ab246fc77f369bb",
+    "out_dir": "artifacts\\gate-phase2\\work\\bench-recognise",
+    "per_input": [
+      {
+        "input": "smp_00150467f77b48053411f4c2ae.wav",
+        "latency_ms_p50": 459.497,
+        "top_word": "forward"
+      },
+      {
+        "input": "smp_002fc00a29f0c854403f29bbfc.wav",
+        "latency_ms_p50": 260.221,
+        "top_word": "up"
+      },
+      {
+        "input": "smp_0091dcbfb922490deccf6c433f.wav",
+        "latency_ms_p50": 303.895,
+        "top_word": "cup"
+      },
+      {
+        "input": "smp_01403d79912820e8b821806bde.wav",
+        "latency_ms_p50": 456.796,
+        "top_word": "sheila"
+      },
+      {
+        "input": "smp_0151f83ae177aec25ed25be86f.wav",
+        "latency_ms_p50": 358.213,
+        "top_word": "free"
+      }
+    ],
+    "runs": 100,
+    "status": "ok",
+    "summary": {
+      "latency_ms_p50": 358.508,
+      "latency_ms_p95": 462.438,
+      "peak_rss_bytes": 361803776
+    },
+    "workload": {
+      "dictionary_id": "phase2-v1",
+      "dictionary_sha256": "sha256:11463865123786e07b8f325b2982867dc09d16e902f5753572ffb40258eb7a2c",
+      "inputs": [
+        "smp_00150467f77b48053411f4c2ae.wav",
+        "smp_002fc00a29f0c854403f29bbfc.wav",
+        "smp_0091dcbfb922490deccf6c433f.wav",
+        "smp_01403d79912820e8b821806bde.wav",
+        "smp_0151f83ae177aec25ed25be86f.wav"
+      ],
+      "matcher_id": "pare-dtw-slope2-v1",
+      "n_templates": 6598,
+      "repeat": 20,
+      "warmup": 1
+    }
+  },
+  "evidence": [],
+  "metrics": {
+    "latency_ms_p50": {
+      "denominator": 100,
+      "numerator": null,
+      "observed": 358.508,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "latency_ms_p95": {
+      "denominator": 100,
+      "numerator": null,
+      "observed": 462.438,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

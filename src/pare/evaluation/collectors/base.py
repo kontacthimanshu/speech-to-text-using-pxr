@@ -18,6 +18,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from pare.config.schemas import ProjectConfig
 from pare.errors import PareError
+from pare.guards.file_audit import CODE_SUFFIXES as CODE_SUFFIXES
+from pare.guards.file_audit import data_files_opened as data_files_opened
 from pare.pipeline import ConversionRecord, convert
 
 
@@ -40,15 +42,6 @@ class Evidence(BaseModel):
     evidence: list[str] = Field(default_factory=list)
     details: dict[str, Any] = Field(default_factory=dict)
     weaknesses: list[str] = Field(default_factory=list)
-
-
-#: Interpreter reads (source for tracebacks/coverage tracing, bytecode) are not data inputs.
-CODE_SUFFIXES = (".py", ".pyc", ".pyd", ".so", ".dll")
-
-
-def data_files_opened(opened: list[str]) -> list[str]:
-    """File names opened during a block, excluding interpreter source/bytecode reads."""
-    return sorted({Path(p).name for p in opened if not p.endswith(CODE_SUFFIXES)})
 
 
 def blocked(collector: str, reason: str, **details: Any) -> Evidence:
@@ -80,7 +73,16 @@ class CollectContext:
     capabilities: dict[str, bool]
     junit_path: Path | None = None
     coverage_path: Path | None = None
+    #: The gate definition's ``inputs`` (repo-relative paths, e.g. ``corpus_pin``).
+    inputs: dict[str, str] = field(default_factory=dict)
+    #: Results shared between collectors of one gate run (e.g. the Phase 2 evaluations).
+    cache: dict[str, Any] = field(default_factory=dict, repr=False)
     _runs: dict[str, list[Conversion]] = field(default_factory=dict, repr=False)
+
+    @property
+    def out_dir(self) -> Path:
+        """The gate ``--out-dir`` (evidence files are written here)."""
+        return self.work_dir.parent
 
     @property
     def fixtures(self) -> Path:

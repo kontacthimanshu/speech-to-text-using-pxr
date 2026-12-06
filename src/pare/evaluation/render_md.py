@@ -97,4 +97,104 @@ def render_markdown(report: EvidenceReport) -> str:
         "Not recorded by tooling (approved_by, date and decision are null).",
         "",
     ]
+    if report.phase2:
+        lines += render_phase2(report.phase2)
     return "\n".join(lines)
+
+
+def _pct(value: Any) -> str:
+    return "-" if value is None else f"{100 * float(value):.2f}%"
+
+
+def render_phase2(p: dict[str, Any]) -> list[str]:
+    """Phase 2 sections: every figure is a value of ``report.phase2``."""
+    hc = p.get("human_coverage", {})
+    lines = [
+        "## Phase 2: recognition evidence",
+        "",
+        f"Corpus pin: {_v(p.get('corpus'))}. Results are on the frozen test role, `primary:pxr` "
+        "unless stated; synthetic enrolled voices, unseen voices and human speech are never "
+        "pooled.",
+        "",
+        "### Human coverage (SC-201-human)",
+        "",
+        f"- cohort speakers covering every word with >= 3 held-out trials: "
+        f"{len(hc.get('cohort_speakers_covering', []))} of 3 "
+        f"({', '.join(hc.get('cohort_speakers_covering', [])) or 'none'})",
+        f"- partially covered cohort speakers: {len(hc.get('cohort_gaps', {}))}",
+        f"- synthetic voices covering every word: {len(hc.get('synthetic_voices_covering', []))}",
+        f"- Speech Commands (supplementary, INFO) words: "
+        f"{len(hc.get('supplementary_per_word', {}))}",
+        "",
+    ]
+    if hc.get("supplementary_per_word"):
+        lines += ["| Word (Speech Commands) | n | top-1 |", "|---|---|---|"]
+        lines += [
+            f"| {w} | {v['n']} | {_pct(v['top1'])} |"
+            for w, v in sorted(hc["supplementary_per_word"].items())
+        ]
+        lines.append("")
+    lines += ["### Most frequent confusions (clean, in-vocabulary)", ""]
+    if p.get("top_confusions"):
+        lines += ["| Source | Truth | Top-1 | Count |", "|---|---|---|---|"]
+        lines += [
+            f"| {c['source']} | {c['truth']} | {c['top1']} | {c['count']} |"
+            for c in p["top_confusions"]
+        ]
+    else:
+        lines.append("No confusions.")
+    lines += ["", "Full matrices: `confusion-synthetic.csv`, `confusion-human.csv`.", ""]
+    if p.get("per_speaker"):
+        lines += [
+            "### Per speaker (clean)",
+            "",
+            "| Source | Speaker | n in-vocab | top-1 | top-3 | false rejection | n unknown | "
+            "unknown rejection |",
+            "|---|---|---|---|---|---|---|---|",
+        ]
+        for r in p["per_speaker"]:
+            lines.append(
+                f"| {r['source']} | {r['speaker']} | {r['n_invocab']} | {_pct(r['top1'] or None)} "
+                f"| {_pct(r['top3'] or None)} | {_pct(r['invocab_false_rejection'] or None)} | "
+                f"{r['n_unknown']} | {_pct(r['unknown_rejection'] or None)} |"
+            )
+        lines.append("")
+    rej = p.get("rejection", {})
+    rule = rej.get("rule") or {}
+    point = rej.get("operating_point") or {}
+    lines += [
+        "### Rejection (frozen rule)",
+        "",
+        f"- tau_distance {_v(rule.get('tau_distance'))}, tau_margin {_v(rule.get('tau_margin'))}"
+        f", rule `{_v(rule.get('content_sha256'))}`",
+        f"- operating point on test ({_v(point.get('population'))}): unknown rejection "
+        f"{_pct((point.get('unknown_rejection') or {}).get('value'))}, in-vocabulary false "
+        f"rejection {_pct((point.get('invocab_false_rejection') or {}).get('value'))}",
+        "- trade-off curves: `tradeoff-validation.csv`, `tradeoff-test.csv`, `tradeoff.png`",
+        "",
+        "### Noise conditions (SC-204, 10 dB SNR, seeded)",
+        "",
+    ]
+    for key, m in sorted((p.get("noise") or {}).items()):
+        if m is not None:
+            lines.append(
+                f"- {key}: {_pct(m.get('observed'))} "
+                f"({_v(m.get('numerator'))}/{_v(m.get('denominator'))})"
+            )
+    lines.append("")
+    names = p.get("representation_names", [])
+    if p.get("representations"):
+        lines += [
+            "### Representation comparison (identical trials)",
+            "",
+            "| Condition | Source | Metric | n | " + " | ".join(names) + " |",
+            "|---|---|---|---|" + "---|" * len(names),
+        ]
+        for row in p["representations"]:
+            lines.append(
+                f"| {row['condition']} | {row['source']} | {row['metric']} | "
+                f"{_v(row['denominator'])} | " + " | ".join(_pct(v) for v in row["values"]) + " |"
+            )
+        lines += ["", "Details with intervals: `representation-comparison.md`.", ""]
+    lines += ["### Evidence files", "", *(f"- `{f}`" for f in p.get("figures", [])), ""]
+    return lines

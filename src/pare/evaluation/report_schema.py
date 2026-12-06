@@ -18,7 +18,7 @@ from pare.evaluation.uncertainty import Uncertainty
 from pare.provenance.hashing import sha256_bytes
 
 Op = Literal["==", "<=", ">=", "<", ">"]
-CriterionStatus = Literal["PASS", "FAIL", "BLOCKED", "PENDING_OWNER"]
+CriterionStatus = Literal["PASS", "FAIL", "BLOCKED", "PENDING_OWNER", "INFO"]
 OverallStatus = Literal["PASS", "FAIL", "BLOCKED"]
 Scalar = bool | int | float
 
@@ -49,6 +49,8 @@ class GateCriterion(_Strict):
     min_denominator: int = 0
     requires: list[str] = Field(default_factory=list)
     owner_approval: bool = False
+    #: ``false``: measured and reported with status INFO; never affects the overall status.
+    gating: bool = True
     additional: list[GateCheck] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -80,6 +82,11 @@ class GateDefinition(_Strict):
     gate_version: str
     phase: int
     spec_ref: str
+    #: Gate definitions (repo-relative) whose criteria are re-run first; a criterion here with the
+    #: same id replaces the included one (Phase 2 extends SC-073 and SC-074).
+    include: list[str] = Field(default_factory=list)
+    #: Named inputs for collectors, repo-relative paths (e.g. ``corpus_pin``).
+    inputs: dict[str, str] = Field(default_factory=dict)
     criteria: list[GateCriterion]
 
     @model_validator(mode="after")
@@ -90,12 +97,28 @@ class GateDefinition(_Strict):
         return self
 
 
-def load_gate(path: Path | str) -> tuple[GateDefinition, str]:
-    """Parse a gate definition and return it with the SHA-256 of the file's exact bytes."""
+def load_gate(path: Path | str, repo_root: Path | None = None) -> tuple[GateDefinition, str]:
+    """Parse a gate definition and return it with the SHA-256 of the file's exact bytes.
+
+    Included definitions (``include``) are resolved against ``repo_root`` and their criteria are
+    placed first, unless this definition redefines the id; the returned hash then covers this
+    file and every included file, in order.
+    """
     source = Path(path)
     try:
         raw = source.read_bytes()
         gate = GateDefinition.model_validate(tomllib.loads(raw.decode("utf-8")))
+        if gate.include:
+            root = repo_root or source.resolve().parents[2]
+            own = {c.id for c in gate.criteria}
+            merged: list[GateCriterion] = []
+            parts = [raw]
+            for rel in gate.include:
+                inc, _ = load_gate(root / rel, root)
+                parts.append((root / rel).read_bytes())
+                merged += [c for c in inc.criteria if c.id not in own]
+            gate = gate.model_copy(update={"criteria": [*merged, *gate.criteria]})
+            return gate, sha256_bytes(b"".join(parts))
     except (OSError, ValueError) as exc:
         raise ConfigError(
             "E-GATE-CONFIG",
@@ -147,7 +170,7 @@ class CriterionResult(_Strict):
 
 
 def overall_status(criteria: list[CriterionResult]) -> tuple[OverallStatus, list[str]]:
-    decided = [c.status for c in criteria if c.status != "PENDING_OWNER"]
+    decided = [c.status for c in criteria if c.status not in ("PENDING_OWNER", "INFO")]
     awaiting = [c.id for c in criteria if c.status == "PENDING_OWNER"]
     if "FAIL" in decided:
         return "FAIL", awaiting
@@ -210,6 +233,9 @@ class EvidenceReport(_Strict):
     coverage: CoverageSummary = Field(default_factory=CoverageSummary)
     known_weaknesses: list[str] = Field(default_factory=list)
     failures: list[dict[str, Any]] = Field(default_factory=list)
+    #: Phase 2 report sections (confusions, per-speaker, rejection, noise, representations,
+    #: human coverage, figure links), copied from collector details; empty for Phase 1.
+    phase2: dict[str, Any] = Field(default_factory=dict)
     owner_approval: OwnerApproval = Field(default_factory=OwnerApproval)
 
     @model_validator(mode="after")

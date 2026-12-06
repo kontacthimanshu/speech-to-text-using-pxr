@@ -7,6 +7,8 @@ through ``pare --allow-network corpus fetch-speech-commands`` with ``network.ena
 
 from __future__ import annotations
 
+import hashlib
+import json
 import tarfile
 import urllib.request
 from pathlib import Path, PurePosixPath
@@ -80,3 +82,132 @@ def fetch_speech_commands(
     if len(speakers_found) < min_speakers:
         raise RuntimeError(f"only {len(speakers_found)} speakers found; need {min_speakers}")
     return [rel for rel, _ in written]
+
+
+def verify_voice_lock(model_dir: Path | str, lock_path: Path | str) -> list[dict[str, str]]:
+    """Problems with the downloaded voice models against the pinned lock (empty = all match).
+
+    Every locked file must exist with the pinned size and SHA-256 (ADR 0003, task T056).
+    """
+    lock = json.loads(Path(lock_path).read_text(encoding="utf-8"))
+    root = Path(model_dir)
+    problems: list[dict[str, str]] = []
+    for name, pin in sorted(lock["files"].items()):
+        path = root / name
+        if not path.is_file():
+            problems.append({"file": name, "problem": "missing"})
+            continue
+        if path.stat().st_size != int(pin["size_bytes"]):
+            problems.append({"file": name, "problem": "size"})
+            continue
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for block in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(block)
+        if digest.hexdigest() != pin["sha256"]:
+            problems.append({"file": name, "problem": "sha256"})
+    return problems
+
+
+TAKE_ROLES = ("reference", "validation", "test", "test", "test")
+
+
+def select_takes(
+    takes: dict[str, dict[str, list[str]]], *, speakers_per_word: int = 3, min_takes: int = 5
+) -> tuple[dict[str, str], list[str]]:
+    """Choose clips for the Phase 2 human set (task T058, FR-206).
+
+    ``takes[word][speaker]`` lists file names. Per word, the first ``speakers_per_word``
+    speakers (sorted by id) with at least ``min_takes`` takes are chosen; their first 5 takes
+    (by take index) get the roles reference, validation, test, test, test. Returns
+    ``({"<word>/<file>": role}, words_without_enough_speakers)``.
+    """
+
+    def take_index(name: str) -> int:
+        return int(name.rsplit("_nohash_", 1)[1].split(".")[0])
+
+    roles: dict[str, str] = {}
+    short: list[str] = []
+    for word in sorted(takes):
+        chosen = [s for s in sorted(takes[word]) if len(takes[word][s]) >= min_takes][
+            :speakers_per_word
+        ]
+        if len(chosen) < speakers_per_word:
+            short.append(word)
+        for speaker in chosen:
+            for name, role in zip(
+                sorted(takes[word][speaker], key=take_index), TAKE_ROLES, strict=False
+            ):
+                roles[f"{word}/{name}"] = role
+    return roles, short
+
+
+def fetch_speech_commands_selection(
+    out: Path | str,
+    words: list[str],
+    *,
+    speakers_per_word: int = 3,
+    min_takes: int = 5,
+    archive: Path | str | None = None,
+) -> dict[str, object]:
+    """Stream the archive once; keep the selected word clips and the background-noise files.
+
+    Takes of vocabulary words are staged on disk (``<out>/.staging``) during the single pass and
+    the unselected ones are deleted afterwards. ``archive`` reads a local ``.tar.gz`` instead of
+    the network (tests). Writes ``ATTRIBUTION.md`` and returns the selection record.
+    """
+    import shutil
+
+    target = Path(out)
+    staging = target / ".staging"
+    wanted = set(words)
+    takes: dict[str, dict[str, list[str]]] = {w: {} for w in words}
+    noise: list[tuple[str, str]] = []
+    if archive is None:
+        request = urllib.request.Request(ARCHIVE_URL, headers={"User-Agent": "pare-corpus-fetch"})
+        stream = urllib.request.urlopen(request, timeout=120)  # noqa: S310  # nosec B310
+        source = ARCHIVE_URL
+    else:
+        stream = Path(archive).open("rb")  # noqa: SIM115 - closed by the with-block below
+        source = Path(archive).name
+    with stream as response, tarfile.open(fileobj=response, mode="r|gz") as tar:
+        for member in tar:
+            path = PurePosixPath(member.name.lstrip("./"))
+            if not member.isfile() or path.suffix != ".wav" or len(path.parts) != 2:
+                continue
+            folder, name = path.parts
+            if folder != "_background_noise_" and folder not in wanted:
+                continue
+            handle = tar.extractfile(member)
+            if handle is None:
+                continue
+            data = handle.read()
+            if folder == "_background_noise_":
+                write_bytes_atomic(target / folder / name, data, force=True)
+                noise.append((f"{folder}/{name}", sha256_bytes(data)))
+                continue
+            speaker = name.split("_nohash_")[0]
+            write_bytes_atomic(staging / folder / name, data, force=True)
+            takes[folder].setdefault(speaker, []).append(name)
+    roles, short = select_takes(takes, speakers_per_word=speakers_per_word, min_takes=min_takes)
+    written: list[tuple[str, str]] = []
+    for rel in sorted(roles):
+        data = (staging / rel).read_bytes()
+        write_bytes_atomic(target / rel, data, force=True)
+        written.append((rel, sha256_bytes(data)))
+    shutil.rmtree(staging, ignore_errors=True)
+    rows = "\n".join(f"| `{rel}` | `{sha}` |" for rel, sha in [*written, *noise])
+    write_bytes_atomic(
+        target / "ATTRIBUTION.md",
+        ATTRIBUTION.format(url=source, rows=rows).encode("utf-8"),
+        force=True,
+    )
+    return {
+        "source": source,
+        "rule": f"first {speakers_per_word} speakers (sorted id) with >= {min_takes} takes; "
+        "takes by index: reference, validation, test, test, test",
+        "roles": roles,
+        "words_without_enough_speakers": short,
+        "background_noise": [rel for rel, _ in noise],
+        "files": dict([*written, *noise]),
+    }

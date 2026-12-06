@@ -1,0 +1,167 @@
+{
+  "collector": "timing",
+  "details": {
+    "rows": [
+      {
+        "file": "clip-399-samples.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          1
+        ]
+      },
+      {
+        "file": "clip-400-samples.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          1
+        ]
+      },
+      {
+        "file": "clip-561-samples.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          3
+        ]
+      },
+      {
+        "file": "impulse-0.5s.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      },
+      {
+        "file": "silence-1s.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      },
+      {
+        "file": "sweep-100-7000hz-2s.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          199
+        ]
+      },
+      {
+        "file": "sweep-stereo-44k1.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      },
+      {
+        "file": "tone-1000hz-1s.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      },
+      {
+        "file": "tone-1000hz-24bit.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      },
+      {
+        "file": "tone-1000hz-8k.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      },
+      {
+        "file": "tone-1000hz-float32.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      },
+      {
+        "file": "tone-2000hz-1s.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      },
+      {
+        "file": "tone-250hz-1s.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      },
+      {
+        "file": "tone-4000hz-1s.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      },
+      {
+        "file": "tone-500hz-1s.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      },
+      {
+        "file": "two-tone-440-3000hz.wav",
+        "ok": true,
+        "other_files_opened": [],
+        "shape": [
+          80,
+          99
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    "fixtures/signals/expected.json"
+  ],
+  "metrics": {
+    "timing_correct_rate": {
+      "denominator": 16,
+      "numerator": 16,
+      "observed": 1.0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

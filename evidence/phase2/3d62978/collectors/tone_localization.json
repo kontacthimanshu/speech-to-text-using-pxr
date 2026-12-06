@@ -1,0 +1,70 @@
+{
+  "collector": "tone_localization",
+  "details": {
+    "checks": [
+      {
+        "expected": 32,
+        "file": "tone-1000hz-1s.wav",
+        "ok": true,
+        "peak_bin": 32
+      },
+      {
+        "expected": 64,
+        "file": "tone-2000hz-1s.wav",
+        "ok": true,
+        "peak_bin": 64
+      },
+      {
+        "expected": 8,
+        "file": "tone-250hz-1s.wav",
+        "ok": true,
+        "peak_bin": 8
+      },
+      {
+        "expected": 128,
+        "file": "tone-4000hz-1s.wav",
+        "ok": true,
+        "peak_bin": 128
+      },
+      {
+        "expected": 16,
+        "file": "tone-500hz-1s.wav",
+        "ok": true,
+        "peak_bin": 16
+      },
+      {
+        "expected": [
+          14,
+          96
+        ],
+        "file": "two-tone-440-3000hz.wav",
+        "ok": true,
+        "peak_bins": [
+          13,
+          14,
+          15,
+          95,
+          96,
+          97
+        ]
+      }
+    ],
+    "tolerance_bins": 1
+  },
+  "evidence": [
+    "fixtures/signals/expected.json"
+  ],
+  "metrics": {
+    "tone_localized_rate": {
+      "denominator": 6,
+      "numerator": 6,
+      "observed": 1.0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

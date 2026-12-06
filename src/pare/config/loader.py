@@ -22,6 +22,8 @@ _PATH_FIELDS = {
     ("paths", "fixtures_root"),
     ("paths", "configs_root"),
     ("pxr", "cssimg_cli"),
+    ("recognition", "dictionary"),
+    ("recognition", "rejection_rule"),
 }
 
 
@@ -70,6 +72,12 @@ def _resolve_paths(raw: dict[str, Any], base: Path) -> None:
                 required="relative path",
             )
         table[key] = (base / value).resolve()
+    recognition = raw.get("recognition")
+    if isinstance(recognition, dict) and isinstance(recognition.get("vocabulary"), str):
+        # A vocabulary is an id (packaged data) or a .toml path relative to the config file.
+        value = recognition["vocabulary"]
+        if value.endswith(".toml") and not is_absolute_like(value):
+            recognition["vocabulary"] = str((base / value).resolve())
     for name, provider in (raw.get("providers") or {}).items():
         if isinstance(provider, dict) and isinstance(provider.get("model_dir"), str):
             value = provider["model_dir"]

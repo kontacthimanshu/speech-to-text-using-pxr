@@ -1,0 +1,66 @@
+{
+  "collector": "robustness",
+  "details": {
+    "conditions": [
+      "clean",
+      "white10db",
+      "bg10db"
+    ],
+    "crashes": [],
+    "refused": 0
+  },
+  "evidence": [],
+  "metrics": {
+    "noise_accuracy_reported": {
+      "denominator": null,
+      "numerator": null,
+      "observed": true,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "nonspeech_crashes": {
+      "denominator": 945,
+      "numerator": 0,
+      "observed": 0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "nonspeech_rejected_rate": {
+      "denominator": 315,
+      "numerator": 41,
+      "observed": 0.130159,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "top1_synthetic_bg10db": {
+      "denominator": 1943,
+      "numerator": 185,
+      "observed": 0.095214,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "top1_synthetic_clean": {
+      "denominator": 1943,
+      "numerator": 1854,
+      "observed": 0.954195,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "top1_synthetic_white10db": {
+      "denominator": 1943,
+      "numerator": 131,
+      "observed": 0.067422,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

@@ -1,0 +1,115 @@
+# Rights records for the Phase 2 Piper voices (research R2-003, task T056). One record per model;
+# the licence chain is the dataset licence plus the fine-tuning parent's licence. Reviewed
+# 2026-12-05 by Claude, under owner delegation (ADR 0002): every chain clearly allows research use.
+# Models are pinned at revision 0e65c26a78e9a841beb05f417d0240aca74d38cb
+# (configs/voices/phase2-voices.lock.json; ADR 0003).
+
+[[records]]
+rights_id = "rights_piper_ljspeech"
+kind = "voice_licence"
+licence_id = "LicenseRef-public-domain"
+attribution = "Piper voice en_US-ljspeech-medium; LJ Speech dataset (Keith Ito, 2017), public domain. Trained from scratch."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_US/ljspeech/medium"
+consent_scope = "research use; licence chain: LicenseRef-public-domain; no parent model"
+retention_policy = "retain"
+rights_status = "approved"
+
+[[records]]
+rights_id = "rights_piper_kristin"
+kind = "voice_licence"
+licence_id = "LicenseRef-public-domain"
+attribution = "Piper voice en_US-kristin-medium; public-domain LibriVox recordings. Trained from scratch."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_US/kristin/medium"
+consent_scope = "research use; licence chain: LicenseRef-public-domain; no parent model"
+retention_policy = "retain"
+rights_status = "approved"
+
+[[records]]
+rights_id = "rights_piper_norman"
+kind = "voice_licence"
+licence_id = "LicenseRef-public-domain"
+attribution = "Piper voice en_US-norman-medium; public-domain LibriVox recordings. Trained from scratch."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_US/norman/medium"
+consent_scope = "research use; licence chain: LicenseRef-public-domain; no parent model"
+retention_policy = "retain"
+rights_status = "approved"
+
+[[records]]
+rights_id = "rights_piper_john"
+kind = "voice_licence"
+licence_id = "LicenseRef-public-domain"
+attribution = "Piper voice en_US-john-medium; public-domain recordings; fine-tuned from kristin (public domain)."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_US/john/medium"
+consent_scope = "research use; licence chain: LicenseRef-public-domain; parent kristin"
+retention_policy = "retain"
+rights_status = "approved"
+
+[[records]]
+rights_id = "rights_piper_joe"
+kind = "voice_licence"
+licence_id = "CC0-1.0"
+attribution = "Piper voice en_US-joe-medium; CC0 dataset; fine-tuned from rdh (CC0)."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_US/joe/medium"
+consent_scope = "research use; licence chain: CC0-1.0; parent rdh"
+retention_policy = "retain"
+rights_status = "approved"
+
+[[records]]
+rights_id = "rights_piper_mike"
+kind = "voice_licence"
+licence_id = "CC0-1.0"
+attribution = "Piper voice en_US-mike-medium; CC0 dataset; fine-tuned from rdh (CC0)."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_US/mike/medium"
+consent_scope = "research use; licence chain: CC0-1.0; parent rdh"
+retention_policy = "retain"
+rights_status = "approved"
+
+[[records]]
+rights_id = "rights_piper_sam"
+kind = "voice_licence"
+licence_id = "Apache-2.0"
+attribution = "Piper voice en_US-sam-medium; Apache-2.0 dataset; fine-tuned from rdh (CC0)."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_US/sam/medium"
+consent_scope = "research use; licence chain: Apache-2.0; parent rdh"
+retention_policy = "retain"
+rights_status = "approved"
+
+[[records]]
+rights_id = "rights_piper_hifi_tts_92"
+kind = "voice_licence"
+licence_id = "CC-BY-4.0"
+attribution = "Piper voice en_US-hifi_tts_92-medium; Hi-Fi Multi-Speaker English TTS dataset (Bakhturina et al., 2021), CC BY 4.0. Trained from scratch."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_US/hifi_tts_92/medium"
+consent_scope = "research use; licence chain: CC-BY-4.0; no parent model"
+retention_policy = "retain"
+rights_status = "approved"
+
+[[records]]
+rights_id = "rights_piper_vctk"
+kind = "voice_licence"
+licence_id = "CC-BY-4.0"
+attribution = "Piper voice en_GB-vctk-medium; CSTR VCTK Corpus (Yamagishi et al., 2019), CC BY 4.0; fine-tuned from hifi_tts_92 (CC BY 4.0)."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_GB/vctk/medium"
+consent_scope = "research use; licence chain: CC-BY-4.0; parent hifi_tts_92"
+retention_policy = "retain"
+rights_status = "approved"
+
+[[records]]
+rights_id = "rights_piper_aru"
+kind = "voice_licence"
+licence_id = "CC-BY-4.0"
+attribution = "Piper voice en_GB-aru-medium; ARU speech corpus (University of Liverpool), CC BY 4.0; fine-tuned from hifi_tts_92 (CC BY 4.0)."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_GB/aru/medium"
+consent_scope = "research use; licence chain: CC-BY-4.0; parent hifi_tts_92"
+retention_policy = "retain"
+rights_status = "approved"
+
+[[records]]
+rights_id = "rights_piper_northern_english_male"
+kind = "voice_licence"
+licence_id = "CC-BY-SA-4.0"
+attribution = "Piper voice en_GB-northern_english_male-medium; Google 'English (UK) multi-speaker' northern English male subset (Demirsahin et al., 2020), CC BY-SA 4.0; fine-tuned from rdh (CC0)."
+source_url = "https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_GB/northern_english_male/medium"
+consent_scope = "research use; licence chain: CC-BY-SA-4.0; parent rdh"
+retention_policy = "retain"
+rights_status = "approved"

@@ -1,0 +1,270 @@
+# Vocabulary phase2-v1 (research R2-001): all 35 Speech Commands v0.02 words plus 15 confusable
+# additions, giving a discrimination test rather than an easy one. Pronunciations come from
+# lexicon-phase2. `confusable_with` lists the other members of each intended confusable group:
+# bed/bad/bet, bat/bit/bet/pat/hat/cat, dog/log, bird/word, house/mouse, tree/free/three,
+# five/fine/nine, sip/zip/six, up/cup, ten/two.
+# `human_sources` names the rights records that cover licensed human recordings of the word
+# (Speech Commands for its 35 words; the 15 additions have none until the owner cohort, O-2).
+# The 40 OOV words are never homophones of, or confusable by design with, a vocabulary word.
+
+vocabulary_id = "phase2-v1"
+version = "1.0.0"
+lexicon = "lexicon-phase2"
+word_count = 50
+oov_words = [
+    "table", "orange", "window", "simple", "paper", "garden", "yellow", "purple",
+    "music", "camera", "pencil", "rabbit", "kitchen", "monkey", "basket", "candle",
+    "doctor", "jacket", "lemon", "market", "number", "ocean", "planet", "river",
+    "silver", "summer", "winter", "village", "violin", "wagon", "tiger", "turtle",
+    "umbrella", "button", "carpet", "circle", "dinner", "engine", "finger", "hammer",
+]
+
+[[words]]
+word_id = "yes"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "no"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "up"
+confusable_with = ["cup"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "down"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "left"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "right"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "on"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "off"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "stop"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "go"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "zero"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "one"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "two"
+confusable_with = ["ten"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "three"
+confusable_with = ["free", "tree"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "four"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "five"
+confusable_with = ["fine", "nine"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "six"
+confusable_with = ["sip", "zip"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "seven"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "eight"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "nine"
+confusable_with = ["fine", "five"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "bed"
+confusable_with = ["bad", "bet"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "bird"
+confusable_with = ["word"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "cat"
+confusable_with = ["bat", "bet", "bit", "hat", "pat"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "dog"
+confusable_with = ["log"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "happy"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "house"
+confusable_with = ["mouse"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "marvin"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "sheila"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "tree"
+confusable_with = ["free", "three"]
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "wow"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "backward"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "forward"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "follow"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "learn"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "visual"
+confusable_with = []
+human_sources = ["rights_speech_commands_v002"]
+
+[[words]]
+word_id = "bad"
+confusable_with = ["bed", "bet"]
+human_sources = []
+
+[[words]]
+word_id = "bet"
+confusable_with = ["bad", "bat", "bed", "bit", "cat", "hat", "pat"]
+human_sources = []
+
+[[words]]
+word_id = "bat"
+confusable_with = ["bet", "bit", "cat", "hat", "pat"]
+human_sources = []
+
+[[words]]
+word_id = "bit"
+confusable_with = ["bat", "bet", "cat", "hat", "pat"]
+human_sources = []
+
+[[words]]
+word_id = "pat"
+confusable_with = ["bat", "bet", "bit", "cat", "hat"]
+human_sources = []
+
+[[words]]
+word_id = "hat"
+confusable_with = ["bat", "bet", "bit", "cat", "pat"]
+human_sources = []
+
+[[words]]
+word_id = "log"
+confusable_with = ["dog"]
+human_sources = []
+
+[[words]]
+word_id = "word"
+confusable_with = ["bird"]
+human_sources = []
+
+[[words]]
+word_id = "mouse"
+confusable_with = ["house"]
+human_sources = []
+
+[[words]]
+word_id = "free"
+confusable_with = ["three", "tree"]
+human_sources = []
+
+[[words]]
+word_id = "fine"
+confusable_with = ["five", "nine"]
+human_sources = []
+
+[[words]]
+word_id = "sip"
+confusable_with = ["six", "zip"]
+human_sources = []
+
+[[words]]
+word_id = "zip"
+confusable_with = ["sip", "six"]
+human_sources = []
+
+[[words]]
+word_id = "cup"
+confusable_with = ["up"]
+human_sources = []
+
+[[words]]
+word_id = "ten"
+confusable_with = ["two"]
+human_sources = []

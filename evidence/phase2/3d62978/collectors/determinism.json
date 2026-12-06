@@ -1,0 +1,108 @@
+{
+  "collector": "determinism",
+  "details": {
+    "compared": [
+      "pxr_sha256",
+      "sidecar_sha256",
+      "float_npy_sha256"
+    ],
+    "rows": [
+      {
+        "file": "clip-399-samples.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:a821c1a0b025a441cf6ad294e74093a4bfd2a45c0d74c190665335a152ca2da9"
+      },
+      {
+        "file": "clip-400-samples.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:a821c1a0b025a441cf6ad294e74093a4bfd2a45c0d74c190665335a152ca2da9"
+      },
+      {
+        "file": "clip-561-samples.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:1eac605e3782da6df0bf4a72541c50424ed9330d654f3a190c494205a3a18ac0"
+      },
+      {
+        "file": "impulse-0.5s.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:8cd8963d46f449df854ef2dc36250bf56eb2631f66583f53b9a30c1044f64b62"
+      },
+      {
+        "file": "silence-1s.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:ad2e3fbffef441177cf972e1d5c9916a031fe2f3d93e1181cef25b244b87fd7a"
+      },
+      {
+        "file": "sweep-100-7000hz-2s.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:dd46a68c08a0fb58e915c07df5a972c3f60348fa882e19e7ed5b5c9688b46460"
+      },
+      {
+        "file": "sweep-stereo-44k1.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:fe7df2627d35c0ed85888eca82a731a198dc6fdb929c413e0100168fc6d0979d"
+      },
+      {
+        "file": "tone-1000hz-1s.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:56b643e80a2eb7870555dd7838b671244d8b6ce52184b48cc25cce2af87891f5"
+      },
+      {
+        "file": "tone-1000hz-24bit.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:0dc5cf82c51b7b50208c091efcdfca43467bc04ecefe319bd1ac928bd28f8a41"
+      },
+      {
+        "file": "tone-1000hz-8k.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:733da05d3c177dc6e97346d1f86645b2b9996b31fadb43fba7d1bafe5b09d3b0"
+      },
+      {
+        "file": "tone-1000hz-float32.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:0dc5cf82c51b7b50208c091efcdfca43467bc04ecefe319bd1ac928bd28f8a41"
+      },
+      {
+        "file": "tone-2000hz-1s.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:56b8556eec14c242fc086582826fa7f37e72c844776695f09092c21dd2694a04"
+      },
+      {
+        "file": "tone-250hz-1s.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:059c7fa7c1bcbf7b22789bde5f19343c45014edb7f5369863d4552ff74aa0fcf"
+      },
+      {
+        "file": "tone-4000hz-1s.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:6b3517ee2f4c69cc7f37b6931468ca9e16d768f520e23f9a5f2d9de60ec6aec2"
+      },
+      {
+        "file": "tone-500hz-1s.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:02773e4d6003367ff9f7e6e007bdfb063d96563cb095f183496b4518520e08d2"
+      },
+      {
+        "file": "two-tone-440-3000hz.wav",
+        "ok": true,
+        "pxr_sha256": "sha256:7c744a094d3f1355eb84aa65acb57f5c2f7bcd4c9727c1a488066ad2324e5ba7"
+      }
+    ]
+  },
+  "evidence": [
+    "fixtures/signals"
+  ],
+  "metrics": {
+    "deterministic_rate": {
+      "denominator": 16,
+      "numerator": 16,
+      "observed": 1.0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

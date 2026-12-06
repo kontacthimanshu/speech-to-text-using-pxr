@@ -1,0 +1,27 @@
+{
+  "collector": "report_contract",
+  "details": {
+    "exit_codes": {
+      "BLOCKED": 11,
+      "FAIL": 10,
+      "PASS": 0
+    },
+    "schema_current": true
+  },
+  "evidence": [
+    "src/pare/evaluation/schemas/gate-report.schema.json"
+  ],
+  "metrics": {
+    "report_contract_ok": {
+      "denominator": null,
+      "numerator": null,
+      "observed": true,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

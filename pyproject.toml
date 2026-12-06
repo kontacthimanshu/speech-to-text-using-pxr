@@ -14,6 +14,7 @@ dependencies = [
 
 [project.optional-dependencies]
 viz = ["matplotlib==3.11.2"]
+m4a = ["av==19.0.2"]  # .m4a/AAC input decoding (container + codec only; no speech model)
 
 [project.scripts]
 pare = "pare.cli.main:main"
@@ -79,6 +80,7 @@ markers = [
     "reference: needs the pinned cssimg reference CLI and .NET SDK",
     "piper: needs the Piper TTS executable",
     "espeak: needs the eSpeak NG executable",
+    "m4a: needs the optional m4a extra (PyAV)",
     "slow: long-running test",
     "perf: performance harness test",
 ]

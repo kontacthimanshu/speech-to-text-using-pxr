@@ -27,7 +27,7 @@ class VoiceCapabilities(BaseModel):
 class VoiceProfile(BaseModel):
     model_config = _STRICT
     voice_id: str = Field(min_length=3)
-    provider: Literal["piper", "espeak-ng", "human", "fake"]
+    provider: Literal["piper", "espeak-ng", "human", "fake", "noise"]
     base_model_id: str
     identity_group: str
     language: str
@@ -38,6 +38,10 @@ class VoiceProfile(BaseModel):
     rights_status: Literal["approved", "pending", "rejected"]
     engine: dict[str, Any] = Field(default_factory=dict)
     capabilities: VoiceCapabilities = VoiceCapabilities()
+    #: FR-224 held-out voice: only produces samples of this role and is never a reference voice.
+    fixed_role: Literal["validation", "test"] | None = None
+    #: Shared fine-tuning ancestry (research R2-003), for Phase 3's independence analysis.
+    lineage_base: str | None = None
 
     @property
     def approved(self) -> bool:

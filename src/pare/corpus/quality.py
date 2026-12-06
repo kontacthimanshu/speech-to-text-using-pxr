@@ -42,6 +42,7 @@ def assess_wav(
     provider_error: str | None = None,
     expected_duration_s: float | None = None,
     duration_tolerance_s: float = 0.0,
+    expect_silence: bool = False,
 ) -> QualityResult:
     """Apply the quarantine rules; quarantined audio is retained but never counted."""
     if provider_error is not None:
@@ -61,7 +62,7 @@ def assess_wav(
         return _quarantine("too_short", **metrics)
     if duration > lim.max_duration_s:
         return _quarantine("too_long", **metrics)
-    if rms_db < SILENT_RMS_DBFS:
+    if rms_db < SILENT_RMS_DBFS and not expect_silence:  # non-speech targets may be silent
         return _quarantine("silent", **metrics)
     if clipped > MAX_CLIPPED_FRACTION:
         return _quarantine("clipped", **metrics)

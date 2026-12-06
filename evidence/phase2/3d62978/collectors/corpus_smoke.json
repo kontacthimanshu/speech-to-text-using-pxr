@@ -1,0 +1,45 @@
+{
+  "collector": "corpus_smoke",
+  "details": {
+    "clipped_values": 0,
+    "conversion_report": {
+      "conversions": 16,
+      "latency_ms_p50": 11.198,
+      "latency_ms_p95": 126.359,
+      "peak_rss_bytes": 125685760,
+      "rtf_p50": 0.012,
+      "rtf_p95": 4.757,
+      "sizes": {
+        "float32_bytes": 445440,
+        "float32_npy_bytes": 447488,
+        "literal_only_bytes": 779742,
+        "pxr_bytes": 50002,
+        "wav_bytes": 627824
+      }
+    },
+    "max_abs_error_normalized": 0.0019605027299779143,
+    "smoke": {
+      "counts": {
+        "accepted": 304
+      },
+      "run_status": "completed"
+    }
+  },
+  "evidence": [
+    "fixtures/speech-smoke",
+    "configs/corpus/smoke-words.manifest.toml"
+  ],
+  "metrics": {
+    "smoke_and_integration_passed": {
+      "denominator": null,
+      "numerator": null,
+      "observed": true,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

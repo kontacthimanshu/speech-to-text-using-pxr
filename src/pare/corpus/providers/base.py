@@ -44,12 +44,19 @@ class SynthesisRequest:
     pitch_semitones: float = 0.0
     phonemes: tuple[str, ...] | None = None
     seed: int | None = None
+    #: Piper sampling noise (R2-005); omitted from the canonical form when unset, so Phase 1
+    #: request hashes and caches are unchanged.
+    noise_scale: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["phonemes"] = list(self.phonemes) if self.phonemes is not None else None
         data["rate"] = float(self.rate)
         data["pitch_semitones"] = float(self.pitch_semitones)
+        if self.noise_scale is None:
+            del data["noise_scale"]
+        else:
+            data["noise_scale"] = float(self.noise_scale)
         return data
 
     @property

@@ -1,0 +1,29 @@
+{
+  "collector": "tests_summary",
+  "details": {
+    "blocked": 0,
+    "blocked_cases": [],
+    "collected": 1174,
+    "failed": 0,
+    "failed_cases": [],
+    "passed": 1174,
+    "skipped": 0,
+    "xfail": 0
+  },
+  "evidence": [
+    "artifacts/gate-phase2/junit.xml"
+  ],
+  "metrics": {
+    "tests_failed": {
+      "denominator": 1174,
+      "numerator": null,
+      "observed": 0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

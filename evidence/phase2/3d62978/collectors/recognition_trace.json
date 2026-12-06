@@ -1,0 +1,54 @@
+{
+  "collector": "recognition_trace",
+  "details": {
+    "n_formal": 3197,
+    "offline_e2e": {
+      "input": "smp_00150467f77b48053411f4c2ae",
+      "network_disabled": true,
+      "network_events": [],
+      "outcome": "recognised",
+      "passed": true,
+      "top_word": "forward"
+    }
+  },
+  "evidence": [
+    "artifacts/gate-phase2/recognition-trace.jsonl"
+  ],
+  "metrics": {
+    "dictionary_builds_identical": {
+      "denominator": 1,
+      "numerator": 1,
+      "observed": true,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "formal_results_trace_clean_rate": {
+      "denominator": 3197,
+      "numerator": 3197,
+      "observed": 1.0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "offline_e2e_passed": {
+      "denominator": null,
+      "numerator": null,
+      "observed": true,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "results_complete_rate": {
+      "denominator": 3197,
+      "numerator": 3197,
+      "observed": 1.0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

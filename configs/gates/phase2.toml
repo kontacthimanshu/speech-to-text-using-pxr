@@ -1,0 +1,235 @@
+# Phase 2 acceptance gate (specs/002-enrolled-word-recognition/contracts/gate-phase2.md).
+# Thresholds are copied verbatim from specs/001-pare-acoustic-recognition/spec.md (SC-201..SC-205)
+# and specs/002-enrolled-word-recognition/spec.md (SC-206..SC-208); they MUST NOT differ from it.
+# Every Phase 1 criterion is re-run first (include); SC-073 and SC-074 are redefined here with
+# their Phase 2 extensions. Denominator rule: recordings absent -> BLOCKED; recordings present but
+# fewer evaluated trials than the minimum -> FAIL; nothing PASSes below its minimum.
+schema_version = 1
+gate_id = "phase2"
+gate_version = "1.0.0"
+phase = 2
+spec_ref = "specs/002-enrolled-word-recognition/spec.md"
+include = ["configs/gates/phase1.toml"]
+
+[inputs]
+corpus_pin = "benchmarks/phase2-corpus.toml"
+
+[[criteria]]
+id = "SC-201-synthetic"
+requirements = ["FR-028", "FR-029", "FR-204", "FR-213", "FR-222"]
+description = "Top-1 >= 95% on held-out synthetic recordings of enrolled voices (test, clean, primary:pxr)"
+evidence = "recognition_accuracy"
+metric = "top1_synthetic"
+op = ">="
+threshold = 0.95
+min_denominator = 750
+
+  [[criteria.additional]]
+  metric = "synthetic_voices_covering"
+  op = ">="
+  threshold = 5
+
+[[criteria]]
+id = "SC-201-human"
+requirements = ["FR-028", "FR-029", "FR-202", "FR-206", "FR-222"]
+description = "Top-1 >= 95% on held-out human recordings of enrolled speakers (>= 3 speakers x 50 words x 3)"
+evidence = "recognition_accuracy"
+metric = "top1_human_cohort"
+op = ">="
+threshold = 0.95
+min_denominator = 450
+
+[[criteria]]
+id = "SC-202"
+requirements = ["FR-029", "FR-213", "FR-222"]
+description = "Top-3 >= 98%, synthetic enrolled voices and human cohort each"
+evidence = "recognition_accuracy"
+metric = "top3_synthetic"
+op = ">="
+threshold = 0.98
+min_denominator = 750
+
+  [[criteria.additional]]
+  metric = "top3_human_cohort"
+  op = ">="
+  threshold = 0.98
+  min_denominator = 450
+
+[[criteria]]
+id = "SC-203"
+requirements = ["FR-030", "FR-205", "FR-217", "FR-218"]
+description = "Unknown rejection >= 90% and in-vocabulary false rejection <= 5%, per source category"
+evidence = "rejection"
+metric = "unknown_rejection_synthetic"
+op = ">="
+threshold = 0.90
+min_denominator = 200
+
+  [[criteria.additional]]
+  metric = "invocab_false_rejection_synthetic"
+  op = "<="
+  threshold = 0.05
+  min_denominator = 750
+
+  [[criteria.additional]]
+  metric = "unknown_rejection_human"
+  op = ">="
+  threshold = 0.90
+  min_denominator = 200
+
+  [[criteria.additional]]
+  metric = "invocab_false_rejection_human"
+  op = "<="
+  threshold = 0.05
+  min_denominator = 450
+
+[[criteria]]
+id = "SC-204"
+requirements = ["FR-030", "FR-205", "FR-216", "FR-217"]
+description = "No crash on silence or non-speech; moderate-noise (10 dB SNR) accuracy measured and reported"
+evidence = "robustness"
+metric = "nonspeech_crashes"
+op = "=="
+threshold = 0
+min_denominator = 1
+
+  [[criteria.additional]]
+  metric = "noise_accuracy_reported"
+  op = "=="
+  threshold = true
+
+[[criteria]]
+id = "SC-205"
+requirements = ["FR-031", "FR-032", "FR-209", "FR-213", "FR-221"]
+description = "Results carry ranked candidates, versions and rejection fields; offline e2e; reproducible dictionary"
+evidence = "recognition_trace"
+metric = "results_complete_rate"
+op = "=="
+threshold = 1.0
+min_denominator = 1
+
+  [[criteria.additional]]
+  metric = "offline_e2e_passed"
+  op = "=="
+  threshold = true
+
+  [[criteria.additional]]
+  metric = "dictionary_builds_identical"
+  op = "=="
+  threshold = true
+
+[[criteria]]
+id = "SC-206"
+requirements = ["FR-221"]
+description = "WAV-to-result p95 <= 2.0 s on the declared workload (reported, non-gating)"
+evidence = "recognition_latency"
+metric = "latency_ms_p95"
+op = "<="
+threshold = 2000.0
+min_denominator = 20
+gating = false
+
+[[criteria]]
+id = "SC-207"
+requirements = ["FR-209", "FR-215"]
+description = "100% identical repeated dictionary builds and recognitions (>= 20 inputs)"
+evidence = "dictionary_reproducibility"
+metric = "recognition_repeat_identical_rate"
+op = "=="
+threshold = 1.0
+min_denominator = 20
+
+  [[criteria.additional]]
+  metric = "dictionary_builds_identical"
+  op = "=="
+  threshold = true
+
+[[criteria]]
+id = "SC-208"
+requirements = ["FR-033", "FR-208", "FR-214"]
+description = "100% of formal recognition results opened only the input PXR and sidecar (dictionary resident)"
+evidence = "recognition_trace"
+metric = "formal_results_trace_clean_rate"
+op = "=="
+threshold = 1.0
+min_denominator = 1
+
+[[criteria]]
+id = "SC-073"
+requirements = ["FR-009", "FR-025", "FR-027", "FR-219", "FR-220"]
+description = "Baselines, plus the four recognition representations on identical trials (R2-012)"
+evidence = "baselines"
+metric = "baselines_reported"
+op = "=="
+threshold = true
+
+  [[criteria.additional]]
+  metric = "representations_compared"
+  op = ">="
+  threshold = 4
+
+[[criteria]]
+id = "SC-074"
+requirements = ["FR-057"]
+description = "Pinned environment and resources; recognition latency reported; >10% regression needs approval"
+evidence = "environment"
+metric = "resources_reported"
+op = "=="
+threshold = true
+
+  [[criteria.additional]]
+  metric = "max_regression_ratio"
+  op = "<="
+  threshold = 1.10
+
+  [[criteria.additional]]
+  metric = "recognition_latency_reported"
+  op = "=="
+  threshold = true
+
+  [[criteria.additional]]
+  metric = "max_recognition_regression_ratio"
+  op = "<="
+  threshold = 1.10
+
+# --- non-gating evidence (status INFO) -------------------------------------------------------
+
+[[criteria]]
+id = "FR-224-unseen-voices"
+requirements = ["FR-224"]
+description = "Unseen-voice synthetic (2 test-only voices): top-1, top-3 and unknown rejection (INFO)"
+evidence = "recognition_accuracy"
+metric = "top1_synthetic_unseen"
+op = ">="
+threshold = 0.95
+gating = false
+
+  [[criteria.additional]]
+  metric = "top3_synthetic_unseen"
+  op = ">="
+  threshold = 0.98
+
+  [[criteria.additional]]
+  metric = "unknown_rejection_synthetic_unseen"
+  op = ">="
+  threshold = 0.90
+
+[[criteria]]
+id = "SC-201-supplementary"
+requirements = ["FR-202", "FR-206"]
+description = "Speech Commands per-word human accuracy, 35 shared words (human_supplementary, INFO)"
+evidence = "recognition_accuracy"
+metric = "top1_human_supplementary"
+op = ">="
+threshold = 0.95
+gating = false
+
+[[criteria]]
+id = "R2-012-serialisation"
+requirements = ["FR-220"]
+description = "primary:pxr and ablation:quantized-float give identical results (serialisation is lossless, INFO)"
+evidence = "representation_comparison"
+metric = "serialisation_differences"
+op = "=="
+threshold = 0
+gating = false

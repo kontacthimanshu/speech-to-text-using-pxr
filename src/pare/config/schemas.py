@@ -54,6 +54,27 @@ class ProviderConfig(_Strict):
     network: bool = False
 
 
+class RecognitionLimits(_Strict):
+    """Resource limits for recognition (FR-216); exceeding one is an ``E-LIMIT-*`` refusal."""
+
+    max_templates: int = Field(default=20000, gt=0)
+    max_dict_bytes: int = Field(default=536870912, gt=0)
+    max_input_s: float = Field(default=10.0, gt=0)
+    max_dtw_cells: int = Field(default=1500000000, gt=0)
+
+
+class RecognitionConfig(_Strict):
+    """Defaults for ``pare recognise`` and the recognition library (increment 002)."""
+
+    vocabulary: str = "phase2-v1"
+    #: Relative path to the default ``.pxrdict`` directory (None: must be given explicitly).
+    dictionary: Path | None = None
+    #: Relative path to the default frozen rejection rule (None: no rule, never ``recognised``).
+    rejection_rule: Path | None = None
+    matcher: str = "pare-dtw-slope2-v1"
+    limits: RecognitionLimits = RecognitionLimits()
+
+
 class ProjectConfig(_Strict):
     limits: Limits = Limits()
     network: NetworkConfig = NetworkConfig()
@@ -62,5 +83,6 @@ class ProjectConfig(_Strict):
     features: FeaturesConfig = FeaturesConfig()
     retention: RetentionConfig = RetentionConfig()
     providers: dict[str, ProviderConfig] = Field(default_factory=dict)
+    recognition: RecognitionConfig = RecognitionConfig()
     #: Directory the config was loaded from (None for in-memory defaults).
     base_dir: Path | None = None
