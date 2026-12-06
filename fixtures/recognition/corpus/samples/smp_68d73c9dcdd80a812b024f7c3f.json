@@ -1,0 +1,47 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.461000",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_68d73c9dcdd80a812b024f7c3f",
+    "ops": [],
+    "parent_sample_id": null
+  },
+  "checksums": {
+    "pcm16": "sha256:26d34e96ed70d053ca318a147001bbd73c031e09c4c269f9ea0ec2e8a20910f7",
+    "wav": "sha256:a116570fcbeea5894e5ef35d5bb09fc6313cd5d4873bd18ad8f2fe4185e6bbb3"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": null,
+  "identity_group": "fx-low",
+  "intended_text": "bad",
+  "language": "en-US",
+  "normalized_text": "bad",
+  "pronunciation_variants": [],
+  "provider": "fake",
+  "provider_model": "pare-formant-fixture",
+  "provider_version": "pare-formant-fixture/1",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_a116570fcbeea5894e5ef35d5b",
+  "rights_ref": "rights_fake_tones",
+  "sample_id": "smp_68d73c9dcdd80a812b024f7c3f",
+  "schema_version": 1,
+  "seed": 0,
+  "source_type": "synthetic",
+  "split": "validation",
+  "synthesis_settings": {
+    "generator": "pare-formant-fixture/1",
+    "grid_role": "validation",
+    "rate": 0.95,
+    "seed": 0
+  },
+  "target_id": "w-bad",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "fixture:low"
+}

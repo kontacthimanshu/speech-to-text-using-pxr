@@ -33,3 +33,236 @@ rights_ref = "rights_piper_libritts_r"
 rights_status = "approved"
 engine = { model = "en_US-libritts_r-medium.onnx", speaker = 105 }
 capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+
+
+# ---------------------------------------------------------------------------------------------
+# Phase 2 voices (research R2-003; models pinned in configs/voices/phase2-voices.lock.json, ADR
+# 0003). 12 reference identities from 11 models (no model gives more than 2) plus 4 held-out
+# identities (FR-224) that only ever produce validation or test samples. `lineage_base` records
+# shared fine-tuning ancestry for Phase 3's independence analysis. Licences reviewed 2026-12-05
+# by Claude, under owner delegation (ADR 0002): each dataset licence and its parent's licence
+# clearly allow research use (configs/rights/piper-voices-phase2.toml).
+
+[[voices]]
+voice_id = "piper:en_US-ljspeech-medium"
+base_model_id = "en_US-ljspeech-medium"
+identity_group = "piper-ljspeech"
+language = "en-US"
+accent = "en-US"
+licence = "public domain (LJ Speech)"
+attribution = "Piper voice en_US-ljspeech-medium (rhasspy/piper-voices)."
+rights_ref = "rights_piper_ljspeech"
+rights_status = "approved"
+engine = { model = "en_US-ljspeech-medium.onnx", speaker = 0 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+
+[[voices]]
+voice_id = "piper:en_US-kristin-medium"
+base_model_id = "en_US-kristin-medium"
+identity_group = "piper-kristin"
+language = "en-US"
+accent = "en-US"
+licence = "public domain"
+attribution = "Piper voice en_US-kristin-medium (rhasspy/piper-voices)."
+rights_ref = "rights_piper_kristin"
+rights_status = "approved"
+engine = { model = "en_US-kristin-medium.onnx", speaker = 0 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+
+[[voices]]
+voice_id = "piper:en_US-norman-medium"
+base_model_id = "en_US-norman-medium"
+identity_group = "piper-norman"
+language = "en-US"
+accent = "en-US"
+licence = "public domain"
+attribution = "Piper voice en_US-norman-medium (rhasspy/piper-voices)."
+rights_ref = "rights_piper_norman"
+rights_status = "approved"
+engine = { model = "en_US-norman-medium.onnx", speaker = 0 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+
+[[voices]]
+voice_id = "piper:en_US-john-medium"
+base_model_id = "en_US-john-medium"
+identity_group = "piper-john"
+language = "en-US"
+accent = "en-US"
+licence = "public domain; fine-tuned from kristin (public domain)"
+attribution = "Piper voice en_US-john-medium (rhasspy/piper-voices)."
+rights_ref = "rights_piper_john"
+rights_status = "approved"
+engine = { model = "en_US-john-medium.onnx", speaker = 0 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "kristin"
+
+[[voices]]
+voice_id = "piper:en_US-joe-medium"
+base_model_id = "en_US-joe-medium"
+identity_group = "piper-joe"
+language = "en-US"
+accent = "en-US"
+licence = "CC0-1.0; fine-tuned from rdh (CC0)"
+attribution = "Piper voice en_US-joe-medium (rhasspy/piper-voices)."
+rights_ref = "rights_piper_joe"
+rights_status = "approved"
+engine = { model = "en_US-joe-medium.onnx", speaker = 0 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "rdh"
+
+[[voices]]
+voice_id = "piper:en_US-mike-medium"
+base_model_id = "en_US-mike-medium"
+identity_group = "piper-mike"
+language = "en-US"
+accent = "en-US"
+licence = "CC0-1.0; fine-tuned from rdh (CC0)"
+attribution = "Piper voice en_US-mike-medium (rhasspy/piper-voices)."
+rights_ref = "rights_piper_mike"
+rights_status = "approved"
+engine = { model = "en_US-mike-medium.onnx", speaker = 0 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "rdh"
+
+[[voices]]
+voice_id = "piper:en_US-sam-medium"
+base_model_id = "en_US-sam-medium"
+identity_group = "piper-sam"
+language = "en-US"
+accent = "en-US"
+licence = "Apache-2.0; fine-tuned from rdh (CC0)"
+attribution = "Piper voice en_US-sam-medium (rhasspy/piper-voices)."
+rights_ref = "rights_piper_sam"
+rights_status = "approved"
+engine = { model = "en_US-sam-medium.onnx", speaker = 0 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "rdh"
+
+[[voices]]
+voice_id = "piper:en_US-hifi_tts_92-medium"
+base_model_id = "en_US-hifi_tts_92-medium"
+identity_group = "piper-hifi-tts-92"
+language = "en-US"
+accent = "en-US"
+licence = "CC-BY-4.0 (Hi-Fi TTS)"
+attribution = "Piper voice en_US-hifi_tts_92-medium (rhasspy/piper-voices)."
+rights_ref = "rights_piper_hifi_tts_92"
+rights_status = "approved"
+engine = { model = "en_US-hifi_tts_92-medium.onnx", speaker = 0 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+
+[[voices]]
+voice_id = "piper:en_GB-vctk-medium#p239"
+base_model_id = "en_GB-vctk-medium"
+identity_group = "piper-vctk-s0"
+language = "en-GB"
+accent = "en-GB"
+licence = "CC-BY-4.0 (VCTK); fine-tuned from hifi_tts_92 (CC BY 4.0)"
+attribution = "Piper voice en_GB-vctk-medium, speaker p239 (id 0) (rhasspy/piper-voices)."
+rights_ref = "rights_piper_vctk"
+rights_status = "approved"
+engine = { model = "en_GB-vctk-medium.onnx", speaker = 0 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "hifi_tts_92"
+
+[[voices]]
+voice_id = "piper:en_GB-vctk-medium#p236"
+base_model_id = "en_GB-vctk-medium"
+identity_group = "piper-vctk-s1"
+language = "en-GB"
+accent = "en-GB"
+licence = "CC-BY-4.0 (VCTK); fine-tuned from hifi_tts_92 (CC BY 4.0)"
+attribution = "Piper voice en_GB-vctk-medium, speaker p236 (id 1) (rhasspy/piper-voices)."
+rights_ref = "rights_piper_vctk"
+rights_status = "approved"
+engine = { model = "en_GB-vctk-medium.onnx", speaker = 1 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "hifi_tts_92"
+
+[[voices]]
+voice_id = "piper:en_GB-aru-medium#03"
+base_model_id = "en_GB-aru-medium"
+identity_group = "piper-aru-s0"
+language = "en-GB"
+accent = "en-GB"
+licence = "CC-BY-4.0 (ARU); fine-tuned from hifi_tts_92 (CC BY 4.0)"
+attribution = "Piper voice en_GB-aru-medium, speaker 03 (id 0) (rhasspy/piper-voices)."
+rights_ref = "rights_piper_aru"
+rights_status = "approved"
+engine = { model = "en_GB-aru-medium.onnx", speaker = 0 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "hifi_tts_92"
+
+[[voices]]
+voice_id = "piper:en_GB-northern_english_male-medium"
+base_model_id = "en_GB-northern_english_male-medium"
+identity_group = "piper-northern-english-male"
+language = "en-GB"
+accent = "en-GB"
+licence = "CC-BY-SA-4.0; fine-tuned from rdh (CC0)"
+attribution = "Piper voice en_GB-northern_english_male-medium (rhasspy/piper-voices)."
+rights_ref = "rights_piper_northern_english_male"
+rights_status = "approved"
+engine = { model = "en_GB-northern_english_male-medium.onnx", speaker = 0 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "rdh"
+
+[[voices]]
+voice_id = "piper:en_GB-aru-medium#06"
+base_model_id = "en_GB-aru-medium"
+identity_group = "piper-aru-s1"
+language = "en-GB"
+accent = "en-GB"
+licence = "CC-BY-4.0 (ARU); fine-tuned from hifi_tts_92 (CC BY 4.0)"
+attribution = "Piper voice en_GB-aru-medium, speaker 06 (id 1) (rhasspy/piper-voices)."
+rights_ref = "rights_piper_aru"
+rights_status = "approved"
+engine = { model = "en_GB-aru-medium.onnx", speaker = 1 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "hifi_tts_92"
+fixed_role = "validation"
+
+[[voices]]
+voice_id = "piper:en_GB-vctk-medium#p264"
+base_model_id = "en_GB-vctk-medium"
+identity_group = "piper-vctk-s2"
+language = "en-GB"
+accent = "en-GB"
+licence = "CC-BY-4.0 (VCTK); fine-tuned from hifi_tts_92 (CC BY 4.0)"
+attribution = "Piper voice en_GB-vctk-medium, speaker p264 (id 2) (rhasspy/piper-voices)."
+rights_ref = "rights_piper_vctk"
+rights_status = "approved"
+engine = { model = "en_GB-vctk-medium.onnx", speaker = 2 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "hifi_tts_92"
+fixed_role = "validation"
+
+[[voices]]
+voice_id = "piper:en_GB-aru-medium#10"
+base_model_id = "en_GB-aru-medium"
+identity_group = "piper-aru-s2"
+language = "en-GB"
+accent = "en-GB"
+licence = "CC-BY-4.0 (ARU); fine-tuned from hifi_tts_92 (CC BY 4.0)"
+attribution = "Piper voice en_GB-aru-medium, speaker 10 (id 2) (rhasspy/piper-voices)."
+rights_ref = "rights_piper_aru"
+rights_status = "approved"
+engine = { model = "en_GB-aru-medium.onnx", speaker = 2 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "hifi_tts_92"
+fixed_role = "test"
+
+[[voices]]
+voice_id = "piper:en_GB-vctk-medium#p250"
+base_model_id = "en_GB-vctk-medium"
+identity_group = "piper-vctk-s3"
+language = "en-GB"
+accent = "en-GB"
+licence = "CC-BY-4.0 (VCTK); fine-tuned from hifi_tts_92 (CC BY 4.0)"
+attribution = "Piper voice en_GB-vctk-medium, speaker p250 (id 3) (rhasspy/piper-voices)."
+rights_ref = "rights_piper_vctk"
+rights_status = "approved"
+engine = { model = "en_GB-vctk-medium.onnx", speaker = 3 }
+capabilities = { phoneme_input = false, ssml = false, rate = true, pitch = false, seed = false, alignment_output = false }
+lineage_base = "hifi_tts_92"
+fixed_role = "test"

@@ -1,0 +1,47 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.750000",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_e87d1440eecfa4c16b79c00099",
+    "ops": [],
+    "parent_sample_id": null
+  },
+  "checksums": {
+    "pcm16": "sha256:fa252c0b60acf93e68e4156fe92990ce987796b86cc713af7cff837191283874",
+    "wav": "sha256:549d6d21ab0cea41676bf9818eefe9ebd37cde2adf32a12a9c9a516946dbe1c6"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": null,
+  "identity_group": "fx-high",
+  "intended_text": "house",
+  "language": "en-US",
+  "normalized_text": "house",
+  "pronunciation_variants": [],
+  "provider": "fake",
+  "provider_model": "pare-formant-fixture",
+  "provider_version": "pare-formant-fixture/1",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_549d6d21ab0cea41676bf9818e",
+  "rights_ref": "rights_fake_tones",
+  "sample_id": "smp_e87d1440eecfa4c16b79c00099",
+  "schema_version": 1,
+  "seed": 1,
+  "source_type": "synthetic",
+  "split": "reference",
+  "synthesis_settings": {
+    "generator": "pare-formant-fixture/1",
+    "grid_role": "reference",
+    "rate": 1.0,
+    "seed": 1
+  },
+  "target_id": "w-house",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "fixture:high"
+}

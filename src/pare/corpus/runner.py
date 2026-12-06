@@ -252,7 +252,8 @@ class _Runner:
         if self.cache_root is not None and self.provider.provider_id != "cached":
             store_in_cache(self.cache_root, planned.request, result)
         item.state = "validating"
-        quality = assess_wav(result.wav_bytes, self.limits)
+        kind = self.plan.manifest.target(planned.target_id).kind
+        quality = assess_wav(result.wav_bytes, self.limits, expect_silence=kind == "non_speech")
         sample = self._sample(planned, result, quality.disposition)
         stored = self._store_sample(sample, result.wav_bytes)
         partial.unlink(missing_ok=True)
@@ -318,6 +319,16 @@ class _Runner:
                 "realization_index": planned.realization_index,
                 "manifest_id": manifest.manifest_id,
                 "item_key": planned.item_key,
+                **(
+                    {
+                        "grid_role": planned.grid_role,
+                        "grid_spare": planned.spare,
+                        "grid_required": planned.required,
+                    }
+                    if planned.grid_role is not None
+                    else {}
+                ),
+                **({"fixed_role": planned.fixed_role} if planned.fixed_role else {}),
             },
             seed=planned.request.seed,
             source_type="synthetic",
@@ -339,8 +350,16 @@ class _Runner:
         )
 
 
+def load_run(store: CorpusStore, run_id: str) -> GenerationRun:
+    return GenerationRun.from_dict(store.get_run_record(run_id))
+
+
+def load_runs(store: CorpusStore) -> list[GenerationRun]:
+    return [load_run(store, run_id) for run_id in store.run_ids()]
+
+
 def _resume(store: CorpusStore, run_id: str, plan: GenerationPlan) -> GenerationRun:
-    run: GenerationRun = store.get_run(run_id)
+    run = load_run(store, run_id)
     if run.manifest_sha256 != plan.manifest_sha256:
         raise ConfigError(
             "E-CORPUS-STATE",

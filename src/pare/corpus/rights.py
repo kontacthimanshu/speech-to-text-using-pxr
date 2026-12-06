@@ -43,7 +43,26 @@ def load_rights(path: Path | str) -> RightsRecord:
         ) from exc
 
 
+def load_rights_file(path: Path | str) -> list[RightsRecord]:
+    """One record, or several under ``[[records]]`` (one per voice model, Phase 2)."""
+    source = Path(path)
+    try:
+        raw = tomllib.loads(source.read_text(encoding="utf-8"))
+        if "records" in raw:
+            return [RightsRecord.model_validate(r) for r in raw["records"]]
+        return [RightsRecord.model_validate(raw)]
+    except (OSError, tomllib.TOMLDecodeError, ValidationError) as exc:
+        raise ConfigError(
+            "E-RIGHTS",
+            f"invalid rights record: {exc}",
+            field=source.name,
+            found="rights file",
+            required="contracts/corpus-manifest.md §4",
+        ) from exc
+
+
 def load_rights_dir(directory: Path | None = None) -> dict[str, RightsRecord]:
     root = directory or configs_root() / "rights"
-    records = [load_rights(p) for p in sorted(root.glob("*.toml"))]
+    files = [p for p in sorted(root.glob("*.toml")) if not p.name.endswith(".template.toml")]
+    records = [r for p in files for r in load_rights_file(p)]
     return {r.rights_id: r for r in records}

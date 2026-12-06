@@ -229,7 +229,8 @@
             "PASS",
             "FAIL",
             "BLOCKED",
-            "PENDING_OWNER"
+            "PENDING_OWNER",
+            "INFO"
           ],
           "title": "Status",
           "type": "string"
@@ -532,6 +533,11 @@
     "phase": {
       "title": "Phase",
       "type": "integer"
+    },
+    "phase2": {
+      "additionalProperties": true,
+      "title": "Phase2",
+      "type": "object"
     },
     "resources": {
       "additionalProperties": true,

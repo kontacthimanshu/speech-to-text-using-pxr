@@ -10,7 +10,7 @@ import pytest
 
 from pare.corpus import Budget, CorpusStore, FakeProvider, generate, plan
 from pare.corpus.manifest import manifest_from_dict
-from pare.corpus.runner import Execution
+from pare.corpus.runner import Execution, load_run
 from pare.pipeline import CancelToken
 
 
@@ -149,7 +149,7 @@ def test_quota_exhaustion_persists_state(tmp_path: Path, small_manifest_raw: Any
         cache_root=tmp_path / "cache",
     )
     assert run.status == "quota_exhausted" and run.exit_code == 6
-    persisted = store.get_run(run.run_id)
+    persisted = load_run(store, run.run_id)
     assert persisted.status == "quota_exhausted"
     assert any(i.state == "planned" for i in persisted.items)
 
@@ -169,7 +169,7 @@ def test_cancellation_persists_and_resumes(tmp_path: Path, small_manifest_raw: A
         cache_root=tmp_path / "cache",
     )
     assert run.status == "cancelled" and run.exit_code == 6
-    assert store.get_run(run.run_id).status == "cancelled"
+    assert load_run(store, run.run_id).status == "cancelled"
     # a partial file left behind by a crash is deleted on resume
     partial = store.partial_path("sha256:" + "0" * 64)
     partial.parent.mkdir(parents=True, exist_ok=True)

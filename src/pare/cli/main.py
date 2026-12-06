@@ -47,6 +47,12 @@ VERBS: list[tuple[str, str, str]] = [
     ("env", "env", "environment fingerprint"),
     ("bench", "bench", "Phase 1 performance benchmark"),
     ("gate", "gate", "run a phase acceptance gate"),
+    ("vocab", "vocab", "show or validate a recognition vocabulary"),
+    ("dict", "dict", "build or inspect an acoustic template dictionary (.pxrdict)"),
+    ("recognise", "recognise", "recognise one WAV or PXR file into a ranked word result"),
+    ("recognise-batch", "recognise", "recognise many inputs deterministically"),
+    ("reject", "reject", "fit or show a rejection rule (validation role only)"),
+    ("eval", "eval", "run or compare recognition evaluations on a frozen split"),
 ]
 
 

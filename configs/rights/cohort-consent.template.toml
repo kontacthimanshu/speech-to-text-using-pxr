@@ -1,0 +1,16 @@
+# Consent record template for one human cohort speaker (research R2-004, docs/recording-guide.md).
+# Copy to configs/rights/consent-<speaker>.toml (or keep it OUTSIDE the repository, see the guide),
+# fill in the fields, and pass it to `pare corpus import --rights`. Files ending in
+# `.template.toml` are never loaded as rights records.
+#
+# Use a pseudonymous speaker id (for example spk01). Never put a real name, e-mail address or
+# other identifying detail in this file, in folder names or in labels.
+rights_id = "consent_spk01"
+kind = "consent"
+licence_id = "LicenseRef-PARE-research-consent-v1"
+attribution = "Pseudonymous cohort speaker spk01; consent recorded <YYYY-MM-DD> by <role, not a name>."
+source_url = "local:cohort/spk01"
+consent_scope = "PARE research only: recognition evaluation and reference templates; no redistribution; no voice cloning; withdrawal at any time deletes the recordings"
+retention_policy = "retain"
+# expires = "YYYY-MM-DD"  # optional: date after which the recordings must be deleted
+rights_status = "pending"  # set to "approved" only once the signed consent is on file

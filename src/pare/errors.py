@@ -26,6 +26,8 @@ KNOWN_CODES: dict[str, str] = {
     "E-AUDIO-TOO-LONG": "declared duration exceeds the configured limit",
     "E-AUDIO-MEMORY": "estimated working memory exceeds the configured limit",
     "E-AUDIO-NONFINITE": "float samples contain NaN or Inf",
+    "E-AUDIO-DECODE": "compressed audio could not be decoded (corrupt, truncated or no audio)",
+    "E-AUDIO-DECODER-MISSING": "the optional decoder for compressed audio is not installed",
     # Quantisation
     "E-QUANT-NONFINITE": "log-Mel matrix contains NaN or Inf",
     # PXR (PXR1 refusals carry rule R-01..R-17) and the acoustic profile
@@ -78,6 +80,22 @@ KNOWN_CODES: dict[str, str] = {
     "E-GATE-CONFIG": "gate definition invalid",
     "E-GATE-EVIDENCE": "gate evidence invalid",
     "E-INTERNAL": "internal error",
+    # Recognition (increment 002, contracts/cli.md §8)
+    "E-VOCAB-HOMOPHONE": "two vocabulary words share a pronunciation",
+    "E-VOCAB-REF": "vocabulary reference (confusable or lexicon entry) does not resolve",
+    "E-VOCAB-OOV": "an OOV word is in the vocabulary or shares a vocabulary pronunciation",
+    "E-DICT-SPLIT": "dictionary split is not frozen, is compromised, or a role is wrong",
+    "E-DICT-MISSING-WORD": "a vocabulary word has no template (and the build is not partial)",
+    "E-DICT-CROSSDUP": "near-duplicate templates of different words",
+    "E-DICT-HASH": "dictionary content does not match its hash or block sizes",
+    "E-DICT-VERSION": "unknown dictionary format or format version",
+    "E-DICT-CONFIG": "input feature config differs from the dictionary's",
+    "E-REJECT-SPLIT": "rejection fitting would use non-validation trials",
+    "E-REJECT-MISMATCH": "rule was fitted for another matcher, dictionary or representation",
+    "E-EVAL-INCOMPARABLE": "evaluation runs differ in split hash or trial set",
+    "E-LIMIT-DICT": "dictionary exceeds the template or byte limit",
+    "E-LIMIT-INPUT": "recognition input exceeds the duration limit",
+    "E-LIMIT-DTW": "DTW work exceeds the cell limit",
 }
 
 
@@ -157,6 +175,18 @@ class BundleRefused(RefusedInput):
 
 class CorpusRefused(RefusedInput):
     pass
+
+
+class VocabularyRefused(RefusedInput):
+    pass
+
+
+class DictionaryRefused(RefusedInput):
+    pass
+
+
+class RecognitionRefused(RefusedInput):
+    """Recognition, rejection-rule and evaluation refusals (including ``E-LIMIT-*``)."""
 
 
 class VerificationError(PareError):

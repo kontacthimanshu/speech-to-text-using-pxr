@@ -50,11 +50,18 @@ def collect(ctx: CollectContext) -> Evidence:
         "quantization to 8 bits is lossy: mean in-range error is reported per "
         "fixture; PXR does not preserve the waveform"
     )
+    metrics = {"baselines_reported": MetricValue(observed=True, denominator=len(rows))}
+    details: dict[str, Any] = {"totals": totals, "rows": rows}
+    if ctx.inputs.get("corpus_pin"):
+        # Phase 2 extension of SC-073: the four recognition representations on identical trials.
+        from pare.evaluation.collectors.representation_comparison import compared
+
+        metrics["representations_compared"], details["representations"] = compared(ctx)
     return Evidence(
         collector=NAME,
         status="ok",
-        metrics={"baselines_reported": MetricValue(observed=True, denominator=len(rows))},
+        metrics=metrics,
         evidence=["fixtures/signals"],
-        details={"totals": totals, "rows": rows},
+        details=details,
         weaknesses=weaknesses,
     )

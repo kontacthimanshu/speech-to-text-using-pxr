@@ -94,3 +94,22 @@ def test_every_contract_code_is_registered() -> None:
     assert contract_codes, "contracts list no refusal codes"
     missing = contract_codes - set(errors.KNOWN_CODES)
     assert not missing, f"codes named in contracts but not registered: {sorted(missing)}"
+
+
+SPEC_002 = Path(__file__).resolve().parents[2] / "specs" / "002-enrolled-word-recognition"
+
+
+def test_every_increment_002_contract_code_is_registered() -> None:
+    codes: set[str] = set()
+    for path in sorted((SPEC_002 / "contracts").glob("*.md")):
+        codes |= _codes_in(path)
+    codes |= _codes_in(SPEC_002 / "data-model.md")
+    assert {"E-VOCAB-HOMOPHONE", "E-DICT-HASH", "E-LIMIT-DTW"} <= codes
+    missing = codes - set(errors.KNOWN_CODES)
+    assert not missing, f"increment 002 codes not registered: {sorted(missing)}"
+
+
+def test_increment_002_refusals_exit_2() -> None:
+    for cls in (errors.VocabularyRefused, errors.DictionaryRefused, errors.RecognitionRefused):
+        assert issubclass(cls, errors.RefusedInput)
+        assert cls.exit_code == 2

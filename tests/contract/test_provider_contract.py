@@ -187,7 +187,10 @@ def test_engine_timeout_and_failure(tmp_path: Path) -> None:
 def test_voice_registry_records_licence_and_groups() -> None:
     voices = load_voices()
     piper = [v for v in voices.values() if v.provider == "piper"]
-    assert len(piper) >= 2 and len({v.base_model_id for v in piper}) == 1
+    # The Phase 1 pair are two speakers of one base model (never independent engines); Phase 2
+    # adds further base models deliberately (ADR 0003).
+    phase1 = [v for v in piper if v.base_model_id == "en_US-libritts_r-medium"]
+    assert len(phase1) >= 2
     assert len({v.identity_group for v in piper}) == len(piper)
     assert len([v for v in voices.values() if v.provider == "espeak-ng"]) >= 2
     assert all(v.licence and v.rights_ref for v in voices.values())

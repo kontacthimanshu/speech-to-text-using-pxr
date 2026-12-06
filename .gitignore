@@ -234,3 +234,7 @@ coverage.json
 # Pinned reference codec checkout (created by tools/fetch_cssimg.py; SHA-1 repo cannot be a submodule of this SHA-256 repo)
 external/
 /models/
+
+# Phase 2: human cohort recordings (personal data, docs/recording-guide.md) and the corpus bundle
+/recordings/
+/corpus-bundles/

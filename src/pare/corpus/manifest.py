@@ -46,12 +46,15 @@ class VoiceRef(BaseModel):
 class Target(BaseModel):
     model_config = _STRICT
     target_id: str = Field(min_length=1)
-    kind: Literal["word", "phone_context", "sentence"]
+    kind: Literal["word", "phone_context", "sentence", "non_speech"]
     text: str = Field(min_length=1)
     expected_phones: list[str] | None = None
     context_type: ContextType = "bare"
     carriers: list[str] = Field(default_factory=lambda: ["{w}"])
     expect_unsupported: bool = False
+    #: With a role grid, restricts enrolled voices to this role's cells (OOV words split by word,
+    #: research R2-009); fixed-role voices always use their own role.
+    role: Literal["reference", "validation", "test"] | None = None
     normalized_text: str = ""
 
     @model_validator(mode="after")
@@ -63,11 +66,44 @@ class Target(BaseModel):
         return self
 
 
+class GridCell(BaseModel):
+    """One declared synthesis cell with its split role (research R2-005, data-model §2).
+
+    ``spare`` cells are synthesised but kept only to replace duplicates; ``voices`` restricts a
+    cell to enrolled voices (no ``fixed_role``), held-out voices, or both. ``seed`` offsets the
+    request seed for seed-capable providers (seeded noise).
+    """
+
+    model_config = _STRICT
+    role: Literal["reference", "validation", "test"]
+    rate: float = Field(default=1.0, gt=0)
+    pitch_semitones: float = 0.0
+    noise_scale: float | None = Field(default=None, ge=0)
+    text_form: str = "{w}"
+    spare: bool = False
+    voices: Literal["all", "enrolled", "heldout"] = "all"
+    seed: int = Field(default=0, ge=0)
+
+    @model_validator(mode="after")
+    def _placeholder(self) -> GridCell:
+        if "{w}" not in self.text_form:
+            raise ValueError(f"text_form {self.text_form!r} lacks the {{w}} placeholder")
+        return self
+
+    def applies_to(self, fixed_role: str | None) -> bool:
+        if fixed_role is None:
+            return self.voices in ("all", "enrolled")
+        return self.voices in ("all", "heldout") and self.role == fixed_role
+
+
 class Variation(BaseModel):
     model_config = _STRICT
     realizations_per_target_voice: int = Field(default=1, ge=1)
     rate: list[float] = Field(default_factory=lambda: [1.0])
     pitch_semitones: list[float] = Field(default_factory=lambda: [0.0])
+    noise_scale: list[float | None] = Field(default_factory=lambda: list[float | None]([None]))
+    text_forms: list[str] = Field(default_factory=lambda: ["{w}"])
+    grid: list[GridCell] | None = None
 
 
 class AugmentationSpec(BaseModel):

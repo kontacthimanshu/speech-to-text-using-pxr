@@ -140,9 +140,8 @@ class CorpusStore:
     def put_run(self, run: Any) -> None:
         self._put_json(f"runs/{run.run_id}.json", run.to_dict())
 
-    def get_run(self, run_id: str) -> Any:
-        from pare.corpus.runner import GenerationRun
-
+    def get_run_record(self, run_id: str) -> dict[str, Any]:
+        """The stored generation-run JSON (parsed by ``pare.corpus.runner.load_run``)."""
         if not self._exists(f"runs/{run_id}.json"):
             raise CorpusRefused(
                 "E-CORPUS-STATE",
@@ -151,10 +150,11 @@ class CorpusStore:
                 found=run_id,
                 required="an existing run id",
             )
-        return GenerationRun.from_dict(self._get_json(f"runs/{run_id}.json"))
+        record: dict[str, Any] = self._get_json(f"runs/{run_id}.json")
+        return record
 
-    def runs(self) -> list[Any]:
-        return [self.get_run(r) for r in self._names("runs")]
+    def run_ids(self) -> list[str]:
+        return self._names("runs")
 
     def partial_path(self, item_key: str) -> Path:
         return self.data_root / ROOT / "tmp" / f"{item_key.removeprefix('sha256:')}.part"

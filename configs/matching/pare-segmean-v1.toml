@@ -1,0 +1,9 @@
+# Matcher pare-segmean-v1 (research R2-007): the trimmed utterance is cut into 6 equal-time
+# segments; the concatenated segment means (6 x 80 = 480 values) are compared by Euclidean
+# distance, nearest template. Changing a value requires a new matcher id.
+matcher_id = "pare-segmean-v1"
+
+[params]
+segments = 6
+word_score = "min"
+k = 1

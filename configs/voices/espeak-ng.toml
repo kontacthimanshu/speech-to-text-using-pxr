@@ -28,3 +28,19 @@ rights_ref = "rights_espeak_ng"
 rights_status = "approved"
 engine = { voice = "en-us+f2" }
 capabilities = { phoneme_input = true, ssml = false, rate = true, pitch = true, seed = false, alignment_output = false }
+
+# Phase 2 (research R2-003): under the master identity rule the +m3/+f2 overlays of one
+# synthesiser are ONE voice identity, so Phase 2 uses this single identity (the Phase 1 entries
+# above stay for the Phase 1 smoke corpus).
+[[voices]]
+voice_id = "espeak-ng:en-us"
+base_model_id = "espeak-ng:en-us"
+identity_group = "espeak-en-us"
+language = "en-US"
+accent = "en-US"
+licence = "GPL-3.0-or-later"
+attribution = "eSpeak NG speech synthesizer (https://github.com/espeak-ng/espeak-ng)."
+rights_ref = "rights_espeak_ng"
+rights_status = "approved"
+engine = { voice = "en-us" }
+capabilities = { phoneme_input = true, ssml = false, rate = true, pitch = true, seed = false, alignment_output = false }

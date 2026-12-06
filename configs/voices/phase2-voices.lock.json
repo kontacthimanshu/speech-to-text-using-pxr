@@ -1,0 +1,115 @@
+{
+  "files": {
+    "en_GB-aru-medium.onnx": {
+      "sha256": "cbdeeec713222dc17fb8f52212b62b30b8ddbaa521a6781022ed86a4a136e5bc",
+      "size_bytes": 76774323,
+      "source": "en/en_GB/aru/medium/en_GB-aru-medium.onnx"
+    },
+    "en_GB-aru-medium.onnx.json": {
+      "sha256": "3575c270d9bc0f8b3fe4e9a0190eef03492a4f35d4dffe5f1cbd0de258b6f3c8",
+      "size_bytes": 6385,
+      "source": "en/en_GB/aru/medium/en_GB-aru-medium.onnx.json"
+    },
+    "en_GB-northern_english_male-medium.onnx": {
+      "sha256": "41199d55776c142c151e018cf77bea80ca5f01b7b834f81cd781df5b751bf2fb",
+      "size_bytes": 63221984,
+      "source": "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.onnx"
+    },
+    "en_GB-northern_english_male-medium.onnx.json": {
+      "sha256": "0159d481609238e47e31114496d004b86d7b49d1f95a81adfb6e5ff758d99013",
+      "size_bytes": 6267,
+      "source": "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.onnx.json"
+    },
+    "en_GB-vctk-medium.onnx": {
+      "sha256": "fc3d92d266b1a6c03af2a38215e0eee430ca7fb360f641d7c3dcb17c7670c0f3",
+      "size_bytes": 76972979,
+      "source": "en/en_GB/vctk/medium/en_GB-vctk-medium.onnx"
+    },
+    "en_GB-vctk-medium.onnx.json": {
+      "sha256": "8cc5a7678bf893c35cb6fde5d0812fb7e2b63e1eef54db250afd525277471f2d",
+      "size_bytes": 8061,
+      "source": "en/en_GB/vctk/medium/en_GB-vctk-medium.onnx.json"
+    },
+    "en_US-hifi_tts_92-medium.onnx": {
+      "sha256": "14d19c09e5b08c9416ef856fd669118f91813b0772714e3d989adbd70f05ff91",
+      "size_bytes": 63221984,
+      "source": "en/en_US/hifi_tts_92/medium/en_US-hifi_tts_92-medium.onnx"
+    },
+    "en_US-hifi_tts_92-medium.onnx.json": {
+      "sha256": "e593b75cb2795f02e3094831754746d1a9a5abfeb1f05f948c8d1753874e288b",
+      "size_bytes": 6409,
+      "source": "en/en_US/hifi_tts_92/medium/en_US-hifi_tts_92-medium.onnx.json"
+    },
+    "en_US-joe-medium.onnx": {
+      "sha256": "abf4b998e34045cbd00eaf050de2de620f81ded6eb8b85a24b022a1c2b3f08d2",
+      "size_bytes": 63221984,
+      "source": "en/en_US/joe/medium/en_US-joe-medium.onnx"
+    },
+    "en_US-joe-medium.onnx.json": {
+      "sha256": "9b91a652090ffa8a49e36569afa9acc8ead2b3a22a950e8e6ca11914f3e85d56",
+      "size_bytes": 6284,
+      "source": "en/en_US/joe/medium/en_US-joe-medium.onnx.json"
+    },
+    "en_US-john-medium.onnx": {
+      "sha256": "789c6c875726e627ddee93d51d8727859abe9c091c3d141591f4b83c2072e988",
+      "size_bytes": 63531379,
+      "source": "en/en_US/john/medium/en_US-john-medium.onnx"
+    },
+    "en_US-john-medium.onnx.json": {
+      "sha256": "af60f177b6b550f3d7a302720c0fb89e7f94a82b5dca464775ef63b1c69ba09a",
+      "size_bytes": 4965,
+      "source": "en/en_US/john/medium/en_US-john-medium.onnx.json"
+    },
+    "en_US-kristin-medium.onnx": {
+      "sha256": "5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
+      "size_bytes": 63531379,
+      "source": "en/en_US/kristin/medium/en_US-kristin-medium.onnx"
+    },
+    "en_US-kristin-medium.onnx.json": {
+      "sha256": "5681426d4aead22195de70531eeeeddb46493cfaffc5764b2ea3db73428b651c",
+      "size_bytes": 4968,
+      "source": "en/en_US/kristin/medium/en_US-kristin-medium.onnx.json"
+    },
+    "en_US-ljspeech-medium.onnx": {
+      "sha256": "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
+      "size_bytes": 63531379,
+      "source": "en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx"
+    },
+    "en_US-ljspeech-medium.onnx.json": {
+      "sha256": "141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860",
+      "size_bytes": 4972,
+      "source": "en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx.json"
+    },
+    "en_US-mike-medium.onnx": {
+      "sha256": "6876866e3dfadc7f044bc5e4fbac16c47b5a1e79eaec04e3bb0c2c6e9da8a857",
+      "size_bytes": 63221984,
+      "source": "en/en_US/mike/medium/en_US-mike-medium.onnx"
+    },
+    "en_US-mike-medium.onnx.json": {
+      "sha256": "8c6e040667a91624501e4b30c460ef389ad3c995164788c89dd9522151ecbc4c",
+      "size_bytes": 6282,
+      "source": "en/en_US/mike/medium/en_US-mike-medium.onnx.json"
+    },
+    "en_US-norman-medium.onnx": {
+      "sha256": "b9739443232a80a59c7d18810dd856899bf16a7964725f5ab81ea49b1351cb71",
+      "size_bytes": 63531379,
+      "source": "en/en_US/norman/medium/en_US-norman-medium.onnx"
+    },
+    "en_US-norman-medium.onnx.json": {
+      "sha256": "6c2db7f558a4a8deb9fe822583c1c5105f6c4e834dd0f9de8ad17a888ee9fe1d",
+      "size_bytes": 4968,
+      "source": "en/en_US/norman/medium/en_US-norman-medium.onnx.json"
+    },
+    "en_US-sam-medium.onnx": {
+      "sha256": "c89f55564302e0d0e7e5baa0f45ab21d932018a334cfe6622abe46cc5713ac00",
+      "size_bytes": 63221984,
+      "source": "en/en_US/sam/medium/en_US-sam-medium.onnx"
+    },
+    "en_US-sam-medium.onnx.json": {
+      "sha256": "d46b4a474fbb49e74818f90c1439d453e5203e0306ef6ed6d17319bc03b89cac",
+      "size_bytes": 6325,
+      "source": "en/en_US/sam/medium/en_US-sam-medium.onnx.json"
+    }
+  },
+  "revision": "0e65c26a78e9a841beb05f417d0240aca74d38cb"
+}

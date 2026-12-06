@@ -1,0 +1,83 @@
+{
+  "axes": {
+    "columns": "time_frame_ascending",
+    "row0_mel_index": 79,
+    "rows": "mel_band_descending"
+  },
+  "feature_config": {
+    "config_id": "pare-logmel-ref-v1",
+    "cross_platform_atol_db": 1e-06,
+    "f_max_hz": 8000.0,
+    "f_min_hz": 0.0,
+    "framing": "no_center_zero_pad_end",
+    "hop_length": 160,
+    "log_floor_power": 1e-10,
+    "mel_norm": "none",
+    "mel_scale": "htk",
+    "n_fft": 512,
+    "n_mels": 80,
+    "orientation": "rows=mel_desc,cols=time",
+    "power_scaling": "sum_window_squared",
+    "quantization": {
+      "alpha": "none",
+      "channels": "rgb_equal",
+      "db_max": 0.0,
+      "db_min": -100.0,
+      "levels": 256,
+      "mapping_id": "pare-gray-fixed-v1",
+      "rounding": "half_even"
+    },
+    "sample_rate_hz": 16000,
+    "sha256": "sha256:7099c9cb3da8c005b22109279587ddc79c8974257ce7d7f5c52512650e0d2af2",
+    "win_length": 400,
+    "window": "hann_periodic"
+  },
+  "lineage": {
+    "env_fingerprint_id": "sha256:d64b3c8daf50f513ab6df32d92456e8a1bd959a450d3b7d7a8f9106ad295a701",
+    "float_features_sha256": "sha256:9523119d4c633c784d0026624d61bbf90835a30799b79795b9951df675fc0b03",
+    "git_revision": null,
+    "pare_version": "0.1.0",
+    "pcm16_sha256": "sha256:a4cfd0324fe7e4f3130056686457fb93c5c739ad48bbff700192ac787890fc1d",
+    "recording_id": "rec_87a48d5d22c1fb06b835b0e4ab",
+    "wav_sha256": "sha256:87a48d5d22c1fb06b835b0e4ab648fab03cd09a4b1dcccc5191cfb7fe284cc95"
+  },
+  "mapping": {
+    "alpha": "none",
+    "channels": "rgb_equal",
+    "db_max": 0.0,
+    "db_min": -100.0,
+    "levels": 256,
+    "mapping_id": "pare-gray-fixed-v1",
+    "rounding": "half_even"
+  },
+  "profile": "pare-acoustic-pxr1-v1",
+  "pxr": {
+    "codec_backend": "native",
+    "codec_version": "pare-pxr1-native/0.1.0",
+    "grammar": "PXR1",
+    "height": 80,
+    "pixel_format": "RGB",
+    "reference_conformance": "verified",
+    "sha256": "sha256:197af900c49d24dbfdd84356f09d9fc230053d0daf9e2b5904769d352d626a47",
+    "width": 51
+  },
+  "quantization": {
+    "above_ceiling_count": 0,
+    "below_floor_count": 0,
+    "in_range_count": 4080,
+    "max_abs_error_normalized": 0.0019607094306444695,
+    "mean_abs_error_db": 0.08269127261724081
+  },
+  "schema_version": 1,
+  "timing": {
+    "frame_center_formula": "(hop_length*t+win_length/2)/sample_rate_hz",
+    "frame_start_formula": "hop_length*t/sample_rate_hz",
+    "hop_length": 160,
+    "n_frames": 51,
+    "original_duration_s": "0.521688",
+    "padded_samples_at_end": 53,
+    "sample_rate_hz": 16000,
+    "time_origin_s": "0",
+    "win_length": 400
+  }
+}

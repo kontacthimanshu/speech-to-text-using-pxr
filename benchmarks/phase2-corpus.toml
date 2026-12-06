@@ -1,0 +1,24 @@
+# Phase 2 corpus pin (task T060, contracts/gate-phase2.md). The Phase 2 gate restores this bundle,
+# checks its bundle.json digest and the frozen split hash, and reports BLOCKED (never a substitute)
+# if either is missing or different. The bundle is git-ignored (corpus-bundles/); restore it from
+# the maintainer's archive. Rebuild path: docs/provider-setup.md §6 and
+# specs/002-enrolled-word-recognition/corpus-report.md.
+#
+# Split phase2-v1 was frozen first but failed its leakage audit before any use (cross-role
+# duplicate families: a selection bug, since fixed); it is kept, marked compromised, and phase2-v2
+# supersedes it. Split phase2-v2 passed its audit but was superseded before any use: the second
+# engine (eSpeak NG) fell short of FR-203/FR-204, so a pitch extension was generated and phase2-v3
+# re-selected from both manifests.
+schema_version = 1
+label = "formal"
+bundle = "corpus-bundles/phase2-v3"
+bundle_sha256 = "sha256:9f8a6e86030864f46f0b3c0c02c886459f1c02210aa4f2192a390621eea4067a"
+split_id = "phase2-v3"
+split_frozen_sha256 = "sha256:4bbcd5f8c24d54b5cc7012cd5a3f9e28d7d4b7e60a631d7420b00f8a90434c94"
+vocabulary = "phase2-v1"
+dictionary_id = "phase2-v1"
+matcher = "pare-dtw-slope2-v1"
+fitted_at = "2026-12-06"                         # fixed, so rule content hashes are reproducible
+conditions = ["clean", "white10db", "bg10db"]    # primary:pxr (SC-204)
+baseline_conditions = ["clean"]                  # the other three representations (R2-012)
+jobs = 0                                         # worker processes; 0 = all logical cores

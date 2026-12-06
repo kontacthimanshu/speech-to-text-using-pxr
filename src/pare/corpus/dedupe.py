@@ -110,3 +110,71 @@ def find_duplicates(store: CorpusStore, threshold_db: float = 1.0) -> list[Dupli
 def independent_count(samples: Iterable[CorpusSample]) -> int:
     """Independent realisations: one per duplicate family, plus every singleton (FR-012)."""
     return len({s.family_key for s in samples if s.accepted})
+
+
+@dataclass
+class SelectionReport:
+    """Spare-cell selection (R2-005): status counts and cells left short (never padded)."""
+
+    counts: dict[str, int]
+    deficiencies: list[dict[str, Any]]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"counts": self.counts, "deficiencies": self.deficiencies}
+
+
+def select_cells(store: CorpusStore) -> SelectionReport:
+    """Per (voice, word, role), keep the first N unique syntheses in grid order.
+
+    Run after :func:`find_duplicates`. Every member of a duplicate family other than its first in
+    declared grid order (realization index, then voice and sample id) is ``duplicate``, whatever
+    its cell or role, so a family never crosses roles (data-model §2). Per cell, the first
+    ``grid_required`` remaining samples are ``kept`` and the rest ``spare_unused``. Only samples
+    with a ``grid_role`` take part.
+    """
+    cells: dict[tuple[str, str, str], list[CorpusSample]] = {}
+    for s in store.samples():
+        role = s.synthesis_settings.get("grid_role")
+        if s.accepted and role and s.source_type != "augmented":
+            cells.setdefault((s.voice_id or "", s.normalized_text, str(role)), []).append(s)
+
+    def grid_order(s: CorpusSample) -> tuple[int, str, str]:
+        return (
+            int(s.synthesis_settings.get("realization_index", 0)),
+            s.voice_id or "",
+            s.sample_id,
+        )
+
+    first_of: dict[str, str] = {}
+    for s in sorted((m for ms in cells.values() for m in ms), key=grid_order):
+        if s.duplicate_family_id is not None:
+            first_of.setdefault(s.duplicate_family_id, s.sample_id)
+    counts = {"kept": 0, "spare_unused": 0, "duplicate": 0}
+    deficiencies: list[dict[str, Any]] = []
+    for (voice, word, role), members in sorted(cells.items()):
+        members.sort(key=grid_order)
+        required = int(members[0].synthesis_settings.get("grid_required") or 0)
+        kept = 0
+        for s in members:
+            family = s.duplicate_family_id
+            if family is not None and first_of[family] != s.sample_id:
+                status = "duplicate"
+            elif kept < required:
+                status = "kept"
+                kept += 1
+            else:
+                status = "spare_unused"
+            counts[status] += 1
+            if s.selection_status != status:
+                store.put_sample(s.model_copy(update={"selection_status": status}))
+        if kept < required:
+            deficiencies.append(
+                {
+                    "voice_id": voice,
+                    "word_id": word,
+                    "role": role,
+                    "required": required,
+                    "kept": kept,
+                }
+            )
+    return SelectionReport(counts, deficiencies)

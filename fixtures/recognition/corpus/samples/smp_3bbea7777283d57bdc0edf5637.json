@@ -1,0 +1,48 @@
+{
+  "accent": "en-US",
+  "audio_params": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "duration_s": "0.772562",
+    "sample_rate_hz": 16000
+  },
+  "augmentation_lineage": {
+    "family_id": "fam_3bbea7777283d57bdc0edf5637",
+    "ops": [],
+    "parent_sample_id": null
+  },
+  "checksums": {
+    "pcm16": "sha256:32c34fb46218cff4377cf93626a917a3fd8906782a1d3b781d963b5da60c183e",
+    "wav": "sha256:2b46c655b009d35fd73ecff656aaf0f74ca51d37df060adee863f56b0cf623ec"
+  },
+  "context_type": "bare",
+  "duplicate_family_id": null,
+  "expected_phones": null,
+  "identity_group": "fx-unseen",
+  "intended_text": "mouse",
+  "language": "en-US",
+  "normalized_text": "mouse",
+  "pronunciation_variants": [],
+  "provider": "fake",
+  "provider_model": "pare-formant-fixture",
+  "provider_version": "pare-formant-fixture/1",
+  "quality_disposition": "accepted",
+  "recording_id": "rec_2b46c655b009d35fd73ecff656",
+  "rights_ref": "rights_fake_tones",
+  "sample_id": "smp_3bbea7777283d57bdc0edf5637",
+  "schema_version": 1,
+  "seed": 1,
+  "source_type": "synthetic",
+  "split": "test",
+  "synthesis_settings": {
+    "fixed_role": "test",
+    "generator": "pare-formant-fixture/1",
+    "grid_role": "test",
+    "rate": 0.92,
+    "seed": 1
+  },
+  "target_id": "w-mouse",
+  "target_kind": "word",
+  "timings": [],
+  "voice_id": "fixture:unseen"
+}

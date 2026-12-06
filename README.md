@@ -5,8 +5,14 @@ stored in the existing **PXR1** image format, recognised by transparent, explain
 It is not a wrapper around an external speech-recognition service.
 
 This repository holds **increment 001**: Phase 1 (WAV → log-Mel → PXR → exact matrix
-reconstruction), the shared AI-speech corpus factory, and the reproducible gate harness. Word,
-phoneme and continuous recognition (Phases 2–6) are specified but not yet built.
+reconstruction), the shared AI-speech corpus factory, and the reproducible gate harness. It also
+holds **increment 002**: Phase 2, enrolled-speaker isolated word recognition. This covers a
+50-word vocabulary, a multi-template dictionary decoded from PXR, constrained DTW, rejection fitted
+on validation data, and a comparison of four representations. Phoneme and continuous recognition
+(Phases 3–6) are specified but not yet built.
+
+- Phase 2 specification: [`specs/002-enrolled-word-recognition/spec.md`](specs/002-enrolled-word-recognition/spec.md);
+  how recognition works: [`docs/recognition.md`](docs/recognition.md)
 
 - Specification: [`specs/001-pare-acoustic-recognition/spec.md`](specs/001-pare-acoustic-recognition/spec.md)
 - Constitution: [`.specify/memory/constitution.md`](.specify/memory/constitution.md)
@@ -55,7 +61,7 @@ in `uv.lock`.
 
 ```powershell
 git clone <this repository> && cd speech-to-text-using-pxr
-uv sync --frozen --all-extras          # --all-extras adds matplotlib for `pare viz`
+uv sync --frozen --all-extras          # --all-extras adds matplotlib (`pare viz`) and PyAV (.m4a input)
 uv run pare --help
 uv run pare env fingerprint --out artifacts/env.json   # record the environment (threads = 1)
 ```
@@ -259,6 +265,119 @@ compared with the baseline; a regression above 10% exits 1 unless an approval is
 `--inputs`/`--repeat` runs are reported as "not comparable". The gate's SC-074 check runs this
 same command in a fresh process.
 
+## Phase 2: recognise words
+
+All recognition reads decoded PXR only (see [`docs/recognition.md`](docs/recognition.md)). The
+examples use the committed fixture corpus `fixtures/recognition/` (6 words, 3 fake voices), so they
+run offline without Piper. The full Phase 2 corpus commands are in
+[`docs/provider-setup.md` §6](docs/provider-setup.md) and the
+[Phase 2 quickstart](specs/002-enrolled-word-recognition/quickstart.md).
+
+### Example 11: build a dictionary and fit the rejection rule
+
+```powershell
+# one-time: a working copy of the fixture corpus with its own configuration
+Copy-Item -Recurse fixtures/recognition artifacts/fx/data
+Set-Content artifacts/fx/pare.toml "[paths]`ndata_root = `"data`"`n[recognition]`nvocabulary = `"data/vocabulary.toml`""
+
+uv run pare --config artifacts/fx/pare.toml dict build --split fixture-v1 --id fx --out artifacts/dicts
+uv run pare --config artifacts/fx/pare.toml dict inspect artifacts/dicts/fx.pxrdict
+uv run pare --config artifacts/fx/pare.toml reject fit --split fixture-v1 --dict artifacts/dicts/fx.pxrdict --out artifacts/rules/fx.json
+```
+
+The build reads only reference-role PXRs and refuses near-duplicate templates of different words
+(`E-DICT-CROSSDUP`). Two builds from the same inputs are byte-identical (SC-207). The dictionary
+is a directory (`dictionary.json`, `templates.u8`) with content hashes checked on every
+load. `reject fit` uses validation trials only and writes the trade-off curve next to the rule.
+
+### Example 12: recognise one WAV or PXR
+
+```powershell
+uv run pare --config artifacts/fx/pare.toml recognise fixtures/recognition/corpus/audio/0e87b725ceb1d0715e0941064f513328fa49aad5389377188eac69594af78c3f.wav --dict artifacts/dicts/fx.pxrdict --rule artifacts/rules/fx.json
+uv run pare --config artifacts/fx/pare.toml recognise fixtures/recognition/corpus/audio/0e87b725ceb1d0715e0941064f513328fa49aad5389377188eac69594af78c3f.wav --dict artifacts/dicts/fx.pxrdict --rule artifacts/rules/fx.json --json --alignment-png artifacts/align.png --keep-pxr artifacts/pxr
+```
+
+```
+recognised: "mouse"   (distance 16.921, margin 246.2% over "house")
+rank  word        distance  best template
+1     mouse       16.921    mouse/fixture:low/smp_f4e49c5f782af4e66b51b3f013
+2     house       58.578    house/fixture:low/smp_f598d007d52c40e31b187523c1
+3     yes         157.716   yes/fixture:mid/smp_e762d2368ed6578dfcbdc3e49d
+```
+
+The input is a held-out (test-role) fixture recording of "mouse". The PXR written by
+`--keep-pxr` can be recognised directly too. Not every take is accepted. For example, the "bed"
+take `d8cfc2cb….wav` ranks "bed" first at distance 24.18, but the fixture rule's τ_distance is
+23.95, so it is `rejected: out_of_vocabulary_or_low_similarity`.
+
+The outcome is `recognised`, `rejected` (with a reason: `no_speech`, `duration_out_of_range`,
+`out_of_vocabulary_or_low_similarity`) or `uncertain` (`low_margin`). Without `--rule` nothing is
+ever `recognised`. Distances are never presented as probabilities. A WAV input is converted to
+PXR first, and `--keep-pxr DIR` keeps that PXR.
+
+An `.m4a` recording (for example from a phone's voice recorder) works the same way. It is decoded
+to WAV first, which needs the optional `m4a` extra (`uv sync --extra m4a`, included in
+`--all-extras`). `recognise-batch` picks up `.m4a` files in a directory too.
+
+```powershell
+uv run pare recognise C:/path/to/house.m4a --dict data/dictionaries/phase2-v1.pxrdict --rule data/rejection/primary-pxr.json
+```
+
+### Example 13: silence is rejected, not forced
+
+```powershell
+uv run pare --config artifacts/fx/pare.toml recognise fixtures/signals/silence-1s.wav --dict artifacts/dicts/fx.pxrdict --rule artifacts/rules/fx.json --json
+# "outcome": "rejected", "reason": "no_speech"   (exit 0: a rejection is a result, not an error)
+```
+
+### Example 14: batch
+
+```powershell
+uv run pare --config artifacts/fx/pare.toml recognise-batch fixtures/recognition/corpus/audio --dict artifacts/dicts/fx.pxrdict --rule artifacts/rules/fx.json --out results.jsonl --jobs 4
+```
+
+The inputs are processed in a deterministic order, with one result per line.
+
+### Example 15: evaluate and compare representations
+
+```powershell
+uv run pare --config artifacts/fx/pare.toml eval run --split fixture-v1 --dict artifacts/dicts/fx.pxrdict --rule artifacts/rules/fx.json `
+    --conditions clean,white10db --out-dir artifacts/eval/pxr
+uv run pare --config artifacts/fx/pare.toml reject fit --split fixture-v1 --dict artifacts/dicts/fx.pxrdict --representation baseline:float-logmel --out artifacts/rules/fx-float.json
+uv run pare --config artifacts/fx/pare.toml eval run --split fixture-v1 --dict artifacts/dicts/fx.pxrdict --rule artifacts/rules/fx-float.json `
+    --representation baseline:float-logmel --conditions clean,white10db --out-dir artifacts/eval/float
+uv run pare eval compare (Get-ChildItem artifacts/eval/*/*/run.json).Directory.FullName
+```
+
+- `eval run --role test` freezes the rule file first.
+- Each run writes `run.json`, `trials.jsonl` (per-trial latency and files opened),
+  `metrics.json` (top-1, top-3, false rejection, unknown rejection and recognised-and-correct,
+  per source and condition, with Wilson and speaker-cluster bootstrap intervals, plus the rule's
+  operating point), `confusion.csv`, `per_speaker.csv` and `tradeoff.csv`.
+- Each run lands in `<out-dir>/<run id>/`.
+- `eval compare` refuses runs over different trial sets (`E-EVAL-INCOMPARABLE`).
+
+### Example 16: the Phase 2 gate
+
+```powershell
+uv run pare gate run --phase 2 --out-dir artifacts/gate-phase2
+echo $LASTEXITCODE     # 0 PASS, 10 FAIL, 11 BLOCKED
+uv run pare bench recognise --repeat 20 --out-dir artifacts/bench   # declared workload: 5 fixture test words
+```
+
+The Phase 2 gate does the following:
+
+- re-runs every Phase 1 criterion;
+- restores the pinned corpus (`benchmarks/phase2-corpus.toml`), converts it to PXR and builds
+  the dictionary twice;
+- fits one rule per representation on validation, and evaluates the test role;
+- writes confusion matrices, per-speaker tables, trade-off curves, 6 alignment examples, the
+  representation comparison and a file-access trace for every formal result.
+
+`SC-201-human` stays **BLOCKED** until at least 3 consenting speakers have recorded every word
+([`docs/recording-guide.md`](docs/recording-guide.md)). The report names the missing
+speaker–word cells.
+
 ## Library usage
 
 The CLI is a thin layer over the library, so everything above can also be called from Python.
@@ -357,8 +476,13 @@ src/pare/
   pxr/          native PXR1 codec, reference-cssimg adapter, acoustic profile, sidecar
   pipeline/     convert, convert_batch, reconstruct
   corpus/       manifests, planner, providers, runner, registry, dedupe, rights, splits, audits, export
-  evaluation/   gate harness, evidence collectors, report schema, Markdown renderer
-  bench/        Phase 1 benchmark
+  vocabulary/   declared recognition vocabularies (phase2-v1: 50 words, 35 shared with Speech Commands)
+  dictionary/   pare-pxrdict format, builder, cross-word duplicate check
+  matching/     frontend (endpointing, normalisation), DTW and segment-mean matchers, registry
+  recognition/  recognise(), rejection rule fitting and decisions, result contract
+  evaluation/   gate harness, evidence collectors, report schema, Markdown renderer,
+                trials, evaluation runs, representations, Phase 2 gate inputs
+  bench/        Phase 1 and recognition benchmarks
   cli/          `pare` command
 configs/        feature, gate, split, voice, rights and corpus manifests
 fixtures/       signals, malformed WAV/PXR, golden PXR vectors

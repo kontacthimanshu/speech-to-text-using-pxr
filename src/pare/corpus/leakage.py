@@ -38,7 +38,10 @@ class LeakageAudit:
 def leakage_audit(frozen: FrozenManifest, store: CorpusStore) -> LeakageAudit:
     role_of = {e["sample_id"]: role for role, entries in frozen.roles.items() for e in entries}
     samples = {sid: store.get_sample(sid) for sid in role_of}
-    speaker_allowed = bool(frozen.policy.get("intentional_overlap", {}).get("speaker", False))
+    speaker_allowed = bool(
+        frozen.policy.get("intentional_overlap", {}).get("speaker", False)
+        or frozen.policy.get("same_speaker_allowed", False)
+    )
     checks: dict[str, dict[str, Any]] = {}
     for name, key in CHECKS.items():
         roles_by: dict[str, set[str]] = {}

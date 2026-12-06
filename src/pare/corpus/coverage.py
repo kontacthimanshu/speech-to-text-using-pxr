@@ -82,7 +82,9 @@ def phonetic_coverage(
             if t.expect_unsupported
         ]
         kinds = {t.target_id: t.kind for t in manifest.targets}
-        for run in store.runs():
+        from pare.corpus.runner import load_runs
+
+        for run in load_runs(store):
             if run.manifest_sha256 != manifest.manifest_sha256:
                 continue
             for item in run.items:

@@ -16,6 +16,7 @@ import os
 for _var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_var, "1")
 
+import importlib.util  # noqa: E402
 import shutil  # noqa: E402
 import sys  # noqa: E402
 import threading  # noqa: E402
@@ -27,6 +28,8 @@ import pytest  # noqa: E402
 from hypothesis import HealthCheck, settings  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+# Independent test oracles (tests/_reference) are importable as ``_reference.*``.
+sys.path.insert(0, str(REPO_ROOT / "tests"))
 
 settings.register_profile(
     "ci",
@@ -58,6 +61,10 @@ _TOOL_PROBES: dict[str, tuple[str, Any]] = {
     "espeak": (
         "eSpeak NG executable not found on PATH",
         lambda: shutil.which("espeak-ng") is not None,
+    ),
+    "m4a": (
+        "optional m4a extra (PyAV) not installed: uv sync --extra m4a",
+        lambda: importlib.util.find_spec("av") is not None,
     ),
     "network": (
         "network tests disabled (set PARE_ALLOW_NETWORK=1)",
@@ -165,6 +172,35 @@ def make_sidecar_input() -> Any:
         return SidecarInput(
             feature_config=REFERENCE_CONFIG, timing=timing, quantization=stats, lineage=lineage
         )
+
+    return build
+
+
+@pytest.fixture
+def write_gray_pxr(tmp_path: Path, make_sidecar_input: Any) -> Any:
+    """Write a gray ``uint8[80, T]`` matrix as an acoustic PXR + sidecar; returns both paths."""
+
+    def build(gray: Any, name: str = "m") -> tuple[Path, Path]:
+        from pare.pxr.acoustic import write_acoustic_pxr
+        from pare.pxr.port import get_codec
+
+        out = tmp_path / f"{name}.pxr"
+        art = write_acoustic_pxr(gray, make_sidecar_input(gray.shape[1]), out, get_codec("native"))
+        return art.pxr_path, art.sidecar_path
+
+    return build
+
+
+@pytest.fixture
+def decoded_gray(write_gray_pxr: Any) -> Any:
+    """``gray -> DecodedPxrMatrix`` through a real PXR write and read (the only legal route)."""
+
+    def build(gray: Any, name: str = "m") -> Any:
+        from pare.pxr.acoustic import read_acoustic_pxr
+        from pare.pxr.port import PxrLimits
+
+        pxr, side = write_gray_pxr(gray, name)
+        return read_acoustic_pxr(pxr, side, PxrLimits())
 
     return build
 
@@ -306,3 +342,80 @@ def make_sample() -> Any:
         return CorpusSample(**fields)
 
     return build
+
+
+# --- recognition fixtures (increment 002) ---------------------------------------------------------
+
+RECOGNITION_FIXTURES = REPO_ROOT / "fixtures" / "recognition"
+
+
+@pytest.fixture(scope="session")
+def recognition_fixture_dictionary(tmp_path_factory: pytest.TempPathFactory) -> Any:
+    """The fixture dictionary built from ``fixtures/recognition`` (reference role, 54 templates)."""
+    from pare.corpus.registry import CorpusStore
+    from pare.dictionary.builder import build_dictionary
+    from pare.dictionary.format import load_dictionary
+    from pare.tools.recognition_fixtures import FIXTURE_SPLIT
+    from pare.vocabulary import load_vocabulary
+
+    vocab = load_vocabulary(RECOGNITION_FIXTURES / "vocabulary.toml")
+    build = build_dictionary(
+        FIXTURE_SPLIT,
+        vocab,
+        CorpusStore(RECOGNITION_FIXTURES),
+        dictionary_id="fixture-v1",
+        out_dir=tmp_path_factory.mktemp("dict"),
+    )
+    return load_dictionary(build.path)
+
+
+@pytest.fixture(scope="session")
+def recognition_fixture_samples() -> Any:
+    """``role -> [(sample, pxr_path, sidecar_path), ...]`` for the fixture corpus."""
+    from pare.corpus.pxr_store import CorpusPxr
+    from pare.corpus.registry import CorpusStore
+
+    store, pxr = CorpusStore(RECOGNITION_FIXTURES), CorpusPxr(RECOGNITION_FIXTURES)
+    out: dict[str, list[Any]] = {}
+    for sample in store.samples():
+        out.setdefault(sample.split, []).append(
+            (sample, pxr.pxr_path(sample), pxr.sidecar_path(sample))
+        )
+    return out
+
+
+def encode_m4a(
+    path: Path,
+    samples: Any,
+    rate: int,
+    *,
+    codec: str = "aac",
+    container: str = "mp4",
+) -> Path:
+    """Write ``samples`` (float ``[channels, n]`` in [-1, 1)) as a compressed audio file with
+    PyAV. Tests build their ``.m4a`` inputs this way instead of committing binary fixtures."""
+    import av
+    import numpy as np
+
+    x = np.atleast_2d(np.asarray(samples, dtype=np.float32))
+    layout = "stereo" if x.shape[0] == 2 else "mono"
+    with av.open(str(path), "w", format=container) as out:
+        stream = out.add_stream(codec, rate=rate, layout=layout)
+        for start in range(0, x.shape[1], 1024):
+            chunk = np.ascontiguousarray(x[:, start : start + 1024])
+            if codec == "aac":
+                frame = av.AudioFrame.from_ndarray(chunk, format="fltp", layout=layout)
+            else:  # packed 16-bit PCM
+                packed = (chunk.T.reshape(1, -1) * 32767).astype(np.int16)
+                frame = av.AudioFrame.from_ndarray(packed, format="s16", layout=layout)
+            frame.sample_rate = rate
+            for packet in stream.encode(frame):
+                out.mux(packet)
+        for packet in stream.encode(None):
+            out.mux(packet)
+    return path
+
+
+@pytest.fixture
+def make_m4a() -> Any:
+    return encode_m4a

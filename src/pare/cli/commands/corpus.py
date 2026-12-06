@@ -1,5 +1,5 @@
 """``pare corpus ...`` - plan, generate, import, export, dedupe, validate, coverage, split, freeze,
-audit and the network-gated Speech Commands fetch (contracts/cli.md)."""
+audit, segment-noise, record-script and the network-gated Speech Commands fetch (cli.md)."""
 
 from __future__ import annotations
 
@@ -71,6 +71,7 @@ def register(sub: Any, name: str, help_text: str) -> None:
     i.add_argument("--kind", choices=["human", "synthetic"], default="human")
     i.add_argument("--language", default="en-US")
     i.add_argument("--bundle", type=Path, default=None)
+    i.add_argument("--roles", type=Path, default=None, help="JSON {relative path: role}")
     i.set_defaults(handler=run_import)
 
     e = actions.add_parser("export", help="write a self-contained hash-listed bundle")
@@ -111,9 +112,35 @@ def register(sub: Any, name: str, help_text: str) -> None:
     n.add_argument("--out", type=Path, required=True)
     n.add_argument("--words", default="yes,no,up,down,left,right,on,off,stop,go")
     n.add_argument("--max-clips", type=int, default=20)
+    n.add_argument(
+        "--phase2-selection",
+        type=Path,
+        default=None,
+        metavar="FILE",
+        help="Phase 2 mode (T058): the vocabulary's Speech Commands words, 3 speakers x 5 takes "
+        "with declared roles, plus the background-noise files; writes the selection record here",
+    )
     n.set_defaults(handler=run_fetch)
 
-    for parser in (p, g, i, e, d, v, c, s, f, a, n):
+    tp = actions.add_parser("to-pxr", help="convert every sample of a frozen split to PXR")
+    tp.add_argument("--split", required=True, help="frozen split id")
+    tp.add_argument("--jobs", type=int, default=1, help="worker processes (default 1)")
+    tp.set_defaults(handler=run_to_pxr)
+    sn = actions.add_parser("segment-noise", help="cut noise files into 1 s non-speech segments")
+    sn.add_argument("files", type=Path, nargs="+")
+    sn.add_argument("--rights", type=Path, required=True)
+    sn.add_argument("--segment-s", type=float, default=1.0)
+    sn.set_defaults(handler=run_segment_noise)
+
+    rs = actions.add_parser("record-script", help="prompt lists and folders for cohort speakers")
+    rs.add_argument("--speakers", required=True, help="comma-separated pseudonymous ids")
+    rs.add_argument("--vocabulary", default=None, help="vocabulary id or TOML (default: config)")
+    rs.add_argument("--oov", type=int, default=10, help="number of OOV words (default 10)")
+    rs.add_argument("--seed", type=int, default=0)
+    rs.add_argument("--out", type=Path, required=True)
+    rs.set_defaults(handler=run_record_script)
+
+    for parser in (p, g, i, e, d, v, c, s, f, a, n, sn, rs):
         _json_flag(parser)
 
 
@@ -229,6 +256,11 @@ def run_import(ctx: Context) -> Result:
                 required="<source> | --bundle DIR",
             )
         rights = load_rights(args.rights) if args.rights is not None else None
+        roles = None
+        if args.roles is not None:
+            import json
+
+            roles = json.loads(args.roles.read_text(encoding="utf-8"))
         report = import_samples(
             args.source,
             rights,
@@ -236,6 +268,7 @@ def run_import(ctx: Context) -> Result:
             kind=args.kind,
             language=args.language,
             limits=ctx.config.limits,
+            roles=roles,
         )
     code = 2 if report.refused else 0
     payload = {"status": "ok" if code == 0 else "partial", **report.to_dict()}
@@ -263,7 +296,11 @@ def run_export(ctx: Context) -> Result:
 
 
 def run_dedupe(ctx: Context) -> Result:
-    families = find_duplicates(_store(ctx), threshold_db=ctx.args.threshold_db)
+    from pare.corpus.dedupe import select_cells
+
+    store = _store(ctx)
+    families = find_duplicates(store, threshold_db=ctx.args.threshold_db)
+    selection = select_cells(store)
     members = sum(len(f.members) for f in families)
     payload = {
         "status": "ok",
@@ -271,15 +308,56 @@ def run_dedupe(ctx: Context) -> Result:
         "members": members,
         "threshold_db": ctx.args.threshold_db,
         "tiers": dict(Counter(t for f in families for t in f.tiers)),
+        "selection": selection.to_dict(),
     }
-    return Result(
-        0,
-        payload,
-        [
-            f"{len(families)} duplicate families ({members} samples), "
-            f"threshold {ctx.args.threshold_db} dB"
-        ],
-    )
+    human = [
+        f"{len(families)} duplicate families ({members} samples), "
+        f"threshold {ctx.args.threshold_db} dB"
+    ]
+    if any(selection.counts.values()):
+        human.append(
+            "grid selection: "
+            + ", ".join(f"{k}={v}" for k, v in selection.counts.items())
+            + f"; {len(selection.deficiencies)} deficient cells"
+        )
+    return Result(0, payload, human)
+
+
+def run_segment_noise(ctx: Context) -> Result:
+    from pare.corpus.noise_segments import segment_file
+
+    store = _store(ctx)
+    rights = load_rights(ctx.args.rights)
+    per_file: dict[str, dict[str, int]] = {}
+    for path in ctx.args.files:
+        samples = segment_file(path, store, rights, segment_s=ctx.args.segment_s)
+        per_file[path.name] = dict(Counter(str(s.synthesis_settings["grid_role"]) for s in samples))
+    total = Counter[str]()
+    for counts in per_file.values():
+        total.update(counts)
+    human = [f"{name}: {counts}" for name, counts in per_file.items()]
+    human.append(f"total: {dict(total)}")
+    return Result(0, {"status": "ok", "files": per_file, "total": dict(total)}, human)
+
+
+def run_record_script(ctx: Context) -> Result:
+    from pare.corpus.record_script import make_plan, write_skeleton
+    from pare.vocabulary import load_vocabulary
+
+    args = ctx.args
+    vocabulary = load_vocabulary(args.vocabulary or ctx.config.recognition.vocabulary)
+    speakers = [x.strip() for x in args.speakers.split(",") if x.strip()]
+    oov = list(vocabulary.oov_words)[: args.oov]
+    plan = make_plan(speakers, vocabulary.word_ids, oov, seed=args.seed)
+    path = write_skeleton(plan, args.out)
+    n = len(plan.prompts[speakers[0]]) if speakers else 0
+    human = [
+        f"record plan for {len(speakers)} speakers, {n} prompts each: {path}",
+        *(f"  prompts: {args.out / s / 'prompts.txt'}" for s in speakers),
+        f"then: pare corpus import {args.out} --kind human --rights <consent.toml>",
+    ]
+    payload = {"status": "ok", "plan": path.as_posix(), "speakers": speakers, "prompts_each": n}
+    return Result(0, payload, human)
 
 
 def run_validate(ctx: Context) -> Result:
@@ -406,10 +484,55 @@ def run_fetch(ctx: Context) -> Result:
     )
     from pare.corpus.fetch import fetch_speech_commands
 
+    if ctx.args.phase2_selection is not None:
+        return _fetch_phase2(ctx)
     words = [w.strip() for w in ctx.args.words.split(",") if w.strip()]
     written = fetch_speech_commands(ctx.args.out, words, ctx.args.max_clips)
     return Result(
         0,
         {"status": "ok", "out": str(ctx.args.out), "clips": len(written)},
         [f"wrote {len(written)} clips and ATTRIBUTION.md to {ctx.args.out}"],
+    )
+
+
+def _fetch_phase2(ctx: Context) -> Result:
+    import json
+
+    from pare.corpus.fetch import fetch_speech_commands_selection
+    from pare.vocabulary import load_vocabulary
+
+    vocabulary = load_vocabulary(ctx.config.recognition.vocabulary)
+    words = [w.word_id for w in vocabulary.words if w.human_sources]
+    record = fetch_speech_commands_selection(ctx.args.out, words)
+    record = {"vocabulary": vocabulary.vocabulary_id, "words": words, **record}
+    target: Path = ctx.args.phase2_selection
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(
+        json.dumps(record, indent=2, sort_keys=True) + chr(10), encoding="utf-8", newline="\n"
+    )
+    roles = record["roles"]
+    if not isinstance(roles, dict):
+        raise RuntimeError("selection record without a roles mapping")
+    roles_path = target.with_suffix(".roles.json")
+    roles_path.write_text(
+        json.dumps(roles, indent=2, sort_keys=True) + chr(10), encoding="utf-8", newline="\n"
+    )
+    short = record["words_without_enough_speakers"]
+    human = [
+        f"selected {len(roles)} clips for {len(words)} words; background noise: "
+        f"{len(record['background_noise'])} files",  # type: ignore[arg-type]
+        f"words without 3 qualifying speakers: {short or 'none'}",
+        f"selection: {target}; roles for import: {roles_path}",
+    ]
+    return Result(0, {"status": "ok", "selection": target.as_posix(), "clips": len(roles)}, human)
+
+
+def run_to_pxr(ctx: Context) -> Result:
+    from pare.corpus.pxr_store import convert_split
+
+    counts = convert_split(_store(ctx), ctx.config, ctx.args.split, jobs=ctx.args.jobs)
+    return Result(
+        0,
+        {"status": "ok", "split_id": ctx.args.split, **counts},
+        [f"{ctx.args.split}: converted {counts['converted']}, already present {counts['present']}"],
     )
