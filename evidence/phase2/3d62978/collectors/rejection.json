@@ -1,0 +1,108 @@
+{
+  "collector": "rejection",
+  "details": {
+    "operating_point": {
+      "invocab_false_rejection": {
+        "ci95": [
+          0.022783,
+          0.081835
+        ],
+        "ci95_wilson": [
+          0.036404,
+          0.053469
+        ],
+        "denominator": 2242,
+        "name": "invocab_false_rejection",
+        "numerator": 99,
+        "value": 0.044157
+      },
+      "population": "clean condition, every source except synthetic_unseen",
+      "tau_distance": 73.4352905341981,
+      "tau_margin": 0.0,
+      "unknown_rejection": {
+        "ci95": [
+          0.167711,
+          0.440768
+        ],
+        "ci95_wilson": [
+          0.253155,
+          0.327041
+        ],
+        "denominator": 575,
+        "name": "unknown_rejection",
+        "numerator": 166,
+        "value": 0.288696
+      }
+    },
+    "rule": {
+      "content_sha256": "sha256:da733e382685c990648baf2e42eaf3f178f575efa7039ebc83e5de356bcb0bf8",
+      "fit_report": {
+        "invocab_nonrecognised_rate": 0.07582260371959942,
+        "n_correct_top1": 1214,
+        "n_invocab": 1398,
+        "n_trials": 1838,
+        "n_unknown": 440,
+        "target_met": false,
+        "unknown_rejection_rate": 0.425
+      },
+      "tau_distance": 73.4352905341981,
+      "tau_margin": 0.0
+    },
+    "unknown_by_source": {
+      "real_noise": {
+        "n": 267,
+        "not_recognised": 24
+      },
+      "synthetic": {
+        "n": 308,
+        "not_recognised": 142
+      },
+      "synthetic_unseen": {
+        "n": 80,
+        "not_recognised": 54
+      }
+    }
+  },
+  "evidence": [
+    "artifacts/gate-phase2/tradeoff-test.csv",
+    "artifacts/gate-phase2/tradeoff-validation.csv",
+    "artifacts/gate-phase2/tradeoff.png"
+  ],
+  "metrics": {
+    "invocab_false_rejection_human": {
+      "denominator": null,
+      "numerator": null,
+      "observed": null,
+      "reason": "no human cohort in-vocabulary test recordings (owner item O-2)",
+      "skipped_mandatory": 0,
+      "status": "blocked"
+    },
+    "invocab_false_rejection_synthetic": {
+      "denominator": 1943,
+      "numerator": 32,
+      "observed": 0.016469,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "unknown_rejection_human": {
+      "denominator": 267,
+      "numerator": 24,
+      "observed": 0.089888,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "unknown_rejection_synthetic": {
+      "denominator": 308,
+      "numerator": 142,
+      "observed": 0.461039,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

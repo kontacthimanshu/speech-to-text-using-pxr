@@ -1,0 +1,125 @@
+{
+  "collector": "dictionary_reproducibility",
+  "details": {
+    "builds": [
+      {
+        "build": 1,
+        "content_sha256": "sha256:11463865123786e07b8f325b2982867dc09d16e902f5753572ffb40258eb7a2c",
+        "files_sha256": "sha256:cb6010977a087e21f0bc1f79c68b7f9416056d5db1cec549cbb7f8697192ca0b",
+        "path": "artifacts/gate-phase2/work/phase2/dict-build-1/phase2-v1.pxrdict"
+      },
+      {
+        "build": 2,
+        "content_sha256": "sha256:11463865123786e07b8f325b2982867dc09d16e902f5753572ffb40258eb7a2c",
+        "files_sha256": "sha256:cb6010977a087e21f0bc1f79c68b7f9416056d5db1cec549cbb7f8697192ca0b",
+        "path": "artifacts/gate-phase2/work/phase2/dict-build-2/phase2-v1.pxrdict"
+      }
+    ],
+    "repeats": [
+      {
+        "identical": true,
+        "sample_id": "smp_00150467f77b48053411f4c2ae"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_002fc00a29f0c854403f29bbfc"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_004909668fddb40f5a1f394572"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_005d273af794c658cd1423c34e"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_0060014871f0351b80bb0feb60"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_0083d81927995c9fd91257e2ea"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_0091dcbfb922490deccf6c433f"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_00d5e190fb5e8f05ea1dd40639"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_00e4dc6c4a582b986d34db9e46"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_012572063dbeb929c8ddffdd82"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_013079ecae93dcb0d553b57438"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_01377e9e2cb758ba4a93d03ac5"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_01403d79912820e8b821806bde"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_0151f83ae177aec25ed25be86f"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_015d90acc950db2cc2a4c7f570"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_016cfd3ed3f388c5ddd7844da7"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_018b96bcf155515833386a3fae"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_01b96d85ae893798c095da4c9a"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_01f40c743b3b0598ff80913aba"
+      },
+      {
+        "identical": true,
+        "sample_id": "smp_020eeaa65349738df8d65f664a"
+      }
+    ]
+  },
+  "evidence": [
+    "artifacts/gate-phase2/dictionary-reproducibility.json"
+  ],
+  "metrics": {
+    "dictionary_builds_identical": {
+      "denominator": 1,
+      "numerator": 1,
+      "observed": true,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    },
+    "recognition_repeat_identical_rate": {
+      "denominator": 20,
+      "numerator": 20,
+      "observed": 1.0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

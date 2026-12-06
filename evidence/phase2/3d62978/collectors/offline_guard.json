@@ -1,0 +1,33 @@
+{
+  "collector": "offline_guard",
+  "details": {
+    "checks": {
+      "network_disabled_by_default": true,
+      "no_forbidden_distributions_installed": true,
+      "no_forbidden_modules_loaded": true,
+      "reconstruction_reads_only_pxr_and_sidecar": true
+    },
+    "files_opened": [
+      "clip-399-samples.pxr",
+      "clip-399-samples.pxr.meta.json"
+    ],
+    "forbidden_distributions_installed": [],
+    "forbidden_modules_loaded": []
+  },
+  "evidence": [
+    "src/pare/guards"
+  ],
+  "metrics": {
+    "offline_checks_rate": {
+      "denominator": 4,
+      "numerator": 4,
+      "observed": 1.0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

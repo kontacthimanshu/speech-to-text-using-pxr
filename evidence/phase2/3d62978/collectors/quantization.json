@@ -1,0 +1,26 @@
+{
+  "collector": "quantization",
+  "details": {
+    "above_ceiling_count": 0,
+    "below_floor_count": 0,
+    "in_range_count": 111360,
+    "mean_abs_error_db": 0.028435198985652443,
+    "pcm16_saturated_samples": 0
+  },
+  "evidence": [
+    "fixtures/signals"
+  ],
+  "metrics": {
+    "max_abs_error_normalized_in_range": {
+      "denominator": 111360,
+      "numerator": null,
+      "observed": 0.0019605027299779143,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

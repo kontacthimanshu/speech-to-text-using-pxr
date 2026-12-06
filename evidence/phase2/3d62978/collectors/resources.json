@@ -1,0 +1,34 @@
+{
+  "collector": "resources",
+  "details": {
+    "conversions": 16,
+    "latency_ms_p50": 11.198,
+    "latency_ms_p95": 126.359,
+    "peak_rss_bytes": 125685760,
+    "rtf_p50": 0.012,
+    "rtf_p95": 4.757,
+    "sizes": {
+      "float32_bytes": 445440,
+      "float32_npy_bytes": 447488,
+      "literal_only_bytes": 779742,
+      "pxr_bytes": 50002,
+      "wav_bytes": 627824
+    }
+  },
+  "evidence": [
+    "fixtures/signals"
+  ],
+  "metrics": {
+    "resources_reported": {
+      "denominator": null,
+      "numerator": null,
+      "observed": true,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

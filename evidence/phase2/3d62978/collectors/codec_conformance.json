@@ -1,0 +1,35 @@
+{
+  "collector": "codec_conformance",
+  "details": {
+    "differential": {
+      "agree": 1010,
+      "total": 1010
+    },
+    "golden": {
+      "exact": 10,
+      "total": 10
+    },
+    "randomized": {
+      "exact": 1000,
+      "total": 1000
+    }
+  },
+  "evidence": [
+    "artifacts/codec/roundtrip.jsonl",
+    "fixtures/pxr-golden",
+    "artifacts/codec/differential.jsonl"
+  ],
+  "metrics": {
+    "exact_roundtrip_rate": {
+      "denominator": 2020,
+      "numerator": 2020,
+      "observed": 1.0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

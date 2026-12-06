@@ -1,0 +1,24 @@
+{
+  "collector": "governance",
+  "details": {
+    "codec_backend_option": "A",
+    "date": "2026-12-05",
+    "decided_by": "Claude, under owner delegation (docs/decisions/0002-owner-delegation.md)"
+  },
+  "evidence": [
+    "docs/decisions/0001-increment-001-scope.md"
+  ],
+  "metrics": {
+    "owner_decision_accepted": {
+      "denominator": null,
+      "numerator": null,
+      "observed": true,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}

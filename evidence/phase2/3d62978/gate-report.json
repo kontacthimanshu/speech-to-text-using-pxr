@@ -1,0 +1,3240 @@
+{
+  "awaiting_owner": [
+    "SC-076"
+  ],
+  "baselines": {
+    "float32_bytes": 445440,
+    "float32_npy_bytes": 447488,
+    "literal_only_bytes": 779742,
+    "pxr_bytes": 50002
+  },
+  "coverage": {
+    "core_branch": 0.8938,
+    "core_line": 0.9703,
+    "project_line": 0.9371
+  },
+  "criteria": [
+    {
+      "checks": [],
+      "denominator": 2020,
+      "evidence": [
+        "artifacts/codec/roundtrip.jsonl",
+        "fixtures/pxr-golden",
+        "artifacts/codec/differential.jsonl"
+      ],
+      "id": "SC-101",
+      "metric": "exact_roundtrip_rate",
+      "numerator": 2020,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-005",
+        "FR-006"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.998175,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 34,
+      "evidence": [
+        "fixtures/signals",
+        "fixtures/wav-malformed"
+      ],
+      "id": "SC-102",
+      "metric": "fixture_outcome_rate",
+      "numerator": 34,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-001",
+        "FR-002"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.897182,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 6,
+      "evidence": [
+        "fixtures/signals/expected.json"
+      ],
+      "id": "SC-103",
+      "metric": "tone_localized_rate",
+      "numerator": 6,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-003"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.540742,
+        "method": "clopper_pearson_95",
+        "small_sample": true
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 16,
+      "evidence": [
+        "fixtures/signals/expected.json"
+      ],
+      "id": "SC-104",
+      "metric": "timing_correct_rate",
+      "numerator": 16,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-004",
+        "FR-007",
+        "FR-008"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.794093,
+        "method": "clopper_pearson_95",
+        "small_sample": true
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 16,
+      "evidence": [
+        "fixtures/signals"
+      ],
+      "id": "SC-105",
+      "metric": "deterministic_rate",
+      "numerator": 16,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-003",
+        "FR-049"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.794093,
+        "method": "clopper_pearson_95",
+        "small_sample": true
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 111360,
+      "evidence": [
+        "fixtures/signals"
+      ],
+      "id": "SC-106",
+      "metric": "max_abs_error_normalized_in_range",
+      "numerator": null,
+      "observed": 0.0019605027299779143,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-009"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "<=",
+        "value": 0.00196078431372549
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [],
+      "denominator": null,
+      "evidence": [
+        "fixtures/speech-smoke",
+        "configs/corpus/smoke-words.manifest.toml"
+      ],
+      "id": "SC-107",
+      "metric": "smoke_and_integration_passed",
+      "numerator": null,
+      "observed": true,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-009",
+        "FR-011",
+        "FR-018",
+        "FR-053"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": true
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [
+        {
+          "denominator": 1174,
+          "metric": "tests_failed",
+          "numerator": null,
+          "observed": 0,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "denominator": 3942,
+          "metric": "core_line",
+          "numerator": null,
+          "observed": 0.9703,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": ">=",
+            "value": 0.9
+          }
+        },
+        {
+          "denominator": 904,
+          "metric": "core_branch",
+          "numerator": null,
+          "observed": 0.8938,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": ">=",
+            "value": 0.85
+          }
+        },
+        {
+          "denominator": 9924,
+          "metric": "project_line",
+          "numerator": null,
+          "observed": 0.9371,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": ">=",
+            "value": 0.85
+          }
+        }
+      ],
+      "denominator": 1174,
+      "evidence": [
+        "artifacts/gate-phase2/junit.xml",
+        "artifacts/gate-phase2/coverage.json"
+      ],
+      "id": "SC-070",
+      "metric": "tests_failed",
+      "numerator": null,
+      "observed": 0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-050",
+        "FR-051",
+        "FR-052",
+        "FR-056"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 0
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [],
+      "denominator": 4,
+      "evidence": [
+        "src/pare/guards"
+      ],
+      "id": "SC-071",
+      "metric": "offline_checks_rate",
+      "numerator": 4,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-008",
+        "FR-033",
+        "FR-048"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.397635,
+        "method": "clopper_pearson_95",
+        "small_sample": true
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 4,
+      "evidence": [
+        "configs/rights",
+        "configs/voices",
+        "fixtures/pxr-golden/provenance.json"
+      ],
+      "id": "SC-072",
+      "metric": "integrity_checks_rate",
+      "numerator": 4,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-017",
+        "FR-018",
+        "FR-020",
+        "FR-021",
+        "FR-022",
+        "FR-023"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.397635,
+        "method": "clopper_pearson_95",
+        "small_sample": true
+      }
+    },
+    {
+      "checks": [],
+      "denominator": null,
+      "evidence": [
+        "src/pare/evaluation/schemas/gate-report.schema.json"
+      ],
+      "id": "SC-075",
+      "metric": "report_contract_ok",
+      "numerator": null,
+      "observed": true,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-055",
+        "FR-058"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": true
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [],
+      "denominator": null,
+      "evidence": [
+        "docs/decisions/0001-increment-001-scope.md"
+      ],
+      "id": "GOV-001",
+      "metric": "owner_decision_accepted",
+      "numerator": null,
+      "observed": true,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-059",
+        "FR-060"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": true
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [],
+      "denominator": null,
+      "evidence": [],
+      "id": "SC-076",
+      "metric": null,
+      "numerator": null,
+      "observed": null,
+      "owner_approval": true,
+      "reason": "awaiting explicit project-owner approval (FR-060)",
+      "requirements": [
+        "FR-060"
+      ],
+      "status": "PENDING_OWNER",
+      "threshold": null,
+      "uncertainty": null
+    },
+    {
+      "checks": [
+        {
+          "denominator": 1943,
+          "metric": "top1_synthetic",
+          "numerator": 1854,
+          "observed": 0.954195,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": ">=",
+            "value": 0.95
+          }
+        },
+        {
+          "denominator": null,
+          "metric": "synthetic_voices_covering",
+          "numerator": null,
+          "observed": 12,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": ">=",
+            "value": 5
+          }
+        }
+      ],
+      "denominator": 1943,
+      "evidence": [
+        "artifacts/gate-phase2/confusion-synthetic.csv",
+        "artifacts/gate-phase2/confusion-human.csv",
+        "artifacts/gate-phase2/per-speaker.csv",
+        "artifacts/gate-phase2/alignments/1-correct.json",
+        "artifacts/gate-phase2/alignments/1-correct.png",
+        "artifacts/gate-phase2/alignments/2-correct.json",
+        "artifacts/gate-phase2/alignments/2-correct.png",
+        "artifacts/gate-phase2/alignments/3-correct.json",
+        "artifacts/gate-phase2/alignments/3-correct.png",
+        "artifacts/gate-phase2/alignments/4-confusion.json",
+        "artifacts/gate-phase2/alignments/4-confusion.png",
+        "artifacts/gate-phase2/alignments/5-confusion.json",
+        "artifacts/gate-phase2/alignments/5-confusion.png",
+        "artifacts/gate-phase2/alignments/6-rejection.json",
+        "artifacts/gate-phase2/alignments/6-rejection.png"
+      ],
+      "id": "SC-201-synthetic",
+      "metric": "top1_synthetic",
+      "numerator": 1854,
+      "observed": 0.954195,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-028",
+        "FR-029",
+        "FR-204",
+        "FR-213",
+        "FR-222"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": ">=",
+        "value": 0.95
+      },
+      "uncertainty": {
+        "high": 0.963056,
+        "low": 0.943932,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [],
+      "denominator": null,
+      "evidence": [
+        "artifacts/gate-phase2/confusion-synthetic.csv",
+        "artifacts/gate-phase2/confusion-human.csv",
+        "artifacts/gate-phase2/per-speaker.csv",
+        "artifacts/gate-phase2/alignments/1-correct.json",
+        "artifacts/gate-phase2/alignments/1-correct.png",
+        "artifacts/gate-phase2/alignments/2-correct.json",
+        "artifacts/gate-phase2/alignments/2-correct.png",
+        "artifacts/gate-phase2/alignments/3-correct.json",
+        "artifacts/gate-phase2/alignments/3-correct.png",
+        "artifacts/gate-phase2/alignments/4-confusion.json",
+        "artifacts/gate-phase2/alignments/4-confusion.png",
+        "artifacts/gate-phase2/alignments/5-confusion.json",
+        "artifacts/gate-phase2/alignments/5-confusion.png",
+        "artifacts/gate-phase2/alignments/6-rejection.json",
+        "artifacts/gate-phase2/alignments/6-rejection.png"
+      ],
+      "id": "SC-201-human",
+      "metric": "top1_human_cohort",
+      "numerator": null,
+      "observed": null,
+      "owner_approval": false,
+      "reason": "top1_human_cohort: human cohort: 0 of 3 speakers cover all 50 words with >= 3 held-out trials; 3 more speaker(s) x all words not recorded (owner item O-2, docs/recording-guide.md)",
+      "requirements": [
+        "FR-028",
+        "FR-029",
+        "FR-202",
+        "FR-206",
+        "FR-222"
+      ],
+      "status": "BLOCKED",
+      "threshold": {
+        "op": ">=",
+        "value": 0.95
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [
+        {
+          "denominator": 1943,
+          "metric": "top3_synthetic",
+          "numerator": 1906,
+          "observed": 0.980957,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": ">=",
+            "value": 0.98
+          }
+        },
+        {
+          "denominator": null,
+          "metric": "top3_human_cohort",
+          "numerator": null,
+          "observed": null,
+          "reason": "human cohort: 0 of 3 speakers cover all 50 words with >= 3 held-out trials; 3 more speaker(s) x all words not recorded (owner item O-2, docs/recording-guide.md)",
+          "status": "BLOCKED",
+          "threshold": {
+            "op": ">=",
+            "value": 0.98
+          }
+        }
+      ],
+      "denominator": 1943,
+      "evidence": [
+        "artifacts/gate-phase2/confusion-synthetic.csv",
+        "artifacts/gate-phase2/confusion-human.csv",
+        "artifacts/gate-phase2/per-speaker.csv",
+        "artifacts/gate-phase2/alignments/1-correct.json",
+        "artifacts/gate-phase2/alignments/1-correct.png",
+        "artifacts/gate-phase2/alignments/2-correct.json",
+        "artifacts/gate-phase2/alignments/2-correct.png",
+        "artifacts/gate-phase2/alignments/3-correct.json",
+        "artifacts/gate-phase2/alignments/3-correct.png",
+        "artifacts/gate-phase2/alignments/4-confusion.json",
+        "artifacts/gate-phase2/alignments/4-confusion.png",
+        "artifacts/gate-phase2/alignments/5-confusion.json",
+        "artifacts/gate-phase2/alignments/5-confusion.png",
+        "artifacts/gate-phase2/alignments/6-rejection.json",
+        "artifacts/gate-phase2/alignments/6-rejection.png"
+      ],
+      "id": "SC-202",
+      "metric": "top3_synthetic",
+      "numerator": 1906,
+      "observed": 0.980957,
+      "owner_approval": false,
+      "reason": "top3_human_cohort: human cohort: 0 of 3 speakers cover all 50 words with >= 3 held-out trials; 3 more speaker(s) x all words not recorded (owner item O-2, docs/recording-guide.md)",
+      "requirements": [
+        "FR-029",
+        "FR-213",
+        "FR-222"
+      ],
+      "status": "BLOCKED",
+      "threshold": {
+        "op": ">=",
+        "value": 0.98
+      },
+      "uncertainty": {
+        "high": 0.986558,
+        "low": 0.973847,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [
+        {
+          "denominator": 308,
+          "metric": "unknown_rejection_synthetic",
+          "numerator": 142,
+          "observed": 0.461039,
+          "reason": "observed 0.461039 fails >= 0.9",
+          "status": "FAIL",
+          "threshold": {
+            "op": ">=",
+            "value": 0.9
+          }
+        },
+        {
+          "denominator": 1943,
+          "metric": "invocab_false_rejection_synthetic",
+          "numerator": 32,
+          "observed": 0.016469,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "<=",
+            "value": 0.05
+          }
+        },
+        {
+          "denominator": 267,
+          "metric": "unknown_rejection_human",
+          "numerator": 24,
+          "observed": 0.089888,
+          "reason": "observed 0.089888 fails >= 0.9",
+          "status": "FAIL",
+          "threshold": {
+            "op": ">=",
+            "value": 0.9
+          }
+        },
+        {
+          "denominator": null,
+          "metric": "invocab_false_rejection_human",
+          "numerator": null,
+          "observed": null,
+          "reason": "no human cohort in-vocabulary test recordings (owner item O-2)",
+          "status": "BLOCKED",
+          "threshold": {
+            "op": "<=",
+            "value": 0.05
+          }
+        }
+      ],
+      "denominator": 308,
+      "evidence": [
+        "artifacts/gate-phase2/tradeoff-test.csv",
+        "artifacts/gate-phase2/tradeoff-validation.csv",
+        "artifacts/gate-phase2/tradeoff.png"
+      ],
+      "id": "SC-203",
+      "metric": "unknown_rejection_synthetic",
+      "numerator": 142,
+      "observed": 0.461039,
+      "owner_approval": false,
+      "reason": "unknown_rejection_synthetic: observed 0.461039 fails >= 0.9; unknown_rejection_human: observed 0.089888 fails >= 0.9; invocab_false_rejection_human: no human cohort in-vocabulary test recordings (owner item O-2)",
+      "requirements": [
+        "FR-030",
+        "FR-205",
+        "FR-217",
+        "FR-218"
+      ],
+      "status": "FAIL",
+      "threshold": {
+        "op": ">=",
+        "value": 0.9
+      },
+      "uncertainty": {
+        "high": 0.518478,
+        "low": 0.404357,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [
+        {
+          "denominator": 945,
+          "metric": "nonspeech_crashes",
+          "numerator": 0,
+          "observed": 0,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": 0
+          }
+        },
+        {
+          "denominator": null,
+          "metric": "noise_accuracy_reported",
+          "numerator": null,
+          "observed": true,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": true
+          }
+        }
+      ],
+      "denominator": 945,
+      "evidence": [],
+      "id": "SC-204",
+      "metric": "nonspeech_crashes",
+      "numerator": 0,
+      "observed": 0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-030",
+        "FR-205",
+        "FR-216",
+        "FR-217"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 0
+      },
+      "uncertainty": {
+        "high": 0.003896,
+        "low": 0.0,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [
+        {
+          "denominator": 3197,
+          "metric": "results_complete_rate",
+          "numerator": 3197,
+          "observed": 1.0,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": 1.0
+          }
+        },
+        {
+          "denominator": null,
+          "metric": "offline_e2e_passed",
+          "numerator": null,
+          "observed": true,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": true
+          }
+        },
+        {
+          "denominator": 1,
+          "metric": "dictionary_builds_identical",
+          "numerator": 1,
+          "observed": true,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": true
+          }
+        }
+      ],
+      "denominator": 3197,
+      "evidence": [
+        "artifacts/gate-phase2/recognition-trace.jsonl"
+      ],
+      "id": "SC-205",
+      "metric": "results_complete_rate",
+      "numerator": 3197,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-031",
+        "FR-032",
+        "FR-209",
+        "FR-213",
+        "FR-221"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.998847,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 100,
+      "evidence": [],
+      "id": "SC-206",
+      "metric": "latency_ms_p95",
+      "numerator": null,
+      "observed": 462.438,
+      "owner_approval": false,
+      "reason": "non-gating (would be PASS)",
+      "requirements": [
+        "FR-221"
+      ],
+      "status": "INFO",
+      "threshold": {
+        "op": "<=",
+        "value": 2000.0
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [
+        {
+          "denominator": 20,
+          "metric": "recognition_repeat_identical_rate",
+          "numerator": 20,
+          "observed": 1.0,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": 1.0
+          }
+        },
+        {
+          "denominator": 1,
+          "metric": "dictionary_builds_identical",
+          "numerator": 1,
+          "observed": true,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": true
+          }
+        }
+      ],
+      "denominator": 20,
+      "evidence": [
+        "artifacts/gate-phase2/dictionary-reproducibility.json"
+      ],
+      "id": "SC-207",
+      "metric": "recognition_repeat_identical_rate",
+      "numerator": 20,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-209",
+        "FR-215"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.831567,
+        "method": "clopper_pearson_95",
+        "small_sample": true
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 3197,
+      "evidence": [
+        "artifacts/gate-phase2/recognition-trace.jsonl"
+      ],
+      "id": "SC-208",
+      "metric": "formal_results_trace_clean_rate",
+      "numerator": 3197,
+      "observed": 1.0,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-033",
+        "FR-208",
+        "FR-214"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": 1.0
+      },
+      "uncertainty": {
+        "high": 1.0,
+        "low": 0.998847,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [
+        {
+          "denominator": 16,
+          "metric": "baselines_reported",
+          "numerator": null,
+          "observed": true,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": true
+          }
+        },
+        {
+          "denominator": null,
+          "metric": "representations_compared",
+          "numerator": null,
+          "observed": 4,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": ">=",
+            "value": 4
+          }
+        }
+      ],
+      "denominator": 16,
+      "evidence": [
+        "fixtures/signals"
+      ],
+      "id": "SC-073",
+      "metric": "baselines_reported",
+      "numerator": null,
+      "observed": true,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-009",
+        "FR-025",
+        "FR-027",
+        "FR-219",
+        "FR-220"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": true
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [
+        {
+          "denominator": null,
+          "metric": "resources_reported",
+          "numerator": null,
+          "observed": true,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": true
+          }
+        },
+        {
+          "denominator": null,
+          "metric": "max_regression_ratio",
+          "numerator": null,
+          "observed": 1.012767,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "<=",
+            "value": 1.1
+          }
+        },
+        {
+          "denominator": null,
+          "metric": "recognition_latency_reported",
+          "numerator": null,
+          "observed": true,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "==",
+            "value": true
+          }
+        },
+        {
+          "denominator": null,
+          "metric": "max_recognition_regression_ratio",
+          "numerator": null,
+          "observed": 0.787104,
+          "reason": null,
+          "status": "PASS",
+          "threshold": {
+            "op": "<=",
+            "value": 1.1
+          }
+        }
+      ],
+      "denominator": null,
+      "evidence": [
+        "benchmarks/reference-machine.toml"
+      ],
+      "id": "SC-074",
+      "metric": "resources_reported",
+      "numerator": null,
+      "observed": true,
+      "owner_approval": false,
+      "reason": null,
+      "requirements": [
+        "FR-057"
+      ],
+      "status": "PASS",
+      "threshold": {
+        "op": "==",
+        "value": true
+      },
+      "uncertainty": null
+    },
+    {
+      "checks": [
+        {
+          "denominator": 300,
+          "metric": "top1_synthetic_unseen",
+          "numerator": 180,
+          "observed": 0.6,
+          "reason": "observed 0.6 fails >= 0.95",
+          "status": "FAIL",
+          "threshold": {
+            "op": ">=",
+            "value": 0.95
+          }
+        },
+        {
+          "denominator": 300,
+          "metric": "top3_synthetic_unseen",
+          "numerator": 244,
+          "observed": 0.813333,
+          "reason": "observed 0.813333 fails >= 0.98",
+          "status": "FAIL",
+          "threshold": {
+            "op": ">=",
+            "value": 0.98
+          }
+        },
+        {
+          "denominator": 80,
+          "metric": "unknown_rejection_synthetic_unseen",
+          "numerator": 54,
+          "observed": 0.675,
+          "reason": "observed 0.675 fails >= 0.9",
+          "status": "FAIL",
+          "threshold": {
+            "op": ">=",
+            "value": 0.9
+          }
+        }
+      ],
+      "denominator": 300,
+      "evidence": [
+        "artifacts/gate-phase2/confusion-synthetic.csv",
+        "artifacts/gate-phase2/confusion-human.csv",
+        "artifacts/gate-phase2/per-speaker.csv",
+        "artifacts/gate-phase2/alignments/1-correct.json",
+        "artifacts/gate-phase2/alignments/1-correct.png",
+        "artifacts/gate-phase2/alignments/2-correct.json",
+        "artifacts/gate-phase2/alignments/2-correct.png",
+        "artifacts/gate-phase2/alignments/3-correct.json",
+        "artifacts/gate-phase2/alignments/3-correct.png",
+        "artifacts/gate-phase2/alignments/4-confusion.json",
+        "artifacts/gate-phase2/alignments/4-confusion.png",
+        "artifacts/gate-phase2/alignments/5-confusion.json",
+        "artifacts/gate-phase2/alignments/5-confusion.png",
+        "artifacts/gate-phase2/alignments/6-rejection.json",
+        "artifacts/gate-phase2/alignments/6-rejection.png"
+      ],
+      "id": "FR-224-unseen-voices",
+      "metric": "top1_synthetic_unseen",
+      "numerator": 180,
+      "observed": 0.6,
+      "owner_approval": false,
+      "reason": "non-gating (would be FAIL); top1_synthetic_unseen: observed 0.6 fails >= 0.95; top3_synthetic_unseen: observed 0.813333 fails >= 0.98; unknown_rejection_synthetic_unseen: observed 0.675 fails >= 0.9",
+      "requirements": [
+        "FR-224"
+      ],
+      "status": "INFO",
+      "threshold": {
+        "op": ">=",
+        "value": 0.95
+      },
+      "uncertainty": {
+        "high": 0.655871,
+        "low": 0.542134,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [],
+      "denominator": 299,
+      "evidence": [
+        "artifacts/gate-phase2/confusion-synthetic.csv",
+        "artifacts/gate-phase2/confusion-human.csv",
+        "artifacts/gate-phase2/per-speaker.csv",
+        "artifacts/gate-phase2/alignments/1-correct.json",
+        "artifacts/gate-phase2/alignments/1-correct.png",
+        "artifacts/gate-phase2/alignments/2-correct.json",
+        "artifacts/gate-phase2/alignments/2-correct.png",
+        "artifacts/gate-phase2/alignments/3-correct.json",
+        "artifacts/gate-phase2/alignments/3-correct.png",
+        "artifacts/gate-phase2/alignments/4-confusion.json",
+        "artifacts/gate-phase2/alignments/4-confusion.png",
+        "artifacts/gate-phase2/alignments/5-confusion.json",
+        "artifacts/gate-phase2/alignments/5-confusion.png",
+        "artifacts/gate-phase2/alignments/6-rejection.json",
+        "artifacts/gate-phase2/alignments/6-rejection.png"
+      ],
+      "id": "SC-201-supplementary",
+      "metric": "top1_human_supplementary",
+      "numerator": 234,
+      "observed": 0.782609,
+      "owner_approval": false,
+      "reason": "non-gating (would be FAIL); top1_human_supplementary: observed 0.782609 fails >= 0.95",
+      "requirements": [
+        "FR-202",
+        "FR-206"
+      ],
+      "status": "INFO",
+      "threshold": {
+        "op": ">=",
+        "value": 0.95
+      },
+      "uncertainty": {
+        "high": 0.828027,
+        "low": 0.731493,
+        "method": "clopper_pearson_95",
+        "small_sample": false
+      }
+    },
+    {
+      "checks": [],
+      "denominator": null,
+      "evidence": [
+        "artifacts/gate-phase2/representation-comparison.md"
+      ],
+      "id": "R2-012-serialisation",
+      "metric": "serialisation_differences",
+      "numerator": null,
+      "observed": 0,
+      "owner_approval": false,
+      "reason": "non-gating (would be PASS)",
+      "requirements": [
+        "FR-220"
+      ],
+      "status": "INFO",
+      "threshold": {
+        "op": "==",
+        "value": 0
+      },
+      "uncertainty": null
+    }
+  ],
+  "environment": {
+    "blas": {
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.237.2"
+      },
+      "lapack": {
+        "name": "scipy-openblas",
+        "version": "0.3.34.237.2"
+      }
+    },
+    "cpu_model": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+    "cssimg_commit": "876c7ce6361732a84136ca0c8383f298a4b4682e",
+    "dotnet_version": "11.0.100",
+    "env_fingerprint_id": "sha256:cd9fa29dce91ca84bcd6cf3ee9ef1009ad0866153a9c53991ab246fc77f369bb",
+    "env_id": "sha256:cd9fa29dce91ca84bcd6cf3ee9ef1009ad0866153a9c53991ab246fc77f369bb",
+    "espeak_ng_version": "eSpeak NG text-to-speech: 1.52.0  Data at: C:\\Program Files\\eSpeak NG\\/espeak-ng-data",
+    "lock_sha256": "sha256:b62204ea22fb4d7e001d753b8df2dabcfe29bc7c911ec4ac5ab2aecc7607d714",
+    "logical_cores": 8,
+    "machine": "AMD64",
+    "numpy_version": "2.5.5",
+    "os": "Windows",
+    "os_release": "11",
+    "piper_version": "piper 1.9.0",
+    "python_implementation": "CPython",
+    "python_version": "3.14.6",
+    "ram_bytes": 33847832576,
+    "scipy_version": "1.18.1",
+    "threads_used": 1
+  },
+  "failures": [
+    {
+      "id": "SC-203",
+      "reason": "unknown_rejection_synthetic: observed 0.461039 fails >= 0.9; unknown_rejection_human: observed 0.089888 fails >= 0.9; invocab_false_rejection_human: no human cohort in-vocabulary test recordings (owner item O-2)",
+      "status": "FAIL"
+    }
+  ],
+  "feature_config": {
+    "id": "pare-logmel-ref-v1",
+    "sha256": "sha256:7099c9cb3da8c005b22109279587ddc79c8974257ce7d7f5c52512650e0d2af2"
+  },
+  "gate_id": "phase2",
+  "gate_sha256": "sha256:cc75b43e2b72e2f0e63a83ed5d10b0fc05ab8fc5b6d3ed6bb05b3c190d0b8380",
+  "gate_version": "1.0.0",
+  "generated_at": "2026-12-06T13:09:47Z",
+  "known_weaknesses": [
+    "clip-399-samples.wav: PXR (461 B) is not smaller than float32 (320 B)",
+    "clip-399-samples.wav: PXR encode+verify is slower than feature extraction",
+    "clip-400-samples.wav: PXR (461 B) is not smaller than float32 (320 B)",
+    "clip-400-samples.wav: PXR encode+verify is slower than feature extraction",
+    "clip-561-samples.wav: PXR (1373 B) is not smaller than float32 (960 B)",
+    "clip-561-samples.wav: PXR encode+verify is slower than feature extraction",
+    "impulse-0.5s.wav: PXR encode+verify is slower than feature extraction",
+    "sweep-100-7000hz-2s.wav: PXR encode+verify is slower than feature extraction",
+    "tone-1000hz-1s.wav: PXR encode+verify is slower than feature extraction",
+    "tone-2000hz-1s.wav: PXR encode+verify is slower than feature extraction",
+    "two-tone-440-3000hz.wav: PXR encode+verify is slower than feature extraction",
+    "quantization to 8 bits is lossy: mean in-range error is reported per fixture; PXR does not preserve the waveform",
+    "SC-201-human BLOCKED: top1_human_cohort: human cohort: 0 of 3 speakers cover all 50 words with >= 3 held-out trials; 3 more speaker(s) x all words not recorded (owner item O-2, docs/recording-guide.md)",
+    "SC-202 BLOCKED: top3_human_cohort: human cohort: 0 of 3 speakers cover all 50 words with >= 3 held-out trials; 3 more speaker(s) x all words not recorded (owner item O-2, docs/recording-guide.md)",
+    "SC-203 FAIL: unknown_rejection_synthetic: observed 0.461039 fails >= 0.9; unknown_rejection_human: observed 0.089888 fails >= 0.9; invocab_false_rejection_human: no human cohort in-vocabulary test recordings (owner item O-2)"
+  ],
+  "manifests": [
+    {
+      "id": "fixtures/signals/expected.json",
+      "sha256": "sha256:c3e9fd9bae5711303ac68e78a2674b876cb586bd46ebda24851962db1d2ebd4f"
+    },
+    {
+      "id": "fixtures/wav-malformed/manifest.json",
+      "sha256": "sha256:006a91ac8fcf219435c3812b86433f9ea5ae50067e73b3e34559c6b057d4b074"
+    },
+    {
+      "id": "fixtures/pxr-golden/provenance.json",
+      "sha256": "sha256:186ea834f657e58f2a94de60d8e9ab6175b7eef3a01a62856de2f080559cfde9"
+    },
+    {
+      "id": "configs/corpus/smoke-words.manifest.toml",
+      "sha256": "sha256:f4c907e18dc50b75d7935d231f7a12847f37b4b02df7768fc382b177a44433cf"
+    }
+  ],
+  "owner_approval": {
+    "approved_by": null,
+    "date": null,
+    "decision": null
+  },
+  "phase": 2,
+  "phase2": {
+    "corpus": "formal",
+    "figures": [
+      "artifacts/gate-phase2/alignments/1-correct.json",
+      "artifacts/gate-phase2/alignments/1-correct.png",
+      "artifacts/gate-phase2/alignments/2-correct.json",
+      "artifacts/gate-phase2/alignments/2-correct.png",
+      "artifacts/gate-phase2/alignments/3-correct.json",
+      "artifacts/gate-phase2/alignments/3-correct.png",
+      "artifacts/gate-phase2/alignments/4-confusion.json",
+      "artifacts/gate-phase2/alignments/4-confusion.png",
+      "artifacts/gate-phase2/alignments/5-confusion.json",
+      "artifacts/gate-phase2/alignments/5-confusion.png",
+      "artifacts/gate-phase2/alignments/6-rejection.json",
+      "artifacts/gate-phase2/alignments/6-rejection.png",
+      "artifacts/gate-phase2/confusion-human.csv",
+      "artifacts/gate-phase2/confusion-synthetic.csv",
+      "artifacts/gate-phase2/dictionary-reproducibility.json",
+      "artifacts/gate-phase2/per-speaker.csv",
+      "artifacts/gate-phase2/recognition-trace.jsonl",
+      "artifacts/gate-phase2/representation-comparison.md",
+      "artifacts/gate-phase2/tradeoff-test.csv",
+      "artifacts/gate-phase2/tradeoff-validation.csv",
+      "artifacts/gate-phase2/tradeoff.png"
+    ],
+    "human_coverage": {
+      "cohort_gaps": {},
+      "cohort_speakers_covering": [],
+      "supplementary_per_word": {
+        "backward": {
+          "n": 9,
+          "top1": 1.0
+        },
+        "bed": {
+          "n": 9,
+          "top1": 0.777778
+        },
+        "bird": {
+          "n": 4,
+          "top1": 0.0
+        },
+        "cat": {
+          "n": 6,
+          "top1": 0.5
+        },
+        "dog": {
+          "n": 9,
+          "top1": 0.888889
+        },
+        "down": {
+          "n": 9,
+          "top1": 0.777778
+        },
+        "eight": {
+          "n": 9,
+          "top1": 0.555556
+        },
+        "five": {
+          "n": 9,
+          "top1": 1.0
+        },
+        "follow": {
+          "n": 9,
+          "top1": 1.0
+        },
+        "forward": {
+          "n": 9,
+          "top1": 0.555556
+        },
+        "four": {
+          "n": 9,
+          "top1": 0.888889
+        },
+        "go": {
+          "n": 9,
+          "top1": 0.666667
+        },
+        "happy": {
+          "n": 7,
+          "top1": 0.428571
+        },
+        "house": {
+          "n": 9,
+          "top1": 0.888889
+        },
+        "learn": {
+          "n": 9,
+          "top1": 0.777778
+        },
+        "left": {
+          "n": 9,
+          "top1": 0.666667
+        },
+        "marvin": {
+          "n": 3,
+          "top1": 0.666667
+        },
+        "nine": {
+          "n": 9,
+          "top1": 0.777778
+        },
+        "no": {
+          "n": 9,
+          "top1": 0.888889
+        },
+        "off": {
+          "n": 9,
+          "top1": 0.555556
+        },
+        "on": {
+          "n": 9,
+          "top1": 0.222222
+        },
+        "one": {
+          "n": 9,
+          "top1": 0.888889
+        },
+        "right": {
+          "n": 9,
+          "top1": 1.0
+        },
+        "seven": {
+          "n": 9,
+          "top1": 0.888889
+        },
+        "sheila": {
+          "n": 9,
+          "top1": 0.888889
+        },
+        "six": {
+          "n": 9,
+          "top1": 1.0
+        },
+        "stop": {
+          "n": 9,
+          "top1": 1.0
+        },
+        "three": {
+          "n": 9,
+          "top1": 0.666667
+        },
+        "tree": {
+          "n": 9,
+          "top1": 0.555556
+        },
+        "two": {
+          "n": 9,
+          "top1": 1.0
+        },
+        "up": {
+          "n": 9,
+          "top1": 0.444444
+        },
+        "visual": {
+          "n": 9,
+          "top1": 1.0
+        },
+        "wow": {
+          "n": 9,
+          "top1": 0.888889
+        },
+        "yes": {
+          "n": 9,
+          "top1": 1.0
+        },
+        "zero": {
+          "n": 9,
+          "top1": 1.0
+        }
+      },
+      "synthetic_voices_covering": [
+        "piper-aru-s0",
+        "piper-hifi-tts-92",
+        "piper-joe",
+        "piper-john",
+        "piper-kristin",
+        "piper-ljspeech",
+        "piper-mike",
+        "piper-norman",
+        "piper-northern-english-male",
+        "piper-sam",
+        "piper-vctk-s0",
+        "piper-vctk-s1"
+      ]
+    },
+    "noise": {
+      "top1_synthetic_bg10db": {
+        "denominator": 1943,
+        "numerator": 185,
+        "observed": 0.095214,
+        "reason": null,
+        "skipped_mandatory": 0,
+        "status": "ok"
+      },
+      "top1_synthetic_clean": {
+        "denominator": 1943,
+        "numerator": 1854,
+        "observed": 0.954195,
+        "reason": null,
+        "skipped_mandatory": 0,
+        "status": "ok"
+      },
+      "top1_synthetic_white10db": {
+        "denominator": 1943,
+        "numerator": 131,
+        "observed": 0.067422,
+        "reason": null,
+        "skipped_mandatory": 0,
+        "status": "ok"
+      }
+    },
+    "per_speaker": [
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.422222",
+        "n_invocab": "45",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-0132a06d",
+        "top1": "0.555556",
+        "top3": "0.733333",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.133333",
+        "n_invocab": "30",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-0137b3f4",
+        "top1": "0.900000",
+        "top3": "0.933333",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.111111",
+        "n_invocab": "45",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-017c4098",
+        "top1": "0.911111",
+        "top3": "0.955556",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.083333",
+        "n_invocab": "12",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-01bb6a2a",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.333333",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-02746d24",
+        "top1": "0.333333",
+        "top3": "0.666667",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.205128",
+        "n_invocab": "39",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-02ade946",
+        "top1": "0.820513",
+        "top3": "0.897436",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "1.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-0397ecda",
+        "top1": "0.666667",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-042a8dde",
+        "top1": "0.333333",
+        "top3": "0.666667",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.133333",
+        "n_invocab": "30",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-050170cb",
+        "top1": "0.866667",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.500000",
+        "n_invocab": "6",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-0585b66d",
+        "top1": "0.833333",
+        "top3": "0.833333",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.166667",
+        "n_invocab": "6",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-067f61e2",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "6",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-06f6c194",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "1.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-161fcca8",
+        "top1": "0.000000",
+        "top3": "0.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-16db1582",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-18c54a68",
+        "top1": "0.666667",
+        "top3": "0.666667",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.333333",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-23059a35",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.333333",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-257e17e0",
+        "top1": "0.666667",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-3852fca2",
+        "top1": "0.666667",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-3a789a0d",
+        "top1": "0.666667",
+        "top3": "0.666667",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-3ffa3457",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.666667",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-43691f67",
+        "top1": "0.000000",
+        "top3": "0.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-4c7c95de",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.666667",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-4ca37738",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-5628d7b7",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-57376a4c",
+        "top1": "0.666667",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-5b1db3ee",
+        "top1": "0.666667",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.333333",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-7a5530c9",
+        "top1": "0.666667",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.333333",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-826268f8",
+        "top1": "0.000000",
+        "top3": "0.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.333333",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-86648261",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.666667",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-893705bb",
+        "top1": "0.333333",
+        "top3": "0.333333",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-94e6864f",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "1.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-9d32f10a",
+        "top1": "0.333333",
+        "top3": "0.333333",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-a1a59b72",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.500000",
+        "n_invocab": "2",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-c50f55b8",
+        "top1": "0.500000",
+        "top3": "0.500000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-dec73123",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "3",
+        "n_unknown": "0",
+        "source": "human_supplementary",
+        "speaker": "sc-f428ca69",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": ""
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "",
+        "n_invocab": "0",
+        "n_unknown": "64",
+        "source": "real_noise",
+        "speaker": "real-noise-doingthedishes",
+        "top1": "",
+        "top3": "",
+        "unknown_rejection": "0.031250"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "",
+        "n_invocab": "0",
+        "n_unknown": "41",
+        "source": "real_noise",
+        "speaker": "real-noise-dudemiaowing",
+        "top1": "",
+        "top3": "",
+        "unknown_rejection": "0.536585"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "",
+        "n_invocab": "0",
+        "n_unknown": "41",
+        "source": "real_noise",
+        "speaker": "real-noise-exercisebike",
+        "top1": "",
+        "top3": "",
+        "unknown_rejection": "0.000000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "",
+        "n_invocab": "0",
+        "n_unknown": "40",
+        "source": "real_noise",
+        "speaker": "real-noise-pinknoise",
+        "top1": "",
+        "top3": "",
+        "unknown_rejection": "0.000000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "",
+        "n_invocab": "0",
+        "n_unknown": "41",
+        "source": "real_noise",
+        "speaker": "real-noise-runningtap",
+        "top1": "",
+        "top3": "",
+        "unknown_rejection": "0.000000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "",
+        "n_invocab": "0",
+        "n_unknown": "40",
+        "source": "real_noise",
+        "speaker": "real-noise-whitenoise",
+        "top1": "",
+        "top3": "",
+        "unknown_rejection": "0.000000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "143",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "espeak-en-us",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": "1.000000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-aru-s0",
+        "top1": "0.986667",
+        "top3": "1.000000",
+        "unknown_rejection": "0.000000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.033333",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-hifi-tts-92",
+        "top1": "0.953333",
+        "top3": "0.973333",
+        "unknown_rejection": "0.850000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-joe",
+        "top1": "0.980000",
+        "top3": "0.993333",
+        "unknown_rejection": "0.150000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.013333",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-john",
+        "top1": "0.993333",
+        "top3": "0.993333",
+        "unknown_rejection": "0.350000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-kristin",
+        "top1": "0.986667",
+        "top3": "1.000000",
+        "unknown_rejection": "0.550000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.006667",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-ljspeech",
+        "top1": "0.940000",
+        "top3": "0.986667",
+        "unknown_rejection": "0.650000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-mike",
+        "top1": "1.000000",
+        "top3": "1.000000",
+        "unknown_rejection": "0.050000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.133333",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-norman",
+        "top1": "0.853333",
+        "top3": "0.893333",
+        "unknown_rejection": "0.850000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-northern-english-male",
+        "top1": "0.986667",
+        "top3": "1.000000",
+        "unknown_rejection": "0.400000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.000000",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-sam",
+        "top1": "0.993333",
+        "top3": "1.000000",
+        "unknown_rejection": "0.400000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.013333",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-vctk-s0",
+        "top1": "0.873333",
+        "top3": "0.960000",
+        "unknown_rejection": "0.300000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.013333",
+        "n_invocab": "150",
+        "n_unknown": "20",
+        "source": "synthetic",
+        "speaker": "piper-vctk-s1",
+        "top1": "0.860000",
+        "top3": "0.953333",
+        "unknown_rejection": "0.700000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "",
+        "n_invocab": "0",
+        "n_unknown": "48",
+        "source": "synthetic",
+        "speaker": "synthetic-noise",
+        "top1": "",
+        "top3": "",
+        "unknown_rejection": "0.354167"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.100000",
+        "n_invocab": "150",
+        "n_unknown": "40",
+        "source": "synthetic_unseen",
+        "speaker": "piper-aru-s2",
+        "top1": "0.513333",
+        "top3": "0.813333",
+        "unknown_rejection": "0.600000"
+      },
+      {
+        "condition": "clean",
+        "invocab_false_rejection": "0.046667",
+        "n_invocab": "150",
+        "n_unknown": "40",
+        "source": "synthetic_unseen",
+        "speaker": "piper-vctk-s3",
+        "top1": "0.686667",
+        "top3": "0.813333",
+        "unknown_rejection": "0.750000"
+      }
+    ],
+    "rejection": {
+      "operating_point": {
+        "invocab_false_rejection": {
+          "ci95": [
+            0.022783,
+            0.081835
+          ],
+          "ci95_wilson": [
+            0.036404,
+            0.053469
+          ],
+          "denominator": 2242,
+          "name": "invocab_false_rejection",
+          "numerator": 99,
+          "value": 0.044157
+        },
+        "population": "clean condition, every source except synthetic_unseen",
+        "tau_distance": 73.4352905341981,
+        "tau_margin": 0.0,
+        "unknown_rejection": {
+          "ci95": [
+            0.167711,
+            0.440768
+          ],
+          "ci95_wilson": [
+            0.253155,
+            0.327041
+          ],
+          "denominator": 575,
+          "name": "unknown_rejection",
+          "numerator": 166,
+          "value": 0.288696
+        }
+      },
+      "rule": {
+        "content_sha256": "sha256:da733e382685c990648baf2e42eaf3f178f575efa7039ebc83e5de356bcb0bf8",
+        "fit_report": {
+          "invocab_nonrecognised_rate": 0.07582260371959942,
+          "n_correct_top1": 1214,
+          "n_invocab": 1398,
+          "n_trials": 1838,
+          "n_unknown": 440,
+          "target_met": false,
+          "unknown_rejection_rate": 0.425
+        },
+        "tau_distance": 73.4352905341981,
+        "tau_margin": 0.0
+      },
+      "unknown_by_source": {
+        "real_noise": {
+          "n": 267,
+          "not_recognised": 24
+        },
+        "synthetic": {
+          "n": 308,
+          "not_recognised": 142
+        },
+        "synthetic_unseen": {
+          "n": 80,
+          "not_recognised": 54
+        }
+      }
+    },
+    "representation_names": [
+      "primary:pxr",
+      "ablation:quantized-float",
+      "baseline:float-logmel",
+      "baseline:waveform"
+    ],
+    "representations": [
+      {
+        "ci95": [
+          [
+            0.681152,
+            0.859121
+          ],
+          [
+            0.681152,
+            0.859121
+          ],
+          [
+            0.681152,
+            0.859121
+          ],
+          [
+            0.220204,
+            0.390535
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.732431,
+            0.825617
+          ],
+          [
+            0.732431,
+            0.825617
+          ],
+          [
+            0.732431,
+            0.825617
+          ],
+          [
+            0.254947,
+            0.358712
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 299,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.478261
+        ],
+        "metric": "top1",
+        "source": "human_supplementary",
+        "values": [
+          0.782609,
+          0.782609,
+          0.782609,
+          0.304348
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.79486,
+            0.928805
+          ],
+          [
+            0.79486,
+            0.928805
+          ],
+          [
+            0.79486,
+            0.928805
+          ],
+          [
+            0.372661,
+            0.606342
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.826658,
+            0.903096
+          ],
+          [
+            0.826658,
+            0.903096
+          ],
+          [
+            0.826658,
+            0.903096
+          ],
+          [
+            0.432145,
+            0.544741
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 299,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.381271
+        ],
+        "metric": "top3",
+        "source": "human_supplementary",
+        "values": [
+          0.869565,
+          0.869565,
+          0.869565,
+          0.488294
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.152606,
+            0.312
+          ],
+          [
+            0.152606,
+            0.312
+          ],
+          [
+            0.152606,
+            0.312
+          ],
+          [
+            0.082351,
+            0.184549
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.180488,
+            0.274673
+          ],
+          [
+            0.180488,
+            0.274673
+          ],
+          [
+            0.180488,
+            0.274673
+          ],
+          [
+            0.094011,
+            0.169631
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 299,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.09699
+        ],
+        "metric": "invocab_false_rejection",
+        "source": "human_supplementary",
+        "values": [
+          0.22408,
+          0.22408,
+          0.22408,
+          0.12709
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.555252,
+            0.780143
+          ],
+          [
+            0.555252,
+            0.780143
+          ],
+          [
+            0.555252,
+            0.780143
+          ],
+          [
+            0.197515,
+            0.34573
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.627473,
+            0.732451
+          ],
+          [
+            0.627473,
+            0.732451
+          ],
+          [
+            0.627473,
+            0.732451
+          ],
+          [
+            0.220562,
+            0.320452
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 299,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.414715
+        ],
+        "metric": "recognised_and_correct",
+        "source": "human_supplementary",
+        "values": [
+          0.682274,
+          0.682274,
+          0.682274,
+          0.267559
+        ]
+      },
+      {
+        "ci95": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "ci95_wilson": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "condition": "clean",
+        "denominator": 0,
+        "difference_from_first": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "metric": "unknown_rejection",
+        "source": "human_supplementary",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "ci95": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "ci95_wilson": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "condition": "clean",
+        "denominator": 0,
+        "difference_from_first": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "metric": "top1",
+        "source": "real_noise",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "ci95": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "ci95_wilson": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "condition": "clean",
+        "denominator": 0,
+        "difference_from_first": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "metric": "top3",
+        "source": "real_noise",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "ci95": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "ci95_wilson": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "condition": "clean",
+        "denominator": 0,
+        "difference_from_first": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "metric": "invocab_false_rejection",
+        "source": "real_noise",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "ci95": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "ci95_wilson": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "condition": "clean",
+        "denominator": 0,
+        "difference_from_first": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "metric": "recognised_and_correct",
+        "source": "real_noise",
+        "values": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.0,
+            0.269388
+          ],
+          [
+            0.0,
+            0.269388
+          ],
+          [
+            0.0,
+            0.269388
+          ],
+          [
+            0.419753,
+            0.95102
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.061148,
+            0.130261
+          ],
+          [
+            0.061148,
+            0.130261
+          ],
+          [
+            0.061148,
+            0.130261
+          ],
+          [
+            0.681966,
+            0.786943
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 267,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          0.64794
+        ],
+        "metric": "unknown_rejection",
+        "source": "real_noise",
+        "values": [
+          0.089888,
+          0.089888,
+          0.089888,
+          0.737828
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.924338,
+            0.980821
+          ],
+          [
+            0.924338,
+            0.980821
+          ],
+          [
+            0.924338,
+            0.980821
+          ],
+          [
+            0.415781,
+            0.583591
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.943969,
+            0.962628
+          ],
+          [
+            0.943969,
+            0.962628
+          ],
+          [
+            0.943969,
+            0.962628
+          ],
+          [
+            0.481643,
+            0.526062
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 1943,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.450335
+        ],
+        "metric": "top1",
+        "source": "synthetic",
+        "values": [
+          0.954195,
+          0.954195,
+          0.954195,
+          0.50386
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.963586,
+            0.994339
+          ],
+          [
+            0.963586,
+            0.994339
+          ],
+          [
+            0.963586,
+            0.994339
+          ],
+          [
+            0.64049,
+            0.81998
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.973863,
+            0.986153
+          ],
+          [
+            0.973863,
+            0.986153
+          ],
+          [
+            0.973863,
+            0.986153
+          ],
+          [
+            0.716449,
+            0.755598
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 1943,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.244467
+        ],
+        "metric": "top3",
+        "source": "synthetic",
+        "values": [
+          0.980957,
+          0.980957,
+          0.980957,
+          0.73649
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.003099,
+            0.037949
+          ],
+          [
+            0.003099,
+            0.037949
+          ],
+          [
+            0.003099,
+            0.037949
+          ],
+          [
+            0.003099,
+            0.045266
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.01169,
+            0.023157
+          ],
+          [
+            0.01169,
+            0.023157
+          ],
+          [
+            0.01169,
+            0.023157
+          ],
+          [
+            0.016031,
+            0.029088
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 1943,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          0.005147
+        ],
+        "metric": "invocab_false_rejection",
+        "source": "synthetic",
+        "values": [
+          0.016469,
+          0.016469,
+          0.016469,
+          0.021616
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.911258,
+            0.979859
+          ],
+          [
+            0.911258,
+            0.979859
+          ],
+          [
+            0.911258,
+            0.979859
+          ],
+          [
+            0.407167,
+            0.576924
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.937234,
+            0.957035
+          ],
+          [
+            0.937234,
+            0.957035
+          ],
+          [
+            0.937234,
+            0.957035
+          ],
+          [
+            0.474452,
+            0.518871
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 1943,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.451364
+        ],
+        "metric": "recognised_and_correct",
+        "source": "synthetic",
+        "values": [
+          0.948019,
+          0.948019,
+          0.948019,
+          0.496655
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.324669,
+            0.617857
+          ],
+          [
+            0.324669,
+            0.617857
+          ],
+          [
+            0.324669,
+            0.617857
+          ],
+          [
+            0.003571,
+            0.208791
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.406191,
+            0.516847
+          ],
+          [
+            0.406191,
+            0.516847
+          ],
+          [
+            0.406191,
+            0.516847
+          ],
+          [
+            0.060945,
+            0.124538
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 308,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.373377
+        ],
+        "metric": "unknown_rejection",
+        "source": "synthetic",
+        "values": [
+          0.461039,
+          0.461039,
+          0.461039,
+          0.087662
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.513333,
+            0.686667
+          ],
+          [
+            0.513333,
+            0.686667
+          ],
+          [
+            0.513333,
+            0.686667
+          ],
+          [
+            0.126667,
+            0.126667
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.543637,
+            0.653835
+          ],
+          [
+            0.543637,
+            0.653835
+          ],
+          [
+            0.543637,
+            0.653835
+          ],
+          [
+            0.093692,
+            0.169081
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 300,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.473333
+        ],
+        "metric": "top1",
+        "source": "synthetic_unseen",
+        "values": [
+          0.6,
+          0.6,
+          0.6,
+          0.126667
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.813333,
+            0.813333
+          ],
+          [
+            0.813333,
+            0.813333
+          ],
+          [
+            0.813333,
+            0.813333
+          ],
+          [
+            0.226667,
+            0.3
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.765381,
+            0.853363
+          ],
+          [
+            0.765381,
+            0.853363
+          ],
+          [
+            0.765381,
+            0.853363
+          ],
+          [
+            0.216712,
+            0.31594
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 300,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.55
+        ],
+        "metric": "top3",
+        "source": "synthetic_unseen",
+        "values": [
+          0.813333,
+          0.813333,
+          0.813333,
+          0.263333
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.046667,
+            0.1
+          ],
+          [
+            0.046667,
+            0.1
+          ],
+          [
+            0.046667,
+            0.1
+          ],
+          [
+            0.0,
+            0.133333
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.048924,
+            0.108531
+          ],
+          [
+            0.048924,
+            0.108531
+          ],
+          [
+            0.048924,
+            0.108531
+          ],
+          [
+            0.043568,
+            0.100723
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 300,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.006666
+        ],
+        "metric": "invocab_false_rejection",
+        "source": "synthetic_unseen",
+        "values": [
+          0.073333,
+          0.073333,
+          0.073333,
+          0.066667
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.493333,
+            0.673333
+          ],
+          [
+            0.493333,
+            0.673333
+          ],
+          [
+            0.493333,
+            0.673333
+          ],
+          [
+            0.113333,
+            0.126667
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.526836,
+            0.637724
+          ],
+          [
+            0.526836,
+            0.637724
+          ],
+          [
+            0.526836,
+            0.637724
+          ],
+          [
+            0.087951,
+            0.161658
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 300,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.463333
+        ],
+        "metric": "recognised_and_correct",
+        "source": "synthetic_unseen",
+        "values": [
+          0.583333,
+          0.583333,
+          0.583333,
+          0.12
+        ]
+      },
+      {
+        "ci95": [
+          [
+            0.6,
+            0.75
+          ],
+          [
+            0.6,
+            0.75
+          ],
+          [
+            0.6,
+            0.75
+          ],
+          [
+            0.0,
+            0.025
+          ]
+        ],
+        "ci95_wilson": [
+          [
+            0.566405,
+            0.767558
+          ],
+          [
+            0.566405,
+            0.767558
+          ],
+          [
+            0.566405,
+            0.767558
+          ],
+          [
+            0.00221,
+            0.067463
+          ]
+        ],
+        "condition": "clean",
+        "denominator": 80,
+        "difference_from_first": [
+          0.0,
+          0.0,
+          0.0,
+          -0.6625
+        ],
+        "metric": "unknown_rejection",
+        "source": "synthetic_unseen",
+        "values": [
+          0.675,
+          0.675,
+          0.675,
+          0.0125
+        ]
+      }
+    ],
+    "top_confusions": [
+      {
+        "count": 5,
+        "source": "synthetic",
+        "top1": "-",
+        "truth": "up"
+      },
+      {
+        "count": 5,
+        "source": "synthetic",
+        "top1": "sip",
+        "truth": "zip"
+      },
+      {
+        "count": 4,
+        "source": "human_supplementary",
+        "top1": "four",
+        "truth": "forward"
+      },
+      {
+        "count": 4,
+        "source": "synthetic",
+        "top1": "wow",
+        "truth": "one"
+      },
+      {
+        "count": 4,
+        "source": "synthetic_unseen",
+        "top1": "bed",
+        "truth": "bird"
+      },
+      {
+        "count": 3,
+        "source": "human_supplementary",
+        "top1": "one",
+        "truth": "on"
+      },
+      {
+        "count": 3,
+        "source": "synthetic",
+        "top1": "bat",
+        "truth": "bet"
+      },
+      {
+        "count": 3,
+        "source": "synthetic",
+        "top1": "up",
+        "truth": "cup"
+      },
+      {
+        "count": 3,
+        "source": "synthetic_unseen",
+        "top1": "go",
+        "truth": "down"
+      },
+      {
+        "count": 3,
+        "source": "synthetic_unseen",
+        "top1": "four",
+        "truth": "forward"
+      },
+      {
+        "count": 3,
+        "source": "synthetic_unseen",
+        "top1": "three",
+        "truth": "free"
+      },
+      {
+        "count": 3,
+        "source": "synthetic_unseen",
+        "top1": "one",
+        "truth": "no"
+      },
+      {
+        "count": 3,
+        "source": "synthetic_unseen",
+        "top1": "five",
+        "truth": "on"
+      },
+      {
+        "count": 3,
+        "source": "synthetic_unseen",
+        "top1": "bird",
+        "truth": "right"
+      },
+      {
+        "count": 3,
+        "source": "synthetic_unseen",
+        "top1": "free",
+        "truth": "three"
+      }
+    ]
+  },
+  "resources": {
+    "conversions": 16,
+    "latency_ms_p50": 11.198,
+    "latency_ms_p95": 126.359,
+    "peak_rss_bytes": 125685760,
+    "rtf_p50": 0.012,
+    "rtf_p95": 4.757
+  },
+  "revision": {
+    "cssimg_commit": "876c7ce6361732a84136ca0c8383f298a4b4682e",
+    "dirty": false,
+    "git": "3d629785e50e0cfcad02a90305cb0808c817c95241a81378a36f55570d1d3615"
+  },
+  "schema_version": 1,
+  "status": "FAIL",
+  "tests": {
+    "blocked": 0,
+    "collected": 1174,
+    "failed": 0,
+    "passed": 1174,
+    "skipped": 0,
+    "xfail": 0
+  }
+}

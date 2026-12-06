@@ -361,7 +361,7 @@ correct status and exit code. `SC-201-human` is BLOCKED and names the uncovered 
 - [X] T077 [US5] Implement `pare bench recognise` and the `recognition_latency` collector in `src/pare/bench/runner.py`, `src/pare/cli/commands/bench.py` and `src/pare/evaluation/collectors/recognition_latency.py`. Extend SC-074 in `src/pare/evaluation/collectors/environment.py` (makes T073 pass).
 - [X] T078 [US5] Write `configs/gates/phase2.toml` per contracts/gate-phase2.md. Add `include` support (Phase 1 criteria re-run) to `src/pare/evaluation/gate.py`, and the `--phase 2` route in `src/pare/cli/commands/gate.py` (makes T070–T072 pass).
 - [X] T079 [US5] Extend the Markdown report with confusion tables, per-speaker tables, trade-off and alignment figure links, the representation comparison and the human-coverage section in `src/pare/evaluation/render_md.py`.
-- [ ] T080 [US5] Run the Phase 2 gate on a clean checkout of the committed revision with the restored bundle. Archive `evidence/phase2/<rev>/` (report, env, figures, one-page README). The expected status is BLOCKED (SC-201-human) until O-2. Record the outcome honestly; no approval while anything is BLOCKED.
+- [X] T080 [US5] Run the Phase 2 gate on a clean checkout of the committed revision with the restored bundle. Archive `evidence/phase2/<rev>/` (report, env, figures, one-page README). The expected status is BLOCKED (SC-201-human) until O-2. Record the outcome honestly; no approval while anything is BLOCKED. Done: `evidence/phase2/3d62978/`, FAIL (exit 10); SC-203 FAILS, and SC-201-human and SC-202 are BLOCKED (O-2).
 
 **Checkpoint**: The gate runs end to end. Phase 2 can PASS only after O-2.
 

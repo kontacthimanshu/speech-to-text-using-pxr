@@ -1,0 +1,41 @@
+{
+  "collector": "data_integrity",
+  "details": {
+    "checks": {
+      "frozen_splits_verified": true,
+      "golden_fixture_hashes": true,
+      "rights_records_valid": true,
+      "voices_reference_known_rights": true
+    },
+    "frozen_splits": [
+      {
+        "leakage_passed": true,
+        "split_id": "phase2-v3",
+        "status": "frozen"
+      }
+    ],
+    "golden_hashes": {
+      "total": 20,
+      "verified": 20
+    },
+    "rights_pending": []
+  },
+  "evidence": [
+    "configs/rights",
+    "configs/voices",
+    "fixtures/pxr-golden/provenance.json"
+  ],
+  "metrics": {
+    "integrity_checks_rate": {
+      "denominator": 4,
+      "numerator": 4,
+      "observed": 1.0,
+      "reason": null,
+      "skipped_mandatory": 0,
+      "status": "ok"
+    }
+  },
+  "reason": null,
+  "status": "ok",
+  "weaknesses": []
+}
